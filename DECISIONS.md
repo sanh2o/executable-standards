@@ -9,8 +9,16 @@
 | 2026-12-16 | Bound comparisons use a 1e-9 relative tolerance so unit conversion cannot flip an exact boundary (7¾ in = 196.85 mm). | made (agent) |
 | 2026-12-16 | Missing parameter → rule set fails closed and lists what is missing. | made (agent) |
 | 2026-12-16 | Country codes are quoted in YAML (`NO` would parse as `false`); the registry validator rejects non-strings. | made (agent) |
-| 2026-12-16 | Subnational stand-ins where no national open text exists: Texas (US LV band), Hydro-Québec (CA LV band), Victoria (AU LV band). | **proposed — owner** |
+| 2026-12-16 | Subnational stand-ins where no national open text exists: Texas (US LV band), Hydro-Québec (CA LV band), Victoria (AU LV band). | approved by owner (G0) |
 | 2026-12-16 | EU gaps: LV consumer band (EN 50160 paywalled) and stair geometry (member-state matter). Leave as gaps, or add one member state (e.g. Ireland TGD K)? | **open — owner** |
 | 2026-12-16 | IS 10500:2012 private copy (Public.Resource.Org posting, BIS copyright) kept only for its hash; numeric limits from CPHEEO 2024 instead. Keep or delete? | **open — owner** |
 | 2026-12-16 | Licences for G3: MIT (code) and CC BY 4.0 (cards, notes), the same as proposed for exc-india. | **proposed — owner** |
 | 2026-12-16 | Dashboard port 8785 (free and unclaimed on 2026-12-16), route `/exec-standards/`. | reserved |
+| 2026-12-16 | **Bucket rule, BAD vs POLICY_CHOICE:** BAD only when the delta is smaller than half of a plausible rounding/conversion step of the other jurisdiction's value (e.g. 254.0 vs 255 mm, 216.2 vs 216 V, 44.27 vs 45 mg/L); values that differ by more, with no stated reason, are POLICY_CHOICE. GOOD only with a cited physical parameter. | made (agent) — owner to confirm at G1 |
+| 2026-12-16 | **Issue states:** `agent_verified` = every cited card read in the primary text by the agent and the computation reproduced by tests (no second-model re-derivation yet); `candidate` = at least one input unread or the bucket rests on an inference. | made (agent) |
+| 2026-12-16 | Issue number ranges per discipline: life_safety_building 0001–0009, civil_water 0010–0019, electrical_grid 0020–0029 (avoids merge collisions between branches; extend by tens). | made (agent) |
+| 2026-12-16 | Stair archetype compares tread, "tread width without nosing", run and going at zero nosing projection. | made (agent) |
+| 2026-12-16 | LV archetype compares bands at the same per-unit deviation from each jurisdiction's own nominal voltage (100, 120, 230 V). | made (agent) |
+| 2026-12-16 | Nitrate archetype converts as-N / as-NO3 stoichiometrically (N 14.007, O 15.999); constants of the UK ratio formula are cross-checked against the card by a test. | made (agent) |
+| 2026-12-16 | US LV band is a documented gap: 16 TAC 25.51 defers to ANSI C84.1 (paywalled). Only the US 60 Hz standard frequency is verified. | finding of fact |
+| 2026-12-16 | Japan's EBA ordinance art. 38(2) sets frequency "equal to the standard frequency" with no numeric tolerance; not encoded and not a finding. Raised for the owner as an open question. | open — owner |

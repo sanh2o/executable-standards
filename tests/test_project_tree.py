@@ -68,3 +68,20 @@ def test_sources_md_is_fresh():
 def test_raw_sources_are_gitignored():
     gi = (ROOT / ".gitignore").read_text().splitlines()
     assert "sources/" in gi
+
+
+def test_g1_findings_report_is_fresh():
+    r = subprocess.run([sys.executable, "scripts/findings_report.py", "--check"], cwd=ROOT, capture_output=True,
+                       text=True)
+    assert r.returncode == 0, r.stdout
+
+
+def test_issue_ids_unique_and_in_discipline_ranges():
+    from es_core.cards import load_issues
+    ranges = {"life_safety_building": range(1, 10), "civil_water": range(10, 20), "electrical_grid": range(20, 30)}
+    seen = set()
+    for i in load_issues(ROOT):
+        n = int(i["id"].split("-")[-1])
+        assert n not in seen
+        seen.add(n)
+        assert n in ranges[i["discipline"]], i["id"]

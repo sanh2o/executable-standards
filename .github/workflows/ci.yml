@@ -20,3 +20,5 @@ jobs:
         run: python -m es_core.publish_guard --ci
       - name: SOURCES.md matches config/sources.yaml
         run: python scripts/render_sources.py --check
+      - name: docs/G1_FINDINGS.md matches cards and issues
+        run: python scripts/findings_report.py --check

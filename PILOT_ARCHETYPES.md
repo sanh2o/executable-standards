@@ -2,7 +2,9 @@
 
 > Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
 
-**Status: proposed, awaiting the owner's approval.** Nothing below is a finding. Every number marked
+**Status: approved by the owner at G0 (2026-12-16); G1 results in `docs/G1_FINDINGS.md`.** Corrections found at G1: Texas 16 TAC 25.51 states no numeric LV band (it defers to ANSI C84.1), so the US LV band is a gap; Victoria states 216/253 V as a statistical compliance criterion.
+
+Original proposal follows. Nothing below is a finding. Every number marked
 *(unverified)* is a working expectation from general knowledge. G1 confirms it from the primary text in
 `config/sources.yaml`, or drops it. No bucket is assigned until G1 has the clause cards and computations.
 
