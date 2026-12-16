@@ -30,4 +30,4 @@ non_verifiable_boundaries:
 - Reasons for each value (not stated in the clauses read)
 neutral_summary: Japan limits nitrite nitrogen to 0.04 mg/L. A sample with 0.5 mg/L nitrite (0.152 mg/L as nitrogen)
   and 40 mg/L nitrate meets the US, UK and Indian rules and exceeds the Japanese nitrite limit.
-state: agent_verified
+state: human_reviewed

@@ -29,4 +29,4 @@ non_verifiable_boundaries:
 - Comparability of tolerance bands on 100 V and 230 V systems beyond per-unit arithmetic
 neutral_summary: Measured as a share of nominal voltage, Japan's upper limit on 100 V supplies is +7 % and the GB
   and Victorian upper limits on 230 V supplies are +10 %. A supply at +8 % meets the latter two and not the former.
-state: agent_verified
+state: human_reviewed

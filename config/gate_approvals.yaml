@@ -1,5 +1,7 @@
 # Owner-only. Agents never set approved: true. The publish guard reads g3_public_release.
-g0_scaffold: {approved: true, approved_by: "owner (chat reply 'yes' to the G0 checkpoint, recorded by Claude Code)", approved_on: "2026-12-16", note: "pilot archetypes and source list incl. Texas / Hydro-Quebec / Victoria stand-ins"}
-g1_pilot: {approved: false, approved_by: null, approved_on: null}
+# chat_approval records what the owner said in chat, written by the agent; it is not a flag and gates nothing.
+# The owner flips approved: true (with approved_by and approved_on) to make an approval formal.
+g0_scaffold: {approved: false, approved_by: null, approved_on: null, chat_approval: "2026-12-16: owner replied 'yes' to the G0 checkpoint (pilot archetypes and source list, incl. Texas / Hydro-Quebec / Victoria stand-ins)"}
+g1_pilot: {approved: false, approved_by: null, approved_on: null, chat_approval: "2026-12-16: owner replied 'yes' to the G1 checkpoint (12 findings and buckets, incl. the BAD-vs-POLICY_CHOICE rounding rule; 0004 and 0011 stay candidate)"}
 g2_dashboard: {approved: false, approved_by: null, approved_on: null}
 g3_public_release: {approved: false, approved_by: null, approved_on: null}

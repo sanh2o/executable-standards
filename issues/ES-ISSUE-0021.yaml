@@ -31,4 +31,4 @@ non_verifiable_boundaries:
 - How a particular device behaves at 50 Hz (depends on the device)
 neutral_summary: A device built for 60 Hz meets the Texan standard frequency and not the 50 Hz of Great Britain
   or Victoria; the difference is the physical frequency of the grid.
-state: agent_verified
+state: human_reviewed

@@ -29,5 +29,5 @@ non_verifiable_boundaries:
 - The Victorian figure is a statistical compliance criterion, not a per-measurement limit
 neutral_summary: On a 230 V supply the GB lower limit (-6 %) is 216.2 V and the Victorian figure is 216 V, while
   both upper figures are 253 V. A supply between 216.0 and 216.2 V meets the Victorian figure and not the GB limit.
-state: agent_verified
+state: human_reviewed
 notes: 'Delta smaller than a rounding step: recorded as BAD (DECISIONS.md, bucket rule).'

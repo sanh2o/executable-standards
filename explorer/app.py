@@ -1,0 +1,590 @@
+"""Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
+
+Owner-only dashboard (Gate G2). Served on 127.0.0.1:8785 and reached through FrontDoor at ``:8770/exec-standards/``.
+
+Four views: Progress & Branch Monitor (``/``), Comparator (``/compare``), Issue Ledger L0–L3 (``/issues`` →
+``/issues/<id>`` → ``/cards/<id>`` → ``/sources/<id>``), Jurisdictions & Placeholders (``/jurisdictions``).
+
+Server-rendered HTML, GET only, no JavaScript, strict CSP. Links are relative to a ``<base>`` computed from the
+request path, so the same pages work at the root and under the FrontDoor prefix. The dashboard reads the
+repository; it never writes to it and never assigns a bucket.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+from html import escape as h
+from pathlib import Path
+from typing import Any, Iterable, Mapping
+from urllib.parse import urlencode
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+
+from disciplines.registry import PILOTS, scenario_for_issue
+from es_core import DISCLAIMER, PILOT_DISCIPLINES
+from es_core._units import DIMENSIONS, Q_, check_dim
+from es_core.cards import is_verified
+from es_core.comparator import UNCLASSIFIED
+from es_core.schema import BUCKETS, CARD_ID_RE, ISSUE_ID_RE, SOURCE_ID_RE, TIER1_CODES
+from explorer import charts, data
+
+STATIC = Path(__file__).resolve().parent / "static"
+CSP = ("default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'; "
+       "frame-ancestors 'none'")
+SEC_HEADERS = {"content-security-policy": CSP, "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
+               "cache-control": "no-store", "x-frame-options": "DENY"}
+NUM_RE = re.compile(r"^\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d{1,3})?)\s*([A-Za-zµ°/ ]{0,20})\s*$")
+MAX_INPUT = 40
+NAV = [("", "Progress & branches"), ("compare", "Comparator"), ("issues", "Issue ledger"),
+       ("jurisdictions", "Jurisdictions")]
+BUCKET_TONE = {"GOOD": "sage", "BAD": "ochre", "UGLY": "terra", "POLICY_CHOICE": "indigo", UNCLASSIFIED: "muted"}
+GATES = [("g0_scaffold", "G0", "Scaffold, guards, source audit"), ("g1_pilot", "G1", "Three-discipline pilot"),
+         ("g2_dashboard", "G2", "Owner-only dashboard"), ("g3_public_release", "G3", "GitHub & Pages release"),
+         ("g4_scale_out", "G4", "Scale-out (mechanical, structural)")]
+
+app = FastAPI(title="ExecutableStandards (owner-only)", docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    for k, v in SEC_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
+
+
+# ---------------------------------------------------------------------------------------------------- helpers
+
+def base_href(path: str) -> str:
+    depth = max(path.count("/") - 1, 0)
+    return "../" * depth if depth else "./"
+
+
+def badge(text: str, tone: str = "muted") -> str:
+    return f'<span class="badge {tone}">{h(text)}</span>'
+
+
+def bucket_badge(bucket: str) -> str:
+    return badge(bucket, BUCKET_TONE.get(bucket, "muted"))
+
+
+def state_badge(state: str) -> str:
+    tone = {"human_reviewed": "teal", "agent_verified": "sage", "candidate": "ochre"}.get(state, "muted")
+    return badge(state, tone)
+
+
+def ver_badge(card: Mapping[str, Any]) -> str:
+    return badge("verified in primary text", "teal") if is_verified(card) else badge("unverified", "ochre")
+
+
+def hero(kicker: str, headline: str, thesis: str, callout: str = "") -> str:
+    out = (f'<section class="hero"><p class="kicker">{h(kicker)}</p><h1>{h(headline)}</h1>'
+           f'<p class="thesis">{thesis}</p>')
+    if callout:
+        out += f'<p class="callout">{callout}</p>'
+    return out + "</section>"
+
+
+def ul(items: Iterable[Any], cls: str = "") -> str:
+    items = list(items)
+    if not items:
+        return '<p class="muted">none</p>'
+    return f'<ul class="{cls}">' + "".join(f"<li>{h(str(i))}</li>" for i in items) + "</ul>"
+
+
+def pair_text(issue: Mapping[str, Any]) -> str:
+    j = issue.get("jurisdictions")
+    if isinstance(j, Mapping):
+        return f"{', '.join(j.get('works_in') or [])} → {', '.join(j.get('fails_in') or [])}"
+    return f"{', '.join(j or [])} (inside one text)"
+
+
+def crumbs(*parts: tuple[str, str | None]) -> str:
+    out = []
+    for label, href in parts:
+        out.append(f'<a href="{h(href)}">{h(label)}</a>' if href else f"<span>{h(label)}</span>")
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + " <span class=sep>›</span> ".join(out) + "</nav>"
+
+
+def page(request: Request, title: str, active: str, body: str, status: int = 200) -> HTMLResponse:
+    head = data.head()
+    nav = "".join(f'<a href="{href or "./"}"{" class=active" if href == active else ""}>{h(label)}</a>'
+                  for href, label in NAV)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    html = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>{h(title)} · ExecutableStandards</title>
+<base href="{base_href(request.url.path)}"><link rel="stylesheet" href="static/styles.css"></head>
+<body><header class="mast"><div class="brand"><a class="wordmark" href="./">ExecutableStandards</a>
+<span class="mast-tag">Works in X, fails in Y · owner-only</span></div><nav class="tabs">{nav}</nav></header>
+<p class="disclaimer-band">{h(DISCLAIMER)}</p>
+<main>{body}</main>
+<footer><p>{h(DISCLAIMER)}</p><p class="mono">{h(head['branch'])} @ {h(head['sha'])}{' (uncommitted changes)' if head['dirty'] == 'yes' else ''} · rendered {stamp} · read-only view of the repository</p></footer>
+</body></html>"""
+    return HTMLResponse(html, status_code=status)
+
+
+def not_found(request: Request, what: str) -> HTMLResponse:
+    return page(request, "Not found", "", hero("Not found", what, "Nothing with that id in the repository."), 404)
+
+
+# ---------------------------------------------------------------------------------------- view 1: progress
+
+def gate_strip(gates: Mapping[str, Any]) -> str:
+    cells, current = [], None
+    for key, code, label in GATES:
+        g = gates.get(key) or {}
+        if g.get("approved") is True:
+            state, tone = "approved (owner flag)", "teal"
+        elif g.get("chat_approval"):
+            state, tone = "owner said yes in chat", "sage"
+        elif current is None and key in gates:
+            state, tone, current = "in progress", "ochre", key
+        else:
+            state, tone = "not started", "muted"
+        note = h(g.get("chat_approval") or "")
+        cells.append(f'<li class="gate {tone}"><span class="gate-code">{code}</span><span class="gate-label">'
+                     f'{h(label)}</span><span class="gate-state">{h(state)}</span>'
+                     f'{f"<span class=gate-note>{note}</span>" if note else ""}</li>')
+    return '<ol class="gates">' + "".join(cells) + "</ol>"
+
+
+def stat(value: Any, label: str, sub: str = "") -> str:
+    return (f'<div class="stat"><span class="stat-value">{h(str(value))}</span><span class="stat-label">{h(label)}'
+            f'</span>{f"<span class=stat-sub>{h(sub)}</span>" if sub else ""}</div>')
+
+
+def coverage_table(snap: data.Snapshot) -> str:
+    cov = data.coverage(snap)
+    head = "".join(f"<th>{j}</th>" for j in TIER1_CODES)
+    rows = []
+    for disc in PILOT_DISCIPLINES:
+        cells = []
+        for j in TIER1_CODES:
+            c = cov[disc][j]
+            if c["verified"] and not c["unverified"]:
+                cls, txt = "cov-v", f"{c['verified']} V"
+            elif c["verified"] or c["unverified"]:
+                cls = "cov-u"
+                txt = " · ".join(t for t in (f"{c['verified']} V" if c["verified"] else "",
+                                             f"{c['unverified']} u" if c["unverified"] else "") if t)
+            else:
+                cls, txt = "cov-none", "—"
+            cells.append(f'<td class="{cls}"><a href="jurisdictions#{j}">{txt}</a></td>')
+        rows.append(f"<tr><th class=mono>{h(disc)}</th>{''.join(cells)}</tr>")
+    return (f'<table class="coverage"><thead><tr><th>Discipline</th>{head}</tr></thead><tbody>{"".join(rows)}'
+            '</tbody></table><p class="legend"><span class="key cov-v"></span> all cards read in the primary text '
+            '<span class="key cov-u"></span> at least one card unverified (shown, never used in a finding) '
+            '<span class="key cov-none"></span> no card</p>')
+
+
+def check_panel() -> str:
+    st, head = data.check_status(), data.head()
+    if not st:
+        return ('<div class="panel warn"><p>No check snapshot yet. Run <code>scripts/esctl.sh check</code> '
+                '(tests, objectivity guard, publish guard).</p></div>')
+    stale = st.get("sha") != head["sha"] or head["dirty"] == "yes"
+    rows = [("pytest", st.get("pytest", {}).get("summary", "?"), st.get("pytest", {}).get("ok")),
+            ("objectivity guard", st.get("objectivity", {}).get("summary", "?"), st.get("objectivity", {}).get("ok")),
+            ("publish guard (CI hygiene)", st.get("publish_ci", {}).get("summary", "?"),
+             st.get("publish_ci", {}).get("ok")),
+            ("publish guard (release)", st.get("publish_release", {}).get("summary", "?"), None)]
+    body = "".join(f"<tr><th>{h(n)}</th><td class=mono>{h(s)}</td><td>"
+                   f"{badge('pass', 'teal') if ok else badge('fail', 'terra') if ok is False else badge('blocked until G3', 'indigo')}"
+                   f"</td></tr>" for n, s, ok in rows)
+    when = h(st.get("checked", "?"))
+    note = (f'<p class="warn-text">Snapshot is from {h(st.get("sha", "?"))}; the working tree is now at '
+            f'{h(head["sha"])}{" with uncommitted changes" if head["dirty"] == "yes" else ""}. '
+            'Re-run <code>scripts/esctl.sh check</code>.</p>' if stale else "")
+    return (f'<div class="panel"><table class="kv">{body}</table><p class="muted mono">checked {when} at '
+            f'{h(st.get("sha", "?"))}</p>{note}</div>')
+
+
+@app.get("/", response_class=HTMLResponse)
+def progress(request: Request):
+    snap = data.load()
+    f = data.funnel(snap)
+    st = data.check_status() or {}
+    tests = st.get("pytest", {}).get("passed")
+    bucket_counts = " ".join(f'{bucket_badge(b)} <span class="mono">{f["by_bucket"].get(b, 0)}</span>'
+                             for b in BUCKETS)
+    states = " · ".join(f"{k} {v}" for k, v in sorted(f["by_state"].items()))
+    branch_rows = "".join(
+        f"<tr><td class=mono>{h(b['name'])}</td><td class=mono>{h(b['sha'])}</td><td class=mono>{h(b['date'])}</td>"
+        f"<td>{h(b['subject'])}</td><td class=mono>{'' if b['name'] == 'main' else f'+{b['ahead']} / −{b['behind']}'}"
+        f"</td><td>{'' if b['name'] == 'main' else badge('merged', 'teal') if b['merged'] else badge('open', 'ochre')}"
+        "</td></tr>" for b in data.branches())
+    tag_rows = "".join(f"<tr><td class=mono>{h(t['name'])}</td><td class=mono>{h(t['sha'])}</td>"
+                       f"<td class=mono>{h(t['date'])}</td><td>{h(t['subject'])}</td></tr>" for t in data.tags())
+    body = hero(
+        "Progress & branch monitor",
+        f"{len(PILOTS)} pilot archetypes, {f['issues']} findings, {f['cards_verified']} of {f['cards']} clause cards "
+        "read in the primary text",
+        "Each discipline is built on its own <code>eng/*</code> branch and merged into <code>main</code> only when the "
+        "full test suite, the unit checks and the objectivity guard pass. Gates stop for the owner.",
+        "Nothing here is public. The publish guard blocks any release until the owner approves Gate G3.")
+    body += f"""
+<section><h2>Gates</h2>{gate_strip(snap.gates)}</section>
+<section><h2>Funnel</h2><div class="stats">
+{stat(f['sources'], 'sources registered', f"{f['sources_hashed']} hashed · {f['sources_excluded']} excluded")}
+{stat(f['cards'], 'clause cards', f"{f['cards_verified']} verified · {f['cards'] - f['cards_verified']} unverified")}
+{stat(tests if tests is not None else '—', 'tests passing', 'from the last check snapshot')}
+{stat(f['issues'], 'findings', states)}</div>
+<p class="bucket-row">{bucket_counts} <a href="issues">open the ledger ›</a></p></section>
+<section><h2>Checks</h2>{check_panel()}</section>
+<section><h2>Coverage of Tier-1 jurisdictions</h2>{coverage_table(snap)}</section>
+<section><h2>Branches</h2><table class="data"><thead><tr><th>Branch</th><th>Head</th><th>Committed</th><th>Last commit</th>
+<th>vs main</th><th></th></tr></thead><tbody>{branch_rows}</tbody></table></section>
+<section><h2>Tags</h2><table class="data"><thead><tr><th>Tag</th><th>Commit</th><th>Date</th><th>Note</th></tr></thead>
+<tbody>{tag_rows or '<tr><td colspan=4 class=muted>no tags</td></tr>'}</tbody></table></section>"""
+    return page(request, "Progress", "", body)
+
+
+# -------------------------------------------------------------------------------------- view 2: comparator
+
+def parse_input(text: str, dim: str):
+    """Parse a form value: a number and an optional unit. No expressions (no '*', '^' or '**')."""
+    if len(text) > MAX_INPUT:
+        raise ValueError(f"too long (max {MAX_INPUT} characters)")
+    m = NUM_RE.match(text)
+    if not m:
+        raise ValueError("write a number and a unit, e.g. '254 mm' or '10 in'")
+    num, unit = float(m.group(1)), m.group(2).strip()
+    if not unit:
+        if dim != "dimensionless":
+            raise ValueError("needs a unit, e.g. '254 mm'")
+        q = Q_(num, "")
+    else:
+        q = Q_(num, unit)
+    return check_dim(q, DIMENSIONS[dim], "input")
+
+
+def input_text(q) -> str:
+    u = f"{q.units:~P}"
+    return f"{q.magnitude:g} {u}".strip()
+
+
+@app.get("/compare", response_class=HTMLResponse)
+def comparator(request: Request):
+    qp = request.query_params
+    pilot = PILOTS.get(qp.get("a", "")) or next(iter(PILOTS.values()))
+    arch = pilot.archetype
+    scen = next((s for s in pilot.scenarios if s.key == qp.get("s")), None)
+    uv = qp.get("uv") == "1"
+    overrides, errors, values = {}, {}, {}
+    for name, dim in arch.dims.items():
+        raw = qp.get(f"p_{name}")
+        if raw is not None and raw.strip():
+            try:
+                overrides[name] = parse_input(raw, dim).to(arch.parameters[name].units)
+            except Exception as e:  # user input: show the reason next to the field
+                errors[name] = str(e).splitlines()[0][:160]
+            values[name] = raw[:MAX_INPUT]
+        elif scen and name in scen.overrides:
+            overrides[name] = scen.overrides[name]
+            values[name] = input_text(scen.overrides[name])
+        else:
+            values[name] = input_text(arch.parameters[name])
+    snap = data.load()
+    comp = pilot.module.run(overrides, cards=snap.cards)
+
+    tabs = "".join(f'<a href="compare?a={h(p.id)}"{" class=active" if p.id == pilot.id else ""}>'
+                   f'{h(p.discipline.replace("_", " "))}<span class="mono">{h(p.id)}</span></a>'
+                   for p in PILOTS.values())
+    presets = "".join(
+        f'<a class="preset{" active" if scen and s.key == scen.key else ""}" href="compare?{urlencode({"a": pilot.id, "s": s.key})}">'
+        f'{h(s.label)}<span class="mono">{h(", ".join(s.issues))}</span></a>' for s in pilot.scenarios)
+    fields = "".join(
+        f'<label class="field{" err" if n in errors else ""}"><span class="mono">{h(n)}</span>'
+        f'<input name="p_{h(n)}" value="{h(values[n])}" maxlength="{MAX_INPUT}" autocomplete="off">'
+        f'<span class="hint">{h(errors.get(n) or arch.dims[n])}</span></label>' for n in arch.dims)
+    param_rows = "".join(
+        f"<tr><td class=mono>{h(n)}</td><td class=mono>{charts.fmt(float(q.magnitude))} {h(charts.unit_label(q, n))}"
+        f"</td><td>{'input' if n in arch.dims else 'derived'}</td></tr>" for n, q in comp.params.items())
+    verdict_rows = []
+    for j, v in sorted(comp.verdicts.items()):
+        fails = "<br>".join(
+            f'{h(c.bound.label)} <span class="mono">({charts.fmt(c.margin.magnitude)} {h(charts.unit_label(c.margin, c.bound.param))})'
+            f'</span> <a class="mono" href="cards/{h(c.bound.card_id)}">{h(c.bound.card_id)}</a>' for c in v.failing)
+        if v.missing:
+            fails += ("<br>" if fails else "") + "missing parameter: " + h(", ".join(v.missing))
+        verdict_rows.append(
+            f"<tr><th>{h(j)}</th><td>{badge('pass', 'teal') if v.passes else badge('fail', 'terra')}</td>"
+            f"<td>{'' if v.verified else badge('unverified card', 'ochre')}</td><td>{fails or '—'}</td></tr>")
+    if scen is None and not overrides and not errors:
+        scen_issues = pilot.scenarios[0].issues  # untouched archetype = the default scenario
+    else:
+        scen_issues = scen.issues if scen else ()
+    divs = comp.divergences(snap.issues.values(), include_unverified=uv, prefer=scen_issues)
+    div_rows = "".join(
+        f"<tr><td class=mono>{h(d.works_in)} → {h(d.fails_in)}</td><td>{bucket_badge(d.bucket)}</td><td>"
+        + (f'<a class="mono" href="issues/{h(d.issue_id)}">{h(d.issue_id)}</a>' if d.issue_id else
+           '<span class="muted">no issue record matches this pattern of verdicts</span>')
+        + ("".join(f' <span class="muted">also</span> <a class="mono" href="issues/{h(a)}">{h(a)}</a>'
+                   for a in d.alternatives))
+        + "</td><td>" + "; ".join(h(c.bound.label) for c in d.failing) + "</td></tr>" for d in divs)
+    q_uv = dict(qp)
+    q_uv["uv"] = "0" if uv else "1"
+    chart_html = "".join(
+        f'<figure class="chart"><figcaption><span class="mono">{h(p)}</span> '
+        f'{"(derived)" if p not in arch.dims else ""}</figcaption>{charts.band_chart(comp, p, i)}</figure>'
+        for i, p in enumerate(charts.bounded_params(comp)))
+    body = hero(
+        f"Comparator · {pilot.discipline}", arch.title,
+        "The same physical inputs are checked against every jurisdiction's clause cards. Bands come from card "
+        "<code>bounds</code> only. The comparator lists where a design works and where it fails; a bucket "
+        "(GOOD, BAD, UGLY, POLICY_CHOICE) appears only when an issue record's whole works/fails pattern holds "
+        "for these inputs.",
+        "Rows marked ? come from unverified cards: shown for orientation, left out of divergences by default.")
+    body += f"""<nav class="arch-tabs">{tabs}</nav>
+<section><h2>Scenarios</h2><div class="presets">{presets}</div></section>
+<section><h2>Inputs</h2><form method="get" action="compare" class="inputs"><input type="hidden" name="a" value="{h(pilot.id)}">
+{fields}<button type="submit">Compare</button> <a href="compare?a={h(pilot.id)}" class="reset">reset to archetype</a></form>
+{'<p class="warn-text">Fix the marked fields; the defaults are used for them meanwhile.</p>' if errors else ''}</section>
+<section class="cols"><div><h2>Quantities</h2><table class="data"><thead><tr><th>Quantity</th><th>Value</th><th></th></tr></thead>
+<tbody>{param_rows}</tbody></table></div>
+<div><h2>Verdicts</h2><table class="data"><thead><tr><th>Jur.</th><th>Verdict</th><th></th><th>Failing bounds (margin) · card</th></tr></thead>
+<tbody>{''.join(verdict_rows)}</tbody></table></div></section>
+<section><h2>Tolerance horizons</h2><p class="muted">Band = permitted range; line = evaluated value; teal = this
+quantity passes, terracotta = fails, dashed = unverified card. Hover a band for the clause; click it for the card.</p>
+{chart_html}</section>
+<section><h2>Works in X, fails in Y</h2><p class="muted">{'Including' if uv else 'Excluding'} rule sets built from unverified cards ·
+<a href="compare?{h(urlencode(q_uv))}">{'exclude' if uv else 'include'} them</a></p>
+<table class="data"><thead><tr><th>Works → fails</th><th>Bucket</th><th>Issue</th><th>Failing bound(s)</th></tr></thead>
+<tbody>{div_rows or '<tr><td colspan=4 class=muted>No divergence: every rule set gives the same verdict.</td></tr>'}</tbody></table></section>"""
+    return page(request, "Comparator", "compare", body)
+
+
+# ------------------------------------------------------------------------------------ view 3: issue ledger
+
+def _ledger_link(params: Mapping[str, str], key: str, value: str | None) -> str:
+    q = {k: v for k, v in params.items() if k in ("bucket", "discipline", "state") and v}
+    if value is None:
+        q.pop(key, None)
+    else:
+        q[key] = value
+    return "issues" + (f"?{urlencode(q)}" if q else "")
+
+
+@app.get("/issues", response_class=HTMLResponse)
+def ledger(request: Request):
+    snap = data.load()
+    qp = request.query_params
+    flt = {k: qp.get(k) for k in ("bucket", "discipline", "state")}
+    rows = [i for i in snap.issues.values() if all(not v or i.get(k) == v for k, v in flt.items())]
+    facets = []
+    for key, options in (("bucket", list(BUCKETS)), ("discipline", list(PILOT_DISCIPLINES)),
+                         ("state", sorted({i["state"] for i in snap.issues.values()}))):
+        pills = [f'<a class="pill{" active" if not flt[key] else ""}" href="{h(_ledger_link(qp, key, None))}">all</a>']
+        for o in options:
+            n = sum(1 for i in snap.issues.values() if i.get(key) == o)
+            pills.append(f'<a class="pill{" active" if flt[key] == o else ""}" href="{h(_ledger_link(qp, key, o))}">'
+                         f'{h(o)} <span class="mono">{n}</span></a>')
+        facets.append(f'<div class="facet"><span class="facet-name">{key}</span>{"".join(pills)}</div>')
+    trs = "".join(
+        f'<tr><td><a class="mono" href="issues/{h(i["id"])}">{h(i["id"])}</a></td><td>{bucket_badge(i["bucket"])}</td>'
+        f'<td class="mono">{h(pair_text(i))}</td><td>{h(i["discipline"])}</td><td>{state_badge(i["state"])}</td>'
+        f'<td class="delta">{h(str(i["quantitative_delta"]))}</td></tr>' for i in rows)
+    body = hero(
+        "Issue ledger · L0", f"{len(rows)} of {len(snap.issues)} findings",
+        "Every finding has exactly one bucket. GOOD cites a physical parameter; BAD states its evidence status and "
+        "never a motive; UGLY ships a reproducer test; POLICY_CHOICE states the delta and stops.",
+        "L0 table → L1 finding → L2 clause card → L3 source: three clicks from here to the primary text.")
+    body += f"""<section class="facets">{''.join(facets)}</section>
+<section><table class="data ledger"><thead><tr><th>ID</th><th>Bucket</th><th>Works → fails</th><th>Discipline</th>
+<th>State</th><th>Quantitative delta</th></tr></thead><tbody>{trs or '<tr><td colspan=6 class=muted>No finding matches.</td></tr>'}
+</tbody></table></section>"""
+    return page(request, "Issue ledger", "issues", body)
+
+
+def card_mini(card: Mapping[str, Any], from_issue: str) -> str:
+    src = card["source"]
+    bounds = "".join(f"<li class=mono>{h(b['param'])} {h(b['op'])} {h(str(b['value']))} {h(b['unit'])}"
+                     f" <span class=muted>({h(b.get('label', ''))})</span></li>" for b in card.get("bounds") or [])
+    quote = (f'<blockquote>{h(src["pinpoint_quote"])}</blockquote>' if src.get("pinpoint_quote")
+             else '<p class="muted">No quote: the clause has not been read in the primary text.</p>')
+    return (f'<article class="card-mini"><header><span class="jur">{h(card["jurisdiction"])}</span>'
+            f'<a class="mono" href="cards/{h(card["id"])}?{urlencode({"from": from_issue})}">{h(card["id"])}</a>'
+            f'{ver_badge(card)}</header><p class="clause">{h(src["clause"])}</p>{quote}'
+            f'<ul class="bounds">{bounds}</ul><p class="src">source <a class="mono" href="sources/{h(src["source_id"])}">'
+            f'{h(src["source_id"])}</a></p></article>')
+
+
+@app.get("/issues/{issue_id}", response_class=HTMLResponse)
+def issue_page(request: Request, issue_id: str):
+    snap = data.load()
+    if not ISSUE_ID_RE.match(issue_id) or issue_id not in snap.issues:
+        return not_found(request, issue_id)
+    i = snap.issues[issue_id]
+    b = i["bucket"]
+    facts = [("Bucket", f"{bucket_badge(b)} <span class=mono>{h(i.get('bucket_code', ''))}</span>"),
+             ("State", state_badge(i["state"])), ("Works → fails", f"<span class=mono>{h(pair_text(i))}</span>"),
+             ("Quantitative delta", h(str(i["quantitative_delta"])))]
+    if b == "GOOD":
+        pp = i["physical_parameter"]
+        facts.append(("Physical parameter", f"<strong>{h(pp['name'])}</strong>: {h('; '.join(pp['values']))}"))
+    if b == "BAD":
+        facts.append(("Evidence status", f"<span class=mono>{h(i['evidence_status'])}</span>"))
+    if b == "UGLY":
+        facts.append(("Defect type", f"<span class=mono>{h(i['defect_type'])}</span>"))
+        facts.append(("Reproducer", f"<code>{h(i['reproducer'])}</code> (run with <code>pytest {h(i['reproducer'])}</code>)"))
+    if i.get("notes"):
+        facts.append(("Notes", h(str(i["notes"]))))
+    sc = scenario_for_issue(issue_id)
+    if sc:
+        p, s = sc
+        q = {"a": p.id, "s": s.key}
+        if any(not is_verified(snap.cards[c]) for c in i.get("cards") or [] if c in snap.cards):
+            q["uv"] = "1"  # the pair involves an unverified card, hidden by default
+        facts.append(("Reproduce", f'<a href="compare?{h(urlencode(q))}">open “{h(s.label)}” in the comparator</a>'
+                      + (" (with unverified cards shown)" if "uv" in q else "")))
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
+    cited = [snap.cards[c] for c in i.get("cards") or [] if c in snap.cards]
+    body = crumbs(("L0 ledger", "issues"), (f"L1 {issue_id}", None))
+    body += hero(f"{issue_id} · {b.replace('_', ' ').lower()} · {i['discipline']}", pair_text(i),
+                 h(i["neutral_summary"]))
+    body += f"""<section class="cols"><div><h2>Finding</h2><dl class="facts">{dl}</dl></div>
+<div><h2>What can and cannot be checked</h2><h3>Verifiable claims</h3>{ul(i.get('verifiable_claims') or [], 'claims')}
+<h3>Outside what this tool can verify</h3>{ul(i.get('non_verifiable_boundaries') or [], 'boundaries')}</div></section>
+<section><h2>L2 evidence: cited clause cards</h2><div class="card-grid">{''.join(card_mini(c, issue_id) for c in cited)}</div></section>"""
+    return page(request, issue_id, "issues", body)
+
+
+@app.get("/cards/{card_id}", response_class=HTMLResponse)
+def card_page(request: Request, card_id: str):
+    snap = data.load()
+    if not CARD_ID_RE.match(card_id) or card_id not in snap.cards:
+        return not_found(request, card_id)
+    c = snap.cards[card_id]
+    frm = request.query_params.get("from", "")
+    trail = [("L0 ledger", "issues")]
+    if ISSUE_ID_RE.match(frm) and frm in snap.issues:
+        trail.append((f"L1 {frm}", f"issues/{frm}"))
+    trail.append((f"L2 {card_id}", None))
+    src = c["source"]
+    ver = c.get("verification") or {}
+    bounds = "".join(f"<tr><td class=mono>{h(b['param'])}</td><td class=mono>{h(b['op'])} {h(str(b['value']))} "
+                     f"{h(b['unit'])}</td><td>{h(b.get('label', ''))}</td></tr>" for b in c.get("bounds") or [])
+    citing = [i for i in snap.issues.values() if card_id in (i.get("cards") or [])]
+    cite_html = "".join(f'<li><a class="mono" href="issues/{h(i["id"])}">{h(i["id"])}</a> {bucket_badge(i["bucket"])} '
+                        f'<span class="mono">{h(pair_text(i))}</span></li>' for i in citing)
+    facts = [("Jurisdiction", h(c["jurisdiction"])), ("Discipline", h(c["discipline"])),
+             ("Clause", h(src["clause"])), ("Applicability", h(str(c.get("applicability", "")))),
+             ("Archetypes", h(", ".join(c.get("archetypes") or []) or "none (context card)")),
+             ("Verification", f"{ver_badge(c)} <span class=muted>{h(str(ver.get('method', '')))} · checked "
+                              f"{h(str(ver.get('checked', '')))}</span>"),
+             ("Implementation", f"<code>{h(str(c.get('implementation', '')))}</code>"),
+             ("Tests", " ".join(f"<code>{h(t)}</code>" for t in c.get("tests") or [])),
+             ("Card file", f"<code>{h(c.get('_path', ''))}</code>")]
+    quote = (f'<blockquote class="big">{h(src["pinpoint_quote"])}</blockquote>' if src.get("pinpoint_quote")
+             else '<p class="warn-text">No pinpoint quote: this card has not been read in the primary text.</p>')
+    body = crumbs(*trail) + hero(f"Clause card · L2 · {c['jurisdiction']}", card_id, h(c.get("summary", "")))
+    body += f"""<section class="cols"><div><h2>Pinpoint</h2>{quote}
+<p>Source: <a class="mono" href="sources/{h(src['source_id'])}">{h(src['source_id'])}</a> (L3)</p>
+<h2>Bounds</h2><table class="data"><thead><tr><th>Quantity</th><th>Bound</th><th>Label</th></tr></thead><tbody>{bounds or
+'<tr><td colspan=3 class=muted>no bounds (context card)</td></tr>'}</tbody></table></div>
+<div><h2>Card</h2><dl class="facts">{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts)}</dl></div></section>
+<section class="cols"><div><h3>Verifiable claims</h3>{ul(c.get('verifiable_claims') or [], 'claims')}</div>
+<div><h3>Outside what this tool can verify</h3>{ul(c.get('non_verifiable_boundaries') or [], 'boundaries')}</div></section>
+<section><h2>Findings citing this card</h2>{f'<ul class="plain">{cite_html}</ul>' if cite_html else '<p class=muted>none</p>'}</section>"""
+    return page(request, card_id, "issues", body)
+
+
+@app.get("/sources/{source_id}", response_class=HTMLResponse)
+def source_page(request: Request, source_id: str):
+    snap = data.load()
+    if not SOURCE_ID_RE.match(source_id) or source_id not in snap.sources:
+        return not_found(request, source_id)
+    s = snap.sources[source_id]
+    cards = [c for c in snap.cards.values() if c["source"]["source_id"] == source_id]
+    url = str(s.get("url") or "")
+    link = (f'<a href="{h(url)}" rel="noopener noreferrer" target="_blank">{h(url)}</a>'
+            if url.startswith("https://") else h(url))
+    stored = {"never": "never stored (paywalled or excluded)",
+             "hash_only": "hash only; any copy read stays private, outside git"}.get(
+        str(s.get("store")), str(s.get("store")))
+    facts = [("Title", h(str(s.get("title", "")))), ("Issuer", h(str(s.get("issuer", "")))),
+             ("Jurisdiction", h(str(s.get("jurisdiction", "")))), ("Official URL", link),
+             ("Access", f"<span class=mono>{h(str(s.get('access', '')))}</span>"),
+             ("Licence note", h(str(s.get("licence_note", "")))), ("Stored", h(stored)),
+             ("SHA-256", f"<code class=hash>{h(str(s.get('sha256') or '—'))}</code>"),
+             ("Checked", h(str(s.get("checked", "")))), ("Fetch result", h(str(s.get("http_status", "")))),
+             ("Role", h(str(s.get("role", "")))), ("Notes", h(str(s.get("notes", ""))))]
+    quotes = "".join(
+        f'<li><a class="mono" href="cards/{h(c["id"])}">{h(c["id"])}</a> · {h(c["source"]["clause"])}'
+        + (f'<blockquote>{h(c["source"]["pinpoint_quote"])}</blockquote>' if c["source"].get("pinpoint_quote") else "")
+        + "</li>" for c in cards)
+    body = crumbs(("L0 ledger", "issues"), (f"L3 {source_id}", None))
+    body += hero("Source · L3", str(s.get("title", source_id)),
+                 "The official text is linked, never copied: this repository keeps the canonical URL, the SHA-256 of "
+                 "the copy that was read, and pinpoint quotes of 25 words or fewer.")
+    body += f"""<section class="cols"><div><h2>Register entry</h2><dl class="facts">{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts)}</dl></div>
+<div><h2>Clauses read from this source</h2>{f'<ul class="plain quotes">{quotes}</ul>' if quotes else '<p class=muted>No card cites this source yet.</p>'}</div></section>"""
+    return page(request, source_id, "issues", body)
+
+
+# ---------------------------------------------------------------------------------- view 4: jurisdictions
+
+@app.get("/jurisdictions", response_class=HTMLResponse)
+def jurisdictions(request: Request):
+    snap = data.load()
+    cov = data.coverage(snap)
+    tier1 = (snap.registry.get("tier_1_active") or {})
+    rows = []
+    for code in TIER1_CODES:
+        j = tier1.get(code) or {}
+        ctx = j.get("context") or {}
+        chips = []
+        for d, status in (j.get("disciplines") or {}).items():
+            c = cov.get(d, {}).get(code)
+            n = f" · {c['verified']} V {c['unverified']} u" if c and (c["verified"] or c["unverified"]) else ""
+            tone = "teal" if status == "pilot" and c and c["verified"] else "muted"
+            chips.append(badge(f"{d}: {status}{n}", tone))
+        rows.append(f'<tr id="{h(code)}"><th class="mono">{h(code)}</th><td><strong>{h(str(j.get("name", "")))}</strong>'
+                    f'<p class="muted">{h(str(ctx.get("how_rules_bind", "")))}</p></td>'
+                    f'<td class="mono">{h(str(ctx.get("grid_frequency", "")))}</td><td class="chips">{"".join(chips)}</td></tr>')
+    ph = "".join(
+        f'<article class="placeholder"><header><span class="jur">{h(str(p.get("code")))}</span> {h(str(p.get("name")))}'
+        f'</header><p>{badge(str(p.get("status", "")).replace("_", " "), "muted")} maintainer: '
+        f'{h(str(p.get("maintainer") or "open"))}</p><p class="muted">wanted: '
+        f'{h(", ".join(p.get("pilot_archetypes_wanted") or []))}</p></article>' for p in snap.placeholders)
+    body = hero(
+        "Jurisdictions & placeholders", f"{len(TIER1_CODES)} Tier-1 jurisdictions, {len(snap.placeholders)} community placeholders",
+        "Tier-1 jurisdictions are worked on now. Every other country is a placeholder: a stub an outside contributor "
+        "can fill through a pull request, using only openly readable official texts (see <code>CONTRIBUTING.md</code>).",
+        "Context values on this page are orientation only; any number used in a finding is cited from a clause card.")
+    body += f"""<section><h2>Tier-1</h2><table class="data juris"><thead><tr><th>Code</th><th>Jurisdiction</th><th>Grid</th>
+<th>Disciplines (V = verified cards, u = unverified)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></section>
+<section><h2>Community placeholders</h2><div class="ph-grid">{ph}</div></section>"""
+    return page(request, "Jurisdictions", "jurisdictions", body)
+
+
+# ------------------------------------------------------------------------------------------------ API, static
+
+@app.get("/api/health")
+def health():
+    snap = data.load()
+    f = data.funnel(snap)
+    st = data.check_status() or {}
+    tests = st.get("pytest", {}).get("passed")
+    summary = (f"{f['cards']} cards ({f['cards_verified']} verified) · {f['issues']} findings"
+               + (f" · {tests} tests" if tests is not None else ""))
+    return JSONResponse({"ok": True, "summary": summary, "disclaimer": DISCLAIMER})
+
+
+@app.get("/api/status")
+def status():
+    snap = data.load()
+    return JSONResponse({"disclaimer": DISCLAIMER, "head": data.head(), "funnel": data.funnel(snap),
+                         "coverage": data.coverage(snap), "gates": snap.gates, "check": data.check_status(),
+                         "branches": data.branches()})
+
+
+@app.get("/static/styles.css")
+def styles():
+    return FileResponse(STATIC / "styles.css", media_type="text/css")
+
+
+__all__ = ["app", "base_href", "parse_input"]

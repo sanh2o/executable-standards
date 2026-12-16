@@ -27,4 +27,4 @@ non_verifiable_boundaries:
 - Whether combined exposure is addressed elsewhere in Indian rules not read here
 neutral_summary: A sample with 45 mg/L nitrate and 0.5 mg/L nitrite meets both UK single limits but not the UK combined
   formula (1.067 against a maximum of 1). It meets the Indian rule, which has no combined formula.
-state: agent_verified
+state: human_reviewed

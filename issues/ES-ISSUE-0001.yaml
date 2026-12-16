@@ -33,4 +33,4 @@ non_verifiable_boundaries:
 neutral_summary: Two clauses of the Model Building Bye-Laws 2016 that both apply to residential stairs in buildings
   above 4 storeys give different maximum numbers of risers per flight, 12 and 15. The riser and tread values in
   the two clauses agree.
-state: agent_verified
+state: human_reviewed

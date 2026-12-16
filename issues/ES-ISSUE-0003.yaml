@@ -35,4 +35,4 @@ non_verifiable_boundaries:
 - Relative fall risk of the two geometries
 neutral_summary: Japan's dwelling-stair proviso allows risers up to 230 mm and treads down to 150 mm. A 220/200
   mm stair meets it and does not meet the riser, going or pitch limits of Australia, Canada, India or the UK.
-state: agent_verified
+state: human_reviewed

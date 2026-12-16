@@ -31,5 +31,5 @@ non_verifiable_boundaries:
 - Health effect of a difference of a few mg/L
 neutral_summary: A tap-water sample with 47 mg/L nitrate meets the UK limit of 50 mg/L and exceeds the limits of
   India (45 mg/L) and of the US and Japan (10 mg/L as nitrogen, 44.27 mg/L as nitrate).
-state: agent_verified
+state: human_reviewed
 notes: 'Values differ by more than a rounding step: recorded as a policy choice (DECISIONS.md, bucket rule).'

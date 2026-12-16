@@ -150,6 +150,7 @@ class Divergence:
     failing: tuple[CheckResult, ...]
     bucket: str = UNCLASSIFIED
     issue_id: str | None = None
+    alternatives: tuple[str, ...] = ()  # other issue records whose pattern also holds
 
 
 @dataclass(frozen=True)
@@ -158,31 +159,52 @@ class Comparison:
     params: Mapping[str, pint.Quantity]
     verdicts: Mapping[str, Verdict]
 
-    def divergences(self, issues: Iterable[Mapping[str, Any]] = (), *,
-                    include_unverified: bool = False) -> list[Divergence]:
-        """Every ordered (passes, fails) pair; bucket taken from a matching reviewed issue record, if any.
+    def _pattern_holds(self, works: list[str], fails: list[str]) -> bool:
+        for jur in works:
+            if jur in self.verdicts and not self.verdicts[jur].passes:
+                return False
+        for jur in fails:
+            if jur in self.verdicts and self.verdicts[jur].passes:
+                return False
+        return True
 
+    def divergences(self, issues: Iterable[Mapping[str, Any]] = (), *, include_unverified: bool = False,
+                    prefer: Iterable[str] = ()) -> list[Divergence]:
+        """Every ordered (passes, fails) pair; bucket taken from a matching issue record, if any.
+
+        An issue record applies only if its whole pattern holds for these inputs: every ``works_in`` jurisdiction
+        passes and every ``fails_in`` jurisdiction fails (jurisdictions without a verdict are ignored). If several
+        records apply, the first in ``prefer`` wins, else the lowest id; the others are kept in ``alternatives``.
         Pairs involving a rule set built from unverified cards are left out unless ``include_unverified``.
         """
-        index: dict[tuple[str, str], Mapping[str, Any]] = {}
+        prefer = list(prefer)
+        index: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
         for iss in issues:
             if iss.get("archetype") != self.archetype.id:
                 continue
             j = iss.get("jurisdictions") or {}
-            if isinstance(j, Mapping):
-                for w in _as_list(j.get("works_in")):
-                    for f in _as_list(j.get("fails_in")):
-                        index[(w, f)] = iss
+            if not isinstance(j, Mapping):
+                continue
+            works, fails = _as_list(j.get("works_in")), _as_list(j.get("fails_in"))
+            if not self._pattern_holds(works, fails):
+                continue
+            for w in works:
+                for f in fails:
+                    index.setdefault((w, f), []).append(iss)
         out: list[Divergence] = []
         for x, vx in sorted(self.verdicts.items()):
             for y, vy in sorted(self.verdicts.items()):
                 if not include_unverified and not (vx.verified and vy.verified):
                     continue
                 if vx.passes and not vy.passes:
-                    iss = index.get((x, y))
+                    cands = sorted(index.get((x, y), []),
+                                   key=lambda i: (prefer.index(i["id"]) if i.get("id") in prefer else len(prefer),
+                                                  str(i.get("id"))))
+                    iss = cands[0] if cands else None
                     out.append(Divergence(self.archetype.id, x, y, vy.failing,
                                           bucket=iss["bucket"] if iss else UNCLASSIFIED,
-                                          issue_id=iss.get("id") if iss else None))
+                                          issue_id=iss.get("id") if iss else None,
+                                          alternatives=tuple(str(i.get("id")) for i in cands[1:])))
         return out
 
 
