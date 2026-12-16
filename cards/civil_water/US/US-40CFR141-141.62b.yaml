@@ -1,0 +1,55 @@
+id: US-40CFR141-141.62b
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: US
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: US-40CFR141
+  clause: 40 CFR 141.62(b), table rows (7) Nitrate, (8) Nitrite, (9) Total Nitrate and Nitrite
+  pinpoint_quote: (7) Nitrate | 10 (as Nitrogen) | (8) Nitrite | 1 (as Nitrogen) | (9) Total Nitrate and Nitrite
+    | 10 (as Nitrogen)
+kind: limit
+summary: 'Maximum contaminant levels: nitrate 10 mg/L as N, nitrite 1 mg/L as N, nitrate plus nitrite 10 mg/L as
+  N.'
+applicability: United States; public water systems
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate_as_n
+  op: <=
+  value: 10
+  unit: mg/L
+  label: nitrate MCL (as N)
+- param: nitrite_as_n
+  op: <=
+  value: 1
+  unit: mg/L
+  label: nitrite MCL (as N)
+- param: nitrate_plus_nitrite_as_n
+  op: <=
+  value: 10
+  unit: mg/L
+  label: total nitrate+nitrite MCL (as N)
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- MCLs in mg/L expressed as nitrogen, read from eCFR (up to date as of 12/14/2026)
+non_verifiable_boundaries:
+- MCL compliance is judged on monitoring results under other sections of Part 141, not on one sample
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: eCFR HTML fetched 2026-12-16, section 141.62(b) rows read directly
+status: tested

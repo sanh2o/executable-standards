@@ -1,0 +1,49 @@
+id: JP-WQS-2003-T9-11
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: JP
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: JP-MHLW-WQS-2003
+  clause: Table (別表), items 9 (nitrite nitrogen) and 11 (nitrate nitrogen and nitrite nitrogen)
+  pinpoint_quote: 硝酸態窒素及び亜硝酸態窒素 一〇ｍｇ／ｌ以下であること。
+kind: limit
+summary: Nitrite nitrogen at most 0.04 mg/L; nitrate nitrogen plus nitrite nitrogen at most 10 mg/L (both as N).
+applicability: Japan; tap water supplied under the Water Supply Act
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrite_as_n
+  op: <=
+  value: 0.04
+  unit: mg/L
+  label: nitrite nitrogen (item 9)
+- param: nitrate_plus_nitrite_as_n
+  op: <=
+  value: 10
+  unit: mg/L
+  label: nitrate N + nitrite N (item 11)
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- 'Item 9: 亜硝酸態窒素 0.04 mg/l以下'
+- 'Item 11: 硝酸態窒素及び亜硝酸態窒素 10 mg/l以下'
+non_verifiable_boundaries:
+- Japanese text; translation of item names by the agent
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: e-Gov API v2 JSON, revision 415M60000100101_20260401_507M60001000019, items read directly
+status: tested

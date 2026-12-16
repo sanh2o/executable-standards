@@ -1,0 +1,61 @@
+id: EU-DWD-2020-AI-B
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: EU
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: EU-DWD-2020-2184
+  clause: Annex I, Part B, Nitrate and Nitrite (with note)
+  pinpoint_quote: ''
+kind: limit
+summary: Nitrate 50 mg/L, nitrite 0.50 mg/L, and [nitrate]/50 + [nitrite]/3 at most 1. NOT yet read.
+applicability: European Union; water intended for human consumption
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate
+  op: <=
+  value: 50
+  unit: mg/L
+  label: nitrate (unverified)
+- param: nitrite
+  op: <=
+  value: 0.5
+  unit: mg/L
+  label: nitrite (unverified)
+- param: ratio_sum_50_3
+  op: <=
+  value: 1
+  unit: dimensionless
+  label: ratio sum (unverified)
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- Values to be confirmed from the Official Journal text
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: EUR-Lex returned an empty HTTP 202 (bot challenge) to the server and to a fetch agent; values from general
+    knowledge
+status: tested
+formula_constants:
+  nitrate:
+    value: 50
+    unit: mg/L
+  nitrite:
+    value: 3
+    unit: mg/L

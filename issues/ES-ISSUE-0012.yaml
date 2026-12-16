@@ -1,0 +1,33 @@
+id: ES-ISSUE-0012
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_nitrate
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - IN
+  - UK
+  - US
+  fails_in:
+  - JP
+quantitative_delta: 'Nitrite limit as N: JP 0.04 mg/L; UK 0.50 mg/L as NO2- = 0.152 mg/L as N; US 1 mg/L as N; IN
+  no nitrite limit. A sample with 0.5 mg/L nitrite (0.152 mg/L as N) exceeds the JP limit by 0.112 mg/L as N and
+  meets the other three.'
+cards:
+- JP-WQS-2003-T9-11
+- US-40CFR141-141.62b
+- UK-WSWQR-2016-S1
+- IN-CPHEEO-2024-A-T7.5
+archetype_inputs:
+  nitrate: 40 mg/L as NO3-
+  nitrite: 0.5 mg/L as NO2-
+verifiable_claims:
+- Each limit is read from the cited clause
+- 0.5 x 14.007/46.005 = 0.152 mg/L as N (pint-checked)
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+neutral_summary: Japan limits nitrite nitrogen to 0.04 mg/L. A sample with 0.5 mg/L nitrite (0.152 mg/L as nitrogen)
+  and 40 mg/L nitrate meets the US, UK and Indian rules and exceeds the Japanese nitrite limit.
+state: agent_verified

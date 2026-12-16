@@ -1,0 +1,30 @@
+id: ES-ISSUE-0013
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_nitrate
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - IN
+  fails_in:
+  - UK
+quantitative_delta: UK requires [nitrate]/50 + [nitrite]/3 <= 1 in addition to the single limits; the sample gives
+  0.9 + 0.167 = 1.067. IN has a single nitrate limit (45 mg/L, met exactly) and no nitrite or combined rule.
+cards:
+- UK-WSWQR-2016-S1
+- IN-CPHEEO-2024-A-T7.5
+archetype_inputs:
+  nitrate: 45 mg/L as NO3-
+  nitrite: 0.5 mg/L as NO2-
+verifiable_claims:
+- UK regulation 4(2)(d) formula read directly
+- 45/50 + 0.5/3 = 1.0667 (pint-checked)
+- The sample meets the UK single limits (45 <= 50, 0.5 <= 0.50)
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Whether combined exposure is addressed elsewhere in Indian rules not read here
+neutral_summary: A sample with 45 mg/L nitrate and 0.5 mg/L nitrite meets both UK single limits but not the UK combined
+  formula (1.067 against a maximum of 1). It meets the Indian rule, which has no combined formula.
+state: agent_verified

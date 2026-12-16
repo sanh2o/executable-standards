@@ -1,0 +1,47 @@
+id: IN-CPHEEO-2024-A-T7.5
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: IN
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: IN-CPHEEO-WS-2024-A
+  clause: Part A, Table 7.5 row (xvi) (values of IS 10500:2012); Table 7.1 row 6
+  pinpoint_quote: Nitrate (as No3), mg/L, Max 45 No relaxation
+kind: limit
+summary: Nitrate at most 45 mg/L as NO3, with no relaxation in the absence of an alternative source. IS 10500 sets
+  no nitrite limit.
+applicability: India; drinking water (IS 10500 values as restated by CPHEEO)
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate
+  op: <=
+  value: 45
+  unit: mg/L
+  label: nitrate (as NO3), no relaxation
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- 'Table 7.5 row (xvi): 45 mg/L max as NO3, ''No relaxation'''
+- Table 7.1 row 6 lists methaemoglobinaemia for nitrates as NO3
+- No nitrite row in IS 10500:2012 Table 2 (checked in the private copy)
+non_verifiable_boundaries:
+- The manual prints 'No3' for NO3; read as nitrate ion
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: exc-india's private pdftotext of CPHEEO 2024 Part A (sha256 5e476f3b…), read-only; IS 10500 private copy
+    cross-checked
+status: tested

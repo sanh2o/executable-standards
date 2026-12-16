@@ -1,0 +1,63 @@
+id: UK-WSWQR-2016-S1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: UK
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: UK-WSWQR-2016
+  clause: Schedule 1, Table B items 18 (Nitrate) and 19 (Nitrite), with regulation 4(2)(d)
+  pinpoint_quote: 18. | Nitrate | 50 | mgNO3/l | Consumers' taps
+kind: limit
+summary: 'At consumers'' taps: nitrate at most 50 mg/L as NO3, nitrite at most 0.50 mg/L as NO2, and [nitrate]/50
+  + [nitrite]/3 at most 1.'
+applicability: England; water supplied at consumers' taps
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate
+  op: <=
+  value: 50
+  unit: mg/L
+  label: nitrate (as NO3) at taps
+- param: nitrite
+  op: <=
+  value: 0.5
+  unit: mg/L
+  label: nitrite (as NO2) at taps
+- param: ratio_sum_50_3
+  op: <=
+  value: 1
+  unit: dimensionless
+  label: reg 4(2)(d) [nitrate]/50 + [nitrite]/3 <= 1
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- 'Table B item 18: 50 mgNO3/l at consumers'' taps'
+- 'Table B item 19: 0.50 mgNO2/l at taps (0.10 at treatment works)'
+- 'Regulation 4(2)(d): ''[nitrate]/50 + [nitrite]/3 <= 1'', concentrations in mg/l as NO3 and NO2'
+non_verifiable_boundaries:
+- England only; Wales, Scotland and Northern Ireland have parallel regulations not read here
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: legislation.gov.uk HTML of Schedule 1 and regulation 4 fetched 2026-12-16, read directly
+status: tested
+formula_constants:
+  nitrate:
+    value: 50
+    unit: mg/L
+  nitrite:
+    value: 3
+    unit: mg/L

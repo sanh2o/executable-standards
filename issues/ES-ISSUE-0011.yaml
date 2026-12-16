@@ -1,0 +1,35 @@
+id: ES-ISSUE-0011
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_nitrate
+bucket: BAD
+bucket_code: path_dependent_unharmonized
+jurisdictions:
+  works_in:
+  - IN
+  fails_in:
+  - JP
+  - US
+quantitative_delta: 'IN 45 mg/L as NO3- vs US/JP 10 mg/L as N (44.27 mg/L as NO3-): a 0.73 mg/L as NO3- (0.165 mg/L
+  as N) band, 44.27 to 45 mg/L, passes in IN and fails in US and JP. 0.73 mg/L is less than half of a 5 mg/L rounding
+  step.'
+evidence_status: no_physical_basis_found_in_primary_text
+cards:
+- IN-CPHEEO-2024-A-T7.5
+- US-40CFR141-141.62b
+- JP-WQS-2003-T9-11
+archetype_inputs:
+  nitrate: 44.6 mg/L as NO3-
+  nitrite: 0 mg/L
+verifiable_claims:
+- 45 - 14.007/62.004 inverse x 10 = 0.73 mg/L (pint-checked)
+- The IN text lists methaemoglobinaemia for nitrate (Table 7.1); no climatic or physical parameter distinguishes
+  the values in the texts read
+non_verifiable_boundaries:
+- Whether 45 mg/L was derived by rounding 10 mg/L as N (not stated in the IN text)
+- Health relevance of a 0.73 mg/L band
+neutral_summary: 'India''s 45 mg/L nitrate limit and the US and Japanese 10 mg/L-as-nitrogen limits differ by 0.73
+  mg/L when put on the same basis. Samples between 44.27 and 45 mg/L meet the Indian limit and exceed the other
+  two. Candidate: the rounding origin is an inference.'
+state: candidate
