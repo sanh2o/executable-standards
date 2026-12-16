@@ -152,7 +152,9 @@ def test_health_and_status_api():
     assert h["ok"] is True and DISCLAIMER == h["disclaimer"]
     s = get("/api/status").json()
     assert s["funnel"]["issues"] == len(ISSUES)
-    assert s["gates"]["g3_public_release"]["approved"] is False
+    import yaml
+    from es_core.cards import ROOT
+    assert s["gates"] == yaml.safe_load((ROOT / "config" / "gate_approvals.yaml").read_text())
 
 
 def test_server_refuses_non_loopback():

@@ -43,9 +43,25 @@ merges with `--no-ff` only when the full `pytest`, `hypothesis` and guard suite 
 - **G2:** owner-only dashboard at `127.0.0.1:8785` → `:8770/exec-standards/` (FrontDoor `PERSONAL_SITES` +
   `RESTRICTED` card; zero public exposure). Four views: progress/branches, comparator, issue ledger (L0–L3),
   jurisdictions/placeholders.
-- **G3** (explicit approval only): publish_guard + github_check, static Pages comparator in `docs/`, staged
-  repo, schedule entry, topics.
+- **G3** (explicit approval only): publish_guard + github_check, static Pages edition built by an Action from
+  source, staged repo, schedule entry, topics.
 - **G4:** mechanical_thermal, structural_loads, edition-drift branches.
+
+## Gate approvals (chat counts)
+
+The owner can approve a gate in the chat; editing `config/gate_approvals.yaml` by hand also works.
+
+1. At each gate the agent stops and asks **one question that names the gate and what approval unlocks**. For
+   a public release (G3) the question names the repository or site and what will become public.
+2. An explicit yes to that question approves that gate. The agent then sets, for that gate only:
+   `approved: true`, `method: chat`, `approved_by: "owner (chat)"`, `approved_on: <date>`, and
+   `evidence: [{question: <the question, verbatim>, reply: <the owner's reply, verbatim>}]`.
+3. **Not an approval:** silence; a yes to a different question; approval of an earlier gate; a reply that is
+   ambiguous or conditional on something not yet done. When unsure, the agent asks again rather than
+   recording.
+4. One yes approves one gate. Later gates still stop and ask.
+5. The publish guard (P1) accepts a G3 approval only with an approver and a date, and for `method: chat` only
+   with recorded evidence whose question names G3.
 
 ## LLM use
 

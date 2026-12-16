@@ -177,14 +177,15 @@ def gate_strip(gates: Mapping[str, Any]) -> str:
     for key, code, label in GATES:
         g = gates.get(key) or {}
         if g.get("approved") is True:
-            state, tone = "approved (owner flag)", "teal"
+            state = "approved in chat (recorded)" if g.get("method") == "chat" else "approved by the owner"
+            tone = "teal"
         elif g.get("chat_approval"):
             state, tone = "owner said yes in chat", "sage"
         elif current is None and key in gates:
             state, tone, current = "in progress", "ochre", key
         else:
             state, tone = "not started", "muted"
-        note = h(g.get("chat_approval") or "")
+        note = h(g.get("note") or g.get("chat_approval") or "")
         cells.append(f'<li class="gate {tone}"><span class="gate-code">{code}</span><span class="gate-label">'
                      f'{h(label)}</span><span class="gate-state">{h(state)}</span>'
                      f'{f"<span class=gate-note>{note}</span>" if note else ""}</li>')
