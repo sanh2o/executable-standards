@@ -1,0 +1,15 @@
+[project]
+name = "executable-standards"
+version = "0.0.1"
+description = "Executable engineering standards and cross-jurisdiction divergence observatory. Research, education, and cross-code comparison tool. Not for engineering design."
+requires-python = ">=3.11"
+dependencies = ["pint>=0.24", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+explorer = ["fastapi", "uvicorn", "httpx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

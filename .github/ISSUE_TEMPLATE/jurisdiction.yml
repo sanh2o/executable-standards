@@ -1,0 +1,23 @@
+name: Fill in a placeholder jurisdiction
+description: Propose open primary sources for a community-placeholder country (jurisdictions/placeholders/)
+labels: [jurisdiction, help wanted]
+body:
+  - type: markdown
+    attributes:
+      value: "Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard. Only official texts that are free to read; never attach or paste paywalled standards."
+  - type: input
+    id: code
+    attributes: {label: Two-letter code (e.g. NZ), placeholder: NZ}
+    validations: {required: true}
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Discipline
+      options: [civil_water, electrical_grid, life_safety_building, mechanical_thermal, structural_loads]
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official open sources
+      description: "Canonical URL, issuer, edition/date, licence or access terms, and the clause number. Quotes of 25 words or fewer."
+    validations: {required: true}

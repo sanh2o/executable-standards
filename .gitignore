@@ -1,0 +1,13 @@
+# Raw source documents and extracted text: private, hashed in config/sources.yaml, never published
+sources/
+# Runtime
+logs/
+cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+*.pid
+*.log
+.env

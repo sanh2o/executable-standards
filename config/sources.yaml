@@ -1,0 +1,449 @@
+# Source-rights register (machine-readable). SOURCES.md is generated from this file by
+# scripts/render_sources.py; edit here, then re-render. Validated by es_core.schema.validate_source.
+#
+# access:  public_domain | open_licence | free_to_read | registration_required | paywalled
+# store:   hash_only  -> a private copy may sit in sources/raw/ (gitignored) to compute sha256; never published
+#          never      -> not downloaded at all; cards may state numeric facts with a <=25-word pinpoint only
+# role:    pilot (G1 candidate) | context | excluded
+# http_status: result of an automated check from the server on `checked` (some government sites refuse or
+#          time out for non-browser clients; that is recorded, not hidden).
+schema_version: 1
+sources:
+  # ------------------------------------------------------------------ civil_water: drinking-water nitrate
+  - id: US-40CFR141
+    jurisdiction: US
+    discipline: civil_water
+    title: "40 CFR Part 141, National Primary Drinking Water Regulations, §141.62 (inorganic MCLs)"
+    issuer: "US EPA (eCFR, Office of the Federal Register)"
+    url: "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-G/section-141.62"
+    access: public_domain
+    licence_note: "US federal government work (17 U.S.C. 105)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Live HTML; hash a dated eCFR point-in-time export when carding at G1."
+  - id: CA-HC-GCDWQ
+    jurisdiction: CA
+    discipline: civil_water
+    title: "Guidelines for Canadian Drinking Water Quality, Summary Table"
+    issuer: "Health Canada (Federal-Provincial-Territorial Committee on Drinking Water)"
+    url: "https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/water-quality/guidelines-canadian-drinking-water-quality-summary-table.html"
+    access: free_to_read
+    licence_note: "Crown copyright; canada.ca terms allow non-commercial reproduction with attribution (re-confirm at G1)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "timeout from server (canada.ca refuses or drops non-browser clients); URL from official site"
+    role: pilot
+    notes: "Guidelines become binding through provincial law; record the province when a card relies on it."
+  - id: IN-IS10500-2012
+    jurisdiction: IN
+    discipline: civil_water
+    title: "IS 10500:2012 Drinking Water — Specification (Second Revision)"
+    issuer: "Bureau of Indian Standards (copy posted by Public.Resource.Org)"
+    url: "https://law.resource.org/pub/in/bis/S06/is.10500.2012.pdf"
+    access: free_to_read
+    licence_note: "BIS copyright. Readable free at this public posting; no redistribution. Numeric limits only, never the table."
+    store: hash_only
+    sha256: "64260e66cbc1b44f7263ab9373dfb8064e81d12b1a280d24064f77675e77a80e"
+    checked: "2026-12-16"
+    http_status: "200 (application/pdf, 894,843 bytes)"
+    role: context
+    notes: "Cited by number and edition only. Numeric limits for cards come from CPHEEO 2024 Part A (government source). Private copy held for edition identification only; owner to confirm keeping it."
+  - id: IN-CPHEEO-WS-2024-A
+    jurisdiction: IN
+    discipline: civil_water
+    title: "Manual on Water Supply and Treatment Systems (Drink from Tap), Part A, 4th ed., March 2024"
+    issuer: "CPHEEO, Ministry of Housing and Urban Affairs"
+    url: "https://www.mohua.gov.in/static/uploads/2025/10/0eb252b5d7932a03e97fc364f9a503f3.pdf"
+    access: free_to_read
+    licence_note: "Government of India publication, free download. Hash and file held by the sibling project exc-india (read-only cross-link)."
+    store: hash_only
+    sha256: "5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279"
+    checked: "2026-12-16"
+    http_status: "not re-fetched; hash taken from exc-india SOURCES.md"
+    role: pilot
+    notes: "Read-only cross-link to exc-india; never modify that project."
+  - id: UK-WSWQR-2016
+    jurisdiction: UK
+    discipline: civil_water
+    title: "The Water Supply (Water Quality) Regulations 2016 (SI 2016/614), Schedule 1 (England)"
+    issuer: "UK Parliament / legislation.gov.uk"
+    url: "https://www.legislation.gov.uk/uksi/2016/614/schedule/1"
+    access: open_licence
+    licence_note: "Open Government Licence v3.0."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Wales, Scotland and Northern Ireland have parallel regulations."
+  - id: EU-DWD-2020-2184
+    jurisdiction: EU
+    discipline: civil_water
+    title: "Directive (EU) 2020/2184 on the quality of water intended for human consumption (recast), Annex I"
+    issuer: "European Parliament and Council (EUR-Lex)"
+    url: "https://eur-lex.europa.eu/eli/dir/2020/2184/oj"
+    access: open_licence
+    licence_note: "EU legal acts: reuse allowed under Commission Decision 2011/833/EU."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "202 (EUR-Lex bot challenge); ELI URI is the canonical identifier"
+    role: pilot
+    notes: "Binding on member states via transposition; values are minimum requirements."
+  - id: JP-MHLW-WQS-2003
+    jurisdiction: JP
+    discipline: civil_water
+    title: "Ministerial Ordinance on Water Quality Standards (MHLW Ordinance No. 101 of 2003)"
+    issuer: "Government of Japan (e-Gov Laws)"
+    url: "https://laws.e-gov.go.jp/law/415M60000100101"
+    access: public_domain
+    licence_note: "Statutes and ordinances are not copyright works (Copyright Act of Japan, art. 13)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Japanese text; drinking-water quality administration moved to the Ministry of the Environment in April 2024; check current ordinance name at G1."
+  - id: AU-NHMRC-ADWG
+    jurisdiction: AU
+    discipline: civil_water
+    title: "Australian Drinking Water Guidelines 2011 (current version)"
+    issuer: "National Health and Medical Research Council / NRMMC"
+    url: "https://www.nhmrc.gov.au/about-us/publications/australian-drinking-water-guidelines"
+    access: free_to_read
+    licence_note: "Free download; licence terms to be read from the PDF imprint at G1 (NHMRC commonly uses CC BY 4.0, unconfirmed)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "timeout from server; URL from official site"
+    role: pilot
+    notes: "Guideline values are health-based guidance; state health acts give them force."
+  # ------------------------------------------------------------------ electrical_grid: LV supply voltage band
+  - id: US-TX-16TAC-25-51
+    jurisdiction: US
+    discipline: electrical_grid
+    title: "16 Texas Administrative Code §25.51, Power Quality"
+    issuer: "Public Utility Commission of Texas (mirror: Cornell LII)"
+    url: "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-51"
+    access: public_domain
+    licence_note: "State administrative code; edicts of government are not copyrightable (Georgia v. Public.Resource.Org, 2020)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "US has no federal LV band; one state rule stands in for the US. ANSI C84.1 (excluded below) is the national reference most states cite."
+  - id: CA-HQ-VOLTAGE
+    jurisdiction: CA
+    discipline: electrical_grid
+    title: "Characteristics of the voltage supplied by the Hydro-Québec medium- and low-voltage systems"
+    issuer: "Hydro-Québec (Quebec)"
+    url: "https://www.hydroquebec.com/documents-data/official-publications/characteristics-voltage-medium-low-voltage.html"
+    access: free_to_read
+    licence_note: "Utility publication, free to read; no reuse licence stated. Its limits restate CSA CAN3-C235 (paywalled)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Provincial utility document stands in for Canada; technical PDF is French-only."
+  - id: IN-CEA-SAFETY-2023
+    jurisdiction: IN
+    discipline: electrical_grid
+    title: "CEA (Measures relating to Safety and Electric Supply) Regulations, 2023"
+    issuer: "Central Electricity Authority"
+    url: "https://cea.nic.in/notification/central-electricity-authority-measures-relating-to-safety-and-electric-supply-regulations-2023/?lang=en"
+    access: open_licence
+    licence_note: "Official Gazette matter; reproduction permitted by Indian Copyright Act 1957 s.52(1)(q)(i)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200 notification page; direct PDF link not resolved (guessed path 404)"
+    role: pilot
+    notes: "Voltage-variation clause to be located at G1; a draft 1st amendment (2025) is listed by CEA."
+  - id: IN-CERC-IEGC-2023
+    jurisdiction: IN
+    discipline: electrical_grid
+    title: "CERC (Indian Electricity Grid Code) Regulations, 2023"
+    issuer: "Central Electricity Regulatory Commission"
+    url: "https://www.cercind.gov.in/Regulations/180-Regulations.pdf"
+    access: open_licence
+    licence_note: "Official Gazette matter; reproduction permitted by Indian Copyright Act 1957 s.52(1)(q)(i)."
+    store: hash_only
+    sha256: "65d15233dd34ecf4d5bc5a898e47034d0349e7c59404de258cc062633fba2e25"
+    checked: "2026-12-16"
+    http_status: "200 (application/pdf)"
+    role: context
+    notes: "Grid frequency band (context for the 50 Hz/60 Hz physical parameter). Statement of Reasons flags a draft 49.95 vs 49.90 Hz discrepancy; verify notified clause at G1."
+  - id: UK-ESQCR-2002
+    jurisdiction: UK
+    discipline: electrical_grid
+    title: "Electricity Safety, Quality and Continuity Regulations 2002 (SI 2002/2665), regulation 27"
+    issuer: "UK Parliament / legislation.gov.uk"
+    url: "https://www.legislation.gov.uk/uksi/2002/2665/regulation/27"
+    access: open_licence
+    licence_note: "Open Government Licence v3.0."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Declared voltage and frequency tolerances at supply terminals."
+  - id: EU-RFG-2016-631
+    jurisdiction: EU
+    discipline: electrical_grid
+    title: "Commission Regulation (EU) 2016/631, network code on requirements for grid connection of generators (RfG)"
+    issuer: "European Commission (EUR-Lex)"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/631/oj"
+    access: open_licence
+    licence_note: "EU legal acts: reuse allowed under Commission Decision 2011/833/EU."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "202 (EUR-Lex bot challenge); ELI URI is the canonical identifier"
+    role: context
+    notes: "EU-level open law covers frequency ranges, not the LV consumer band (that is EN 50160, paywalled). EU LV band = documented gap unless a member-state statute is used."
+  - id: JP-EBA-ORD-1995
+    jurisdiction: JP
+    discipline: electrical_grid
+    title: "Ordinance for Enforcement of the Electricity Business Act (MITI Ordinance No. 77 of 1995), art. 38"
+    issuer: "Government of Japan (e-Gov Laws)"
+    url: "https://laws.e-gov.go.jp/law/407M50000400077"
+    access: public_domain
+    licence_note: "Statutes and ordinances are not copyright works (Copyright Act of Japan, art. 13)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Japanese text; article number to be confirmed against the current consolidated text at G1."
+  - id: AU-VIC-EDCOP-V3
+    jurisdiction: AU
+    discipline: electrical_grid
+    title: "Electricity Distribution Code of Practice, Version 3 (Victoria)"
+    issuer: "Essential Services Commission, Victoria"
+    url: "https://www.esc.vic.gov.au/sites/default/files/documents/Electricity%20Distribution%20Code%20of%20Practice%20-%20Version%203_0.pdf"
+    access: free_to_read
+    licence_note: "Free download; licence terms to be read from the imprint at G1."
+    store: hash_only
+    sha256: "c3825c92ea60f0488cc2169239defb4a7bf76a8c7417a367af808f4bea0f3186"
+    checked: "2026-12-16"
+    http_status: "200 (application/pdf, 1,195,642 bytes)"
+    role: pilot
+    notes: "State code stands in for Australia; AS 61000.3.100 (excluded) is the national reference."
+  # ------------------------------------------------------------------ life_safety_building: residential private stair
+  - id: US-ICC-IRC-2021
+    jurisdiction: US
+    discipline: life_safety_building
+    title: "International Residential Code 2021, R311.7.5 (stair risers and treads)"
+    issuer: "International Code Council"
+    url: "https://codes.iccsafe.org/content/IRC2021P2/chapter-3-building-planning"
+    access: free_to_read
+    licence_note: "ICC copyright; free read-only access online; no copying. Numeric facts only, from the state adoption where possible."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "403 to non-browser clients; readable in a browser"
+    role: pilot
+    notes: "Binds only through state/local adoption; record the adopting jurisdiction on the card."
+  - id: US-DOJ-ADA-2010
+    jurisdiction: US
+    discipline: life_safety_building
+    title: "2010 ADA Standards for Accessible Design (stairs 504, ramps 405)"
+    issuer: "US Department of Justice"
+    url: "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+    access: public_domain
+    licence_note: "US federal government work (17 U.S.C. 105)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: context
+    notes: "Public accommodations, not private dwellings; used for the later ramp archetype, not the private-stair pilot."
+  - id: CA-NRC-NBC-2020
+    jurisdiction: CA
+    discipline: life_safety_building
+    title: "National Building Code of Canada 2020, Division B, 9.8.4 (dimensions of risers, runs and treads)"
+    issuer: "National Research Council Canada (NRC Publications Archive)"
+    url: "https://nrc-publications.canada.ca/eng/view/object/?id=515340b5-f4e0-4798-be69-692e4ec423e8"
+    access: free_to_read
+    licence_note: "Free electronic download from NRC; Crown copyright, reproduction needs NRC permission."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200 (archive record page)"
+    role: pilot
+    notes: "Binds where a province adopts it; BC Building Code (bclaws.gov.bc.ca) is an open provincial alternative."
+  - id: IN-MBBL-2016
+    jurisdiction: IN
+    discipline: life_safety_building
+    title: "Model Building Bye-Laws 2016"
+    issuer: "Town and Country Planning Organisation, Ministry of Urban Development (copy hosted by Gorakhpur Development Authority)"
+    url: "https://www.gdagkp.in/Gda/pdf/MODEL-BUILDING-BYE-LAWS-2016.pdf"
+    access: free_to_read
+    licence_note: "Government guidance document; free download. Official MoHUA path returned 404, so a state development-authority copy is used; match against an official copy at G1."
+    store: hash_only
+    sha256: "29f29ed05ebb5ecb7948950d3d907c98165022b686f9433d1af8ff1c5e9420bf"
+    checked: "2026-12-16"
+    http_status: "200 (application/pdf, 2,870,197 bytes)"
+    role: pilot
+    notes: "Model only; states and cities adopt their own bye-laws. NBC 2016 Part 4 (excluded, BIS sale) is the national reference."
+  - id: UK-ADK-2013
+    jurisdiction: UK
+    discipline: life_safety_building
+    title: "Approved Document K: Protection from falling, collision and impact (2013 edition, England)"
+    issuer: "Department for Levelling Up, Housing and Communities (GOV.UK)"
+    url: "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf"
+    access: open_licence
+    licence_note: "Open Government Licence v3.0."
+    store: hash_only
+    sha256: "134e7b07b0730474efd6b5b65ce0bc7a9cf5db05bfa8491588b7884d42c10e51"
+    checked: "2026-12-16"
+    http_status: "200 (application/pdf, 2,112,810 bytes)"
+    role: pilot
+    notes: "Statutory guidance for England; Section 1 covers private stairs."
+  - id: JP-BSL-ORDER-1950
+    jurisdiction: JP
+    discipline: life_safety_building
+    title: "Order for Enforcement of the Building Standards Act (Cabinet Order No. 338 of 1950), art. 23"
+    issuer: "Government of Japan (e-Gov Laws)"
+    url: "https://laws.e-gov.go.jp/law/325CO0000000338"
+    access: public_domain
+    licence_note: "Statutes and orders are not copyright works (Copyright Act of Japan, art. 13)."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Japanese text; stair dimensions by building use."
+  - id: AU-ABCB-NCC-2022
+    jurisdiction: AU
+    discipline: life_safety_building
+    title: "National Construction Code 2022, Volume Two / ABCB Housing Provisions (stair construction)"
+    issuer: "Australian Building Codes Board"
+    url: "https://ncc.abcb.gov.au/"
+    access: open_licence
+    licence_note: "ABCB material is CC BY 4.0 (abcb.gov.au/copyright, checked 2026-12-16); the online reader may ask for a free account."
+    store: hash_only
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "200"
+    role: pilot
+    notes: "Check whether NCC 2025 has superseded 2022 in each state at G1 (edition-drift candidate)."
+  # ------------------------------------------------------------------ explicit copyright exclusions (never stored)
+  - id: EU-EN50160
+    jurisdiction: EU
+    discipline: electrical_grid
+    title: "EN 50160 Voltage characteristics of electricity supplied by public distribution networks"
+    issuer: "CENELEC (sold by national standards bodies)"
+    url: "https://www.cencenelec.eu/"
+    access: paywalled
+    licence_note: "Sale only. Never downloaded, stored, quoted or paraphrased beyond facts stated in open law."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: US-ANSI-C84-1
+    jurisdiction: US
+    discipline: electrical_grid
+    title: "ANSI C84.1 Electric Power Systems and Equipment — Voltage Ratings (60 Hz)"
+    issuer: "NEMA / ANSI"
+    url: "https://www.nema.org/"
+    access: paywalled
+    licence_note: "Sale only."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: CA-CSA-C235
+    jurisdiction: CA
+    discipline: electrical_grid
+    title: "CSA CAN3-C235 Preferred Voltage Levels for AC Systems, 0 to 50 000 V; and CSA C22.1 Canadian Electrical Code Part I"
+    issuer: "CSA Group"
+    url: "https://www.csagroup.org/store/"
+    access: paywalled
+    licence_note: "Sale (some regulation-referenced standards have view-only access); never stored."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: UK-BS7671
+    jurisdiction: UK
+    discipline: electrical_grid
+    title: "BS 7671 Requirements for Electrical Installations (IET Wiring Regulations)"
+    issuer: "BSI / IET"
+    url: "https://www.theiet.org/"
+    access: paywalled
+    licence_note: "Sale only."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: AU-ASNZS3000
+    jurisdiction: AU
+    discipline: [electrical_grid]
+    title: "AS/NZS 3000 Wiring Rules; AS 61000.3.100 steady-state voltage limits"
+    issuer: "Standards Australia"
+    url: "https://www.standards.org.au/"
+    access: paywalled
+    licence_note: "Sale only."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: IN-BIS-NBC-2016
+    jurisdiction: IN
+    discipline: [life_safety_building, electrical_grid]
+    title: "National Building Code of India 2016 (SP 7) and IS 732 wiring code"
+    issuer: "Bureau of Indian Standards"
+    url: "https://www.services.bis.gov.in/"
+    access: paywalled
+    licence_note: "Sold by BIS. Not downloaded or stored here."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: ""
+  - id: US-NFPA-70
+    jurisdiction: US
+    discipline: electrical_grid
+    title: "NFPA 70 National Electrical Code"
+    issuer: "National Fire Protection Association"
+    url: "https://www.nfpa.org/"
+    access: free_to_read
+    licence_note: "Free read-only online access after sign-in; copying not permitted."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded from storage)"
+    role: excluded
+    notes: ""
+  - id: XX-ISO-IEC-ASME-ASTM
+    jurisdiction: XX
+    discipline: [civil_water, electrical_grid, life_safety_building, mechanical_thermal, structural_loads]
+    title: "ISO, IEC (e.g. IEC 60038, 60364, 61008), ASME, ASTM, ASCE 7 and other sale-only standards"
+    issuer: "Various standards bodies"
+    url: "https://www.iso.org/"
+    access: paywalled
+    licence_note: "Sale only. Blanket exclusion; cite by number and edition only."
+    store: never
+    sha256: null
+    checked: "2026-12-16"
+    http_status: "n/a (excluded)"
+    role: excluded
+    notes: "XX = international / blanket row."

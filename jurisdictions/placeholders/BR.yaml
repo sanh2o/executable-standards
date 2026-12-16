@@ -1,0 +1,14 @@
+disclaimer: "Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard."
+code: "BR"
+name: "Brazil"
+status: community_placeholder
+maintainer: null
+# How to fill this in: CONTRIBUTING.md, section "Adding a jurisdiction". Only openly readable official texts;
+# no paywalled standard text; quotes of 25 words or fewer; every number lives in a clause card with units.
+disciplines:
+  civil_water: {open_primary_sources: [], notes: ""}
+  electrical_grid: {open_primary_sources: [], notes: ""}
+  life_safety_building: {open_primary_sources: [], notes: ""}
+  mechanical_thermal: {open_primary_sources: [], notes: ""}
+  structural_loads: {open_primary_sources: [], notes: ""}
+pilot_archetypes_wanted: [drinking_water_nitrate, lv_supply_voltage_band, residential_private_stair]

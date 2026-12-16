@@ -1,0 +1,19 @@
+name: Report a divergence or defect
+description: A "works in X, fails in Y" divergence or a machine-checkable defect inside one standard
+labels: [finding]
+body:
+  - type: markdown
+    attributes:
+      value: "Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard. Describe numbers and citations only: no guesses about motive, no verdicts on whether a limit is adequate."
+  - type: dropdown
+    id: bucket
+    attributes:
+      label: Proposed bucket
+      options: ["GOOD (physical_context_grounded)", "BAD (path_dependent_unharmonized)", "UGLY (deterministic_defect)", "POLICY_CHOICE (value_tradeoff_unverifiable)", "Not sure"]
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "Archetype inputs with units, each jurisdiction's clause and canonical URL, and the exact computation. For a defect, a minimal pytest that reproduces it."
+    validations: {required: true}
