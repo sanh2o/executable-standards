@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 from urllib.parse import urlencode
 
+import yaml
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
@@ -31,6 +32,8 @@ from es_core.schema import BUCKETS, CARD_ID_RE, ISSUE_ID_RE, SOURCE_ID_RE, TIER1
 from explorer import charts, data
 
 STATIC = Path(__file__).resolve().parent / "static"
+REPO_URL = "https://github.com/sanh2o/executable-standards"
+BEGAN = Path(__file__).resolve().parents[1] / "docs" / "how_this_began.yaml"
 CSP = ("default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'; "
        "frame-ancestors 'none'")
 SEC_HEADERS = {"content-security-policy": CSP, "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
@@ -43,6 +46,33 @@ BUCKET_TONE = {"GOOD": "sage", "BAD": "ochre", "UGLY": "terra", "POLICY_CHOICE":
 GATES = [("g0_scaffold", "G0", "Scaffold, guards, source audit"), ("g1_pilot", "G1", "Three-discipline pilot"),
          ("g2_dashboard", "G2", "Owner-only dashboard"), ("g3_public_release", "G3", "GitHub & Pages release"),
          ("g4_scale_out", "G4", "Scale-out (mechanical, structural)")]
+
+# public=True renders the static public edition (scripts/build_static.py): fixed scenario pages instead of the
+# form, no branch table, explicit .html links. The local dashboard keeps public=False.
+SITE = {"public": False}
+HREF_RE = re.compile(r'(<a\b[^>]*?\bhref=)"([^"]*)"')  # links only: never <base> or the stylesheet
+
+
+def cmp_href(a: str, s: str | None = None, uv: bool = False) -> str:
+    if SITE["public"]:
+        return f"compare/{a}/{s or 'default'}" + ("/with-unverified" if uv else "")
+    q = {"a": a}
+    if s:
+        q["s"] = s
+    if uv:
+        q["uv"] = "1"
+    return "compare?" + urlencode(q)
+
+
+def _static_href(m: re.Match) -> str:
+    lead, href = m.group(1), m.group(2)
+    if href.startswith(("http://", "https://", "mailto:", "#")) or href.startswith("static/"):
+        return m.group(0)
+    path, _, frag = href.partition("#")
+    path = path.split("?", 1)[0]
+    path = "index" if path in ("", "./") else path.rstrip("/")
+    return f'{lead}"{path}.html' + (f"#{frag}" if frag else "") + '"'
+
 
 app = FastAPI(title="ExecutableStandards (owner-only)", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -110,19 +140,29 @@ def crumbs(*parts: tuple[str, str | None]) -> str:
 
 def page(request: Request, title: str, active: str, body: str, status: int = 200) -> HTMLResponse:
     head = data.head()
-    nav = "".join(f'<a href="{href or "./"}"{" class=active" if href == active else ""}>{h(label)}</a>'
-                  for href, label in NAV)
+    pub = SITE["public"]
+    first = next(iter(PILOTS))
+    nav = "".join(f'<a href="{(cmp_href(first) if pub and href == "compare" else href) or "./"}"'
+                  f'{" class=active" if href == active else ""}>{h(label)}</a>' for href, label in NAV)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    if pub:
+        footer_note = (f"Static edition generated {stamp} from revision {h(head['sha'])}. Source code, clause cards and "
+                       "tests are in the repository; run <code>scripts/esctl.sh start</code> for the interactive comparator.")
+    else:
+        footer_note = (f"{h(head['branch'])} @ {h(head['sha'])}{' (uncommitted changes)' if head['dirty'] == 'yes' else ''}"
+                       f" · rendered {stamp} · read-only view of the repository")
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>{h(title)} · ExecutableStandards</title>
 <base href="{base_href(request.url.path)}"><link rel="stylesheet" href="static/styles.css"></head>
 <body><header class="mast"><div class="brand"><a class="wordmark" href="./">ExecutableStandards</a>
-<span class="mast-tag">Works in X, fails in Y · owner-only</span></div><nav class="tabs">{nav}</nav></header>
+<span class="mast-tag">Works in X, fails in Y · {"public edition" if pub else "owner-only"}</span></div><nav class="tabs">{nav}</nav></header>
 <p class="disclaimer-band">{h(DISCLAIMER)}</p>
 <main>{body}</main>
-<footer><p>{h(DISCLAIMER)}</p><p class="mono">{h(head['branch'])} @ {h(head['sha'])}{' (uncommitted changes)' if head['dirty'] == 'yes' else ''} · rendered {stamp} · read-only view of the repository</p></footer>
+<footer><p>{h(DISCLAIMER)}</p><p class="mono">{footer_note}</p></footer>
 </body></html>"""
+    if pub:
+        html = HREF_RE.sub(_static_href, html)
     return HTMLResponse(html, status_code=status)
 
 
@@ -185,7 +225,7 @@ def check_panel() -> str:
     if not st:
         return ('<div class="panel warn"><p>No check snapshot yet. Run <code>scripts/esctl.sh check</code> '
                 '(tests, objectivity guard, publish guard).</p></div>')
-    stale = st.get("sha") != head["sha"] or head["dirty"] == "yes"
+    stale = not SITE["public"] and (st.get("sha") != head["sha"] or head["dirty"] == "yes")
     rows = [("pytest", st.get("pytest", {}).get("summary", "?"), st.get("pytest", {}).get("ok")),
             ("objectivity guard", st.get("objectivity", {}).get("summary", "?"), st.get("objectivity", {}).get("ok")),
             ("publish guard (CI hygiene)", st.get("publish_ci", {}).get("summary", "?"),
@@ -200,6 +240,20 @@ def check_panel() -> str:
             'Re-run <code>scripts/esctl.sh check</code>.</p>' if stale else "")
     return (f'<div class="panel"><table class="kv">{body}</table><p class="muted mono">checked {when} at '
             f'{h(st.get("sha", "?"))}</p>{note}</div>')
+
+
+def how_this_began() -> str:
+    try:
+        b = yaml.safe_load(BEGAN.read_text(encoding="utf-8"))
+    except OSError:
+        return ""
+    steps = "".join(f"<li><code>{h(x)}</code></li>" for x in b.get("reproduce") or [])
+    rev = str(b.get("revision", ""))
+    return (f'<section class="began"><h2>How this began</h2><div class="panel"><p class="kicker">{h(b["title"])}</p>'
+            f'<p>{h(b["summary"])}</p><p class="muted">{h(b.get("rerun", ""))}</p>'
+            f'<p><a href="{h(REPO_URL)}/tree/{h(rev)}" rel="noopener noreferrer">Exact version tested</a> '
+            f'<span class="mono">({h(b.get("revision_tag", ""))} · {h(rev[:7])})</span>. From the repository root at '
+            f'that revision:</p><ol>{steps}</ol><p class="muted">{h(b.get("limits", ""))}</p></div></section>')
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -218,15 +272,21 @@ def progress(request: Request):
         "</td></tr>" for b in data.branches())
     tag_rows = "".join(f"<tr><td class=mono>{h(t['name'])}</td><td class=mono>{h(t['sha'])}</td>"
                        f"<td class=mono>{h(t['date'])}</td><td>{h(t['subject'])}</td></tr>" for t in data.tags())
+    branches_html = "" if SITE["public"] else (
+        '<section><h2>Branches</h2><table class="data"><thead><tr><th>Branch</th><th>Head</th><th>Committed</th>'
+        f'<th>Last commit</th><th>vs main</th><th></th></tr></thead><tbody>{branch_rows}</tbody></table></section>')
     body = hero(
         "Progress & branch monitor",
         f"{len(PILOTS)} pilot archetypes, {f['issues']} findings, {f['cards_verified']} of {f['cards']} clause cards "
         "read in the primary text",
         "Each discipline is built on its own <code>eng/*</code> branch and merged into <code>main</code> only when the "
         "full test suite, the unit checks and the objectivity guard pass. Gates stop for the owner.",
+        "Static public edition: generated from the repository, every number cited from a clause card. Read the "
+        "findings as cross-code comparison, not as design guidance." if SITE["public"] else
         "Nothing here is public. The publish guard blocks any release until the owner approves Gate G3.")
     body += f"""
 <section><h2>Gates</h2>{gate_strip(snap.gates)}</section>
+{how_this_began()}
 <section><h2>Funnel</h2><div class="stats">
 {stat(f['sources'], 'sources registered', f"{f['sources_hashed']} hashed · {f['sources_excluded']} excluded")}
 {stat(f['cards'], 'clause cards', f"{f['cards_verified']} verified · {f['cards'] - f['cards_verified']} unverified")}
@@ -235,9 +295,8 @@ def progress(request: Request):
 <p class="bucket-row">{bucket_counts} <a href="issues">open the ledger ›</a></p></section>
 <section><h2>Checks</h2>{check_panel()}</section>
 <section><h2>Coverage of Tier-1 jurisdictions</h2>{coverage_table(snap)}</section>
-<section><h2>Branches</h2><table class="data"><thead><tr><th>Branch</th><th>Head</th><th>Committed</th><th>Last commit</th>
-<th>vs main</th><th></th></tr></thead><tbody>{branch_rows}</tbody></table></section>
-<section><h2>Tags</h2><table class="data"><thead><tr><th>Tag</th><th>Commit</th><th>Date</th><th>Note</th></tr></thead>
+{branches_html}
+<section><h2>{'Development milestones' if SITE["public"] else 'Tags'}</h2><table class="data"><thead><tr><th>Tag</th><th>Commit</th><th>Date</th><th>Note</th></tr></thead>
 <tbody>{tag_rows or '<tr><td colspan=4 class=muted>no tags</td></tr>'}</tbody></table></section>"""
     return page(request, "Progress", "", body)
 
@@ -269,10 +328,30 @@ def input_text(q) -> str:
 @app.get("/compare", response_class=HTMLResponse)
 def comparator(request: Request):
     qp = request.query_params
-    pilot = PILOTS.get(qp.get("a", "")) or next(iter(PILOTS.values()))
+    return _comparator(request, qp.get("a", ""), qp.get("s"), qp.get("uv") == "1")
+
+
+@app.get("/compare/{a}/{s}", response_class=HTMLResponse)
+def comparator_scenario(request: Request, a: str, s: str):
+    if a not in PILOTS or s not in {x.key for x in PILOTS[a].scenarios}:
+        return not_found(request, f"{a}/{s}")
+    return _comparator(request, a, s, False)
+
+
+@app.get("/compare/{a}/{s}/with-unverified", response_class=HTMLResponse)
+def comparator_scenario_uv(request: Request, a: str, s: str):
+    if a not in PILOTS or s not in {x.key for x in PILOTS[a].scenarios}:
+        return not_found(request, f"{a}/{s}")
+    return _comparator(request, a, s, True)
+
+
+def _comparator(request: Request, a: str, s_key: str | None, uv: bool):
+    qp = {} if SITE["public"] else request.query_params
+    pilot = PILOTS.get(a) or next(iter(PILOTS.values()))
     arch = pilot.archetype
-    scen = next((s for s in pilot.scenarios if s.key == qp.get("s")), None)
-    uv = qp.get("uv") == "1"
+    scen = next((s for s in pilot.scenarios if s.key == s_key), None)
+    if SITE["public"] and scen is None:
+        scen = pilot.scenarios[0]
     overrides, errors, values = {}, {}, {}
     for name, dim in arch.dims.items():
         raw = qp.get(f"p_{name}")
@@ -290,11 +369,11 @@ def comparator(request: Request):
     snap = data.load()
     comp = pilot.module.run(overrides, cards=snap.cards)
 
-    tabs = "".join(f'<a href="compare?a={h(p.id)}"{" class=active" if p.id == pilot.id else ""}>'
+    tabs = "".join(f'<a href="{h(cmp_href(p.id))}"{" class=active" if p.id == pilot.id else ""}>'
                    f'{h(p.discipline.replace("_", " "))}<span class="mono">{h(p.id)}</span></a>'
                    for p in PILOTS.values())
     presets = "".join(
-        f'<a class="preset{" active" if scen and s.key == scen.key else ""}" href="compare?{urlencode({"a": pilot.id, "s": s.key})}">'
+        f'<a class="preset{" active" if scen and s.key == scen.key else ""}" href="{h(cmp_href(pilot.id, s.key))}">'
         f'{h(s.label)}<span class="mono">{h(", ".join(s.issues))}</span></a>' for s in pilot.scenarios)
     fields = "".join(
         f'<label class="field{" err" if n in errors else ""}"><span class="mono">{h(n)}</span>'
@@ -325,8 +404,23 @@ def comparator(request: Request):
         + ("".join(f' <span class="muted">also</span> <a class="mono" href="issues/{h(a)}">{h(a)}</a>'
                    for a in d.alternatives))
         + "</td><td>" + "; ".join(h(c.bound.label) for c in d.failing) + "</td></tr>" for d in divs)
-    q_uv = dict(qp)
-    q_uv["uv"] = "0" if uv else "1"
+    if SITE["public"]:
+        uv_href = cmp_href(pilot.id, scen.key if scen else None, not uv)
+    else:
+        q_uv = dict(qp)
+        q_uv["a"] = pilot.id
+        if scen and "s" not in q_uv:
+            q_uv["s"] = scen.key
+        q_uv["uv"] = "0" if uv else "1"
+        uv_href = "compare?" + urlencode(q_uv)
+    if SITE["public"]:
+        shown = "".join(f'<li><span class="mono">{h(n)}</span> = <span class="mono">{h(values[n])}</span></li>'
+                        for n in arch.dims)
+        inputs_html = (f'<div class="panel"><ul class="plain">{shown}</ul><p class="muted">This static edition shows '
+                       "the named scenarios. To try your own values, clone the repository and run "
+                       "<code>scripts/esctl.sh start</code>, then open <code>http://127.0.0.1:8785/compare</code>.</p></div>")
+    else:
+        inputs_html = None
     chart_html = "".join(
         f'<figure class="chart"><figcaption><span class="mono">{h(p)}</span> '
         f'{"(derived)" if p not in arch.dims else ""}</figcaption>{charts.band_chart(comp, p, i)}</figure>'
@@ -340,8 +434,8 @@ def comparator(request: Request):
         "Rows marked ? come from unverified cards: shown for orientation, left out of divergences by default.")
     body += f"""<nav class="arch-tabs">{tabs}</nav>
 <section><h2>Scenarios</h2><div class="presets">{presets}</div></section>
-<section><h2>Inputs</h2><form method="get" action="compare" class="inputs"><input type="hidden" name="a" value="{h(pilot.id)}">
-{fields}<button type="submit">Compare</button> <a href="compare?a={h(pilot.id)}" class="reset">reset to archetype</a></form>
+<section><h2>Inputs</h2>{inputs_html or f"""<form method="get" action="compare" class="inputs"><input type="hidden" name="a" value="{h(pilot.id)}">
+{fields}<button type="submit">Compare</button> <a href="compare?a={h(pilot.id)}" class="reset">reset to archetype</a></form>"""}
 {'<p class="warn-text">Fix the marked fields; the defaults are used for them meanwhile.</p>' if errors else ''}</section>
 <section class="cols"><div><h2>Quantities</h2><table class="data"><thead><tr><th>Quantity</th><th>Value</th><th></th></tr></thead>
 <tbody>{param_rows}</tbody></table></div>
@@ -351,7 +445,7 @@ def comparator(request: Request):
 quantity passes, terracotta = fails, dashed = unverified card. Hover a band for the clause; click it for the card.</p>
 {chart_html}</section>
 <section><h2>Works in X, fails in Y</h2><p class="muted">{'Including' if uv else 'Excluding'} rule sets built from unverified cards ·
-<a href="compare?{h(urlencode(q_uv))}">{'exclude' if uv else 'include'} them</a></p>
+<a href="{h(uv_href)}">{'exclude' if uv else 'include'} them</a></p>
 <table class="data"><thead><tr><th>Works → fails</th><th>Bucket</th><th>Issue</th><th>Failing bound(s)</th></tr></thead>
 <tbody>{div_rows or '<tr><td colspan=4 class=muted>No divergence: every rule set gives the same verdict.</td></tr>'}</tbody></table></section>"""
     return page(request, "Comparator", "compare", body)
@@ -392,7 +486,8 @@ def ledger(request: Request):
         "Every finding has exactly one bucket. GOOD cites a physical parameter; BAD states its evidence status and "
         "never a motive; UGLY ships a reproducer test; POLICY_CHOICE states the delta and stops.",
         "L0 table → L1 finding → L2 clause card → L3 source: three clicks from here to the primary text.")
-    body += f"""<section class="facets">{''.join(facets)}</section>
+    facet_html = ("" if SITE["public"] else f'<section class="facets">{"".join(facets)}</section>')
+    body += f"""{facet_html}
 <section><table class="data ledger"><thead><tr><th>ID</th><th>Bucket</th><th>Works → fails</th><th>Discipline</th>
 <th>State</th><th>Quantitative delta</th></tr></thead><tbody>{trs or '<tr><td colspan=6 class=muted>No finding matches.</td></tr>'}
 </tbody></table></section>"""
@@ -406,7 +501,7 @@ def card_mini(card: Mapping[str, Any], from_issue: str) -> str:
     quote = (f'<blockquote>{h(src["pinpoint_quote"])}</blockquote>' if src.get("pinpoint_quote")
              else '<p class="muted">No quote: the clause has not been read in the primary text.</p>')
     return (f'<article class="card-mini"><header><span class="jur">{h(card["jurisdiction"])}</span>'
-            f'<a class="mono" href="cards/{h(card["id"])}?{urlencode({"from": from_issue})}">{h(card["id"])}</a>'
+            f'<a class="mono" href="cards/{h(card["id"])}{"" if SITE["public"] else "?" + urlencode({"from": from_issue})}">{h(card["id"])}</a>'
             f'{ver_badge(card)}</header><p class="clause">{h(src["clause"])}</p>{quote}'
             f'<ul class="bounds">{bounds}</ul><p class="src">source <a class="mono" href="sources/{h(src["source_id"])}">'
             f'{h(src["source_id"])}</a></p></article>')
@@ -435,11 +530,10 @@ def issue_page(request: Request, issue_id: str):
     sc = scenario_for_issue(issue_id)
     if sc:
         p, s = sc
-        q = {"a": p.id, "s": s.key}
-        if any(not is_verified(snap.cards[c]) for c in i.get("cards") or [] if c in snap.cards):
-            q["uv"] = "1"  # the pair involves an unverified card, hidden by default
-        facts.append(("Reproduce", f'<a href="compare?{h(urlencode(q))}">open “{h(s.label)}” in the comparator</a>'
-                      + (" (with unverified cards shown)" if "uv" in q else "")))
+        # the pair involves an unverified card, hidden by default, so open the view that shows it
+        uv = any(not is_verified(snap.cards[c]) for c in i.get("cards") or [] if c in snap.cards)
+        facts.append(("Reproduce", f'<a href="{h(cmp_href(p.id, s.key, uv))}">open “{h(s.label)}” in the comparator</a>'
+                      + (" (with unverified cards shown)" if uv else "")))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     cited = [snap.cards[c] for c in i.get("cards") or [] if c in snap.cards]
     body = crumbs(("L0 ledger", "issues"), (f"L1 {issue_id}", None))

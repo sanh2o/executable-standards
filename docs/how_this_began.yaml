@@ -1,0 +1,20 @@
+disclaimer: "Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard."
+# Shown as "How this began" on the public site and copied into README.md ("First working version").
+# Keep the first demonstration stable; date later improvements separately (Meta OUTREACH convention).
+title: "December 2026 · ExecutableStandards"
+date: "2026-12-16"
+revision: "afa07d961b112b34756a8b7558ab7a9ea46c876b"
+revision_tag: "g1-pilot"
+summary: >-
+  On 16 December 2026 we encoded clauses from openly published codes of seven Tier-1 jurisdictions as
+  unit-checked rules and evaluated the same three designs against each of them. A private stair with a
+  178 mm riser and a 254 mm going meets the Australian, Indian, Japanese and UK rules and is 1 mm short of
+  Canada's 255 mm minimum run. A tap-water sample with 44.6 mg/L nitrate meets India's limit of 45 mg/L as
+  nitrate and exceeds the US and Japanese limit of 10 mg/L as nitrogen (44.27 mg/L as nitrate). India's Model
+  Building Bye-Laws 2016 allow 12 risers per flight in one clause and 15 in another.
+rerun: "Same day: the pilot tests passed with Python 3.12.3, pint 0.26.2 and hypothesis 6.176.1 (41 tests, 4.3 s on one host)."
+reproduce:
+  - "pip install -r requirements.txt"
+  - "python -m pytest tests/life_safety_building tests/civil_water tests/electrical_grid tests/issues"
+  - "python scripts/findings_report.py --check"
+limits: "This reproduces the implementation. Reading each cited clause in its official text is the independent check."
