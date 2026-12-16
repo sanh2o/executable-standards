@@ -1,0 +1,50 @@
+id: IN-MBBL-2016-4.17.4.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- residential_private_stair
+source:
+  source_id: IN-MBBL-2016
+  clause: Clause 4.17.4.1 Maximum riser
+  pinpoint_quote: The maximum height of riser shall be 190 mm for residential buildings … and these shall be limited
+    to 12 per flight.
+kind: limit
+summary: 'Residential buildings: riser at most 190 mm; at most 12 risers per flight.'
+applicability: India (model bye-laws); residential buildings
+inputs:
+- name: riser
+  unit: mm
+- name: risers_per_flight
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: riser
+  op: <=
+  value: 190
+  unit: mm
+  label: max riser (residential)
+- param: risers_per_flight
+  op: <=
+  value: 12
+  unit: dimensionless
+  label: max risers per flight
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+- tests/issues/test_es_issue_0001.py
+verifiable_claims:
+- 'Clause 4.17.4.1: residential riser at most 190 mm; 12 risers per flight'
+non_verifiable_boundaries:
+- Model bye-laws; binding only where a state or city adopts them
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the MBBL 2016 PDF (sha256 29f29ed0…), clause 4.17.4.1 read directly
+status: tested

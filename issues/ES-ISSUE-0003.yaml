@@ -1,0 +1,38 @@
+id: ES-ISSUE-0003
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: residential_private_stair
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - JP
+  fails_in:
+  - AU
+  - CA
+  - IN
+  - UK
+quantitative_delta: 'Maximum riser: JP 230 mm vs UK 220, CA 200, IN 190, AU 190 mm. Minimum going: JP 150 mm vs
+  CA 255, IN 250, AU 240, UK 220 mm. A 220/200 mm stair (pitch 47.7 degrees) meets the JP dwelling proviso and fails
+  at least one limit in each of the other four.'
+cards:
+- JP-BSLO-23
+- AU-NCC-2022-H11.2.2
+- CA-NBC-2020-9.8.4.1
+- CA-NBC-2020-9.8.4.2
+- IN-MBBL-2016-4.17.3
+- IN-MBBL-2016-4.17.4.1
+- UK-ADK-2013-T1.1
+archetype_inputs:
+  riser: 220 mm
+  going: 200 mm
+verifiable_claims:
+- Each limit is read from the cited clause
+- atan(220/200) = 47.7 degrees, above the UK 42 degree maximum
+non_verifiable_boundaries:
+- Reasons for the Japanese dwelling proviso (not stated in the article)
+- Relative fall risk of the two geometries
+neutral_summary: Japan's dwelling-stair proviso allows risers up to 230 mm and treads down to 150 mm. A 220/200
+  mm stair meets it and does not meet the riser, going or pitch limits of Australia, Canada, India or the UK.
+state: agent_verified

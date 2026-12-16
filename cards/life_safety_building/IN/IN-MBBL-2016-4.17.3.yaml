@@ -1,0 +1,43 @@
+id: IN-MBBL-2016-4.17.3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- residential_private_stair
+source:
+  source_id: IN-MBBL-2016
+  clause: Clause 4.17.3 Minimum tread
+  pinpoint_quote: The minimum width of tread without nosing shall be 250 mm for residential buildings.
+kind: limit
+summary: 'Residential buildings: tread width without nosing at least 250 mm.'
+applicability: India (model bye-laws); residential buildings
+inputs:
+- name: going
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: going
+  op: '>='
+  value: 250
+  unit: mm
+  label: min tread (residential)
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+verifiable_claims:
+- 'Clause 4.17.3: residential tread at least 250 mm without nosing'
+non_verifiable_boundaries:
+- Model bye-laws; binding only where a state or city adopts them
+- '''tread width without nosing'' is compared as going'
+- Compared at zero nosing projection, so tread depth equals going (archetype assumption).
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the MBBL 2016 PDF (sha256 29f29ed0…), clause 4.17.3 read directly
+status: tested

@@ -1,0 +1,49 @@
+id: CA-NBC-2020-9.8.4.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: CA
+archetypes:
+- residential_private_stair
+source:
+  source_id: CA-NRC-NBC-2020
+  clause: Division B, 9.8.4.1.(1), Table 9.8.4.1.
+  page: 9-22
+  pinpoint_quote: the rise, which is measured as the vertical nosing-to-nosing distance, shall comply with Table
+    9.8.4.1.
+kind: limit
+summary: 'Private stairs (serving single dwelling units): rise at most 200 mm and at least 125 mm.'
+applicability: Canada (model code); private stair
+inputs:
+- name: riser
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: riser
+  op: <=
+  value: 200
+  unit: mm
+  label: max rise (private)
+- param: riser
+  op: '>='
+  value: 125
+  unit: mm
+  label: min rise (private)
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+verifiable_claims:
+- Table 9.8.4.1 private rise max 200 mm, min 125 mm
+non_verifiable_boundaries:
+- Model code; binds where a province or territory adopts it
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the NRC PDF (sha256 77c5b044…), Table 9.8.4.1 read directly; Note A-9.8.4 read (no rationale
+    for values)
+status: tested

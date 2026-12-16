@@ -1,0 +1,31 @@
+id: ES-ISSUE-0004
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: residential_private_stair
+bucket: BAD
+bucket_code: path_dependent_unharmonized
+jurisdictions:
+  works_in:
+  - US
+  fails_in:
+  - CA
+quantitative_delta: 'Minimum going: US 10 in (254.0 mm exactly) vs CA 255 mm. The 1.0 mm gap is smaller than the
+  5 mm step to which the CA value is rounded.'
+evidence_status: no_physical_basis_found_in_primary_text
+cards:
+- US-IRC-2021-R311.7.5
+- CA-NBC-2020-9.8.4.2
+archetype_inputs:
+  riser: 178 mm
+  going: 254 mm
+verifiable_claims:
+- 10 in = 254.0 mm exactly (pint)
+- CA minimum run 255 mm (Table 9.8.4.2, verified)
+- NBC Note A-9.8.4 gives no rationale for the run values
+non_verifiable_boundaries:
+- The US value is not yet read in the primary text (ICC site refuses automated access)
+- Why the metric value is 255 mm (not documented in the text read)
+neutral_summary: 'The common 7 in / 10 in stair has a 254.0 mm going, 1 mm below Canada''s 255 mm minimum run for
+  private stairs. Candidate only: the US value still has to be read in the IRC text.'
+state: candidate
