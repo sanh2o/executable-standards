@@ -166,3 +166,6 @@ footer { border-top: 1px solid var(--strong); padding: 1rem 2rem 2rem; color: va
   .cols { grid-template-columns: 1fr; }
   dl.facts { grid-template-columns: 1fr; }
 }
+.began .panel { border-left: 4px solid var(--indigo); }
+.began .kicker { color: var(--indigo); }
+.began ol { margin: 0.3rem 0 0.6rem; }

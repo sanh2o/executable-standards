@@ -2,27 +2,48 @@
 
 > Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
 
-ExecutableStandards turns openly available engineering standards, statutory codes and official manuals into
-`pint` unit-checked Python specifications, YAML clause cards and deterministic `pytest`/`hypothesis` tests. It
-then evaluates **the same physical design archetype** across jurisdictions: *works in X, fails in Y*.
+**Works in X, fails in Y.** ExecutableStandards turns openly available engineering codes, statutes and
+official manuals into `pint` unit-checked Python, YAML clause cards and deterministic `pytest`/`hypothesis`
+tests, then evaluates **the same physical design** against every jurisdiction's rules.
 
-Every divergence goes into exactly one of four buckets:
+- **Public edition (static, no JavaScript):** https://sanh2o.github.io/executable-standards/
+- **Findings report:** [`docs/G1_FINDINGS.md`](docs/G1_FINDINGS.md) (generated from the cards and issue records)
+- **Sources:** [`SOURCES.md`](SOURCES.md) (official URLs, access results, SHA-256 of each copy read)
+
+## Four buckets
+
+Every divergence gets exactly one bucket. The comparator never assigns one itself: a bucket comes from an
+issue record, and a record labels a pair only when its whole works/fails pattern holds for the inputs
+evaluated. Anything else shows as `UNCLASSIFIED`.
 
 | Bucket | Code | Rule |
 |---|---|---|
-| `GOOD` | `physical_context_grounded` | Explained by a cited physical, climatic, grid or hazard parameter. |
-| `BAD` | `path_dependent_unharmonized` | Same physical regime, different convention. Must set `evidence_status`. |
-| `UGLY` | `deterministic_defect` | Machine-checkable defect inside one text. Ships with `tests/issues/test_es_issue_NNNN.py`. |
-| `POLICY_CHOICE` | `value_tradeoff_unverifiable` | Risk-tolerance or return-period choice. The delta is stated and nothing more. |
-
-The comparator never assigns a bucket itself. Buckets come only from reviewed issue records. An unreviewed
-divergence shows as `UNCLASSIFIED`.
+| `GOOD` | `physical_context_grounded` | Explained by a cited physical parameter (e.g. grid frequency). |
+| `BAD` | `path_dependent_unharmonized` | Same physical regime, different convention: here, a delta smaller than a rounding step. States its `evidence_status`; never a motive. |
+| `UGLY` | `deterministic_defect` | A machine-checkable defect inside one text, with a standalone reproducer in `tests/issues/`. |
+| `POLICY_CHOICE` | `value_tradeoff_unverifiable` | A different chosen value. The delta is stated and nothing more. |
 
 ## Status
 
-Gate G0: scaffold, guards and source-rights audit. There are no clause cards or findings yet. Tier-1
-jurisdictions: US, CA, IN, UK, EU, JP, AU. Other countries are community placeholders in
-`jurisdictions/placeholders/`, open for pull requests (see `CONTRIBUTING.md`).
+Pilot of three archetypes in three disciplines across the Tier-1 jurisdictions US, CA, IN, UK, EU, JP and AU:
+a residential private stair (`life_safety_building`), nitrate in drinking water (`civil_water`) and the
+low-voltage supply band (`electrical_grid`). 23 clause cards (17 read in the
+primary text; the rest are marked unverified, shown for orientation and never used in a finding) and
+12 findings: 2 GOOD, 3 BAD, 1 UGLY, 6 POLICY_CHOICE. Other countries are
+community placeholders in `jurisdictions/placeholders/`, open for pull requests (see `CONTRIBUTING.md`).
+
+## First working version
+
+> **December 2026 · ExecutableStandards.** On 16 December 2026 we encoded clauses from openly published codes of seven Tier-1 jurisdictions as unit-checked rules and evaluated the same three designs against each of them. A private stair with a 178 mm riser and a 254 mm going meets the Australian, Indian, Japanese and UK rules and is 1 mm short of Canada's 255 mm minimum run. A tap-water sample with 44.6 mg/L nitrate meets India's limit of 45 mg/L as nitrate and exceeds the US and Japanese limit of 10 mg/L as nitrogen (44.27 mg/L as nitrate). India's Model Building Bye-Laws 2016 allow 12 risers per flight in one clause and 15 in another. Same day: the pilot tests passed with Python 3.12.3, pint 0.26.2 and hypothesis 6.176.1 (41 tests, 4.3 s on one host).
+
+[Exact version tested](https://github.com/sanh2o/executable-standards/tree/afa07d961b112b34756a8b7558ab7a9ea46c876b) (tag `g1-pilot`). From the
+repository root at that revision:
+
+   1. `pip install -r requirements.txt`
+   2. `python -m pytest tests/life_safety_building tests/civil_water tests/electrical_grid tests/issues`
+   3. `python scripts/findings_report.py --check`
+
+This reproduces the implementation. Reading each cited clause in its official text is the independent check.
 
 ## Layout
 
@@ -31,11 +52,14 @@ jurisdictions: US, CA, IN, UK, EU, JP, AU. Other countries are community placeho
 | `es_core/_units.py` | Shared pint registry; `clause_boundary` rejects bare numbers and wrong dimensions |
 | `es_core/schema.py` | Card, issue, source and registry rules, including the four-bucket rules |
 | `es_core/comparator.py` | Archetypes, rule sets, verdicts, works-in/fails-in pairs |
+| `es_core/cards.py` | Builds one rule set per jurisdiction from the clause cards' `bounds` |
 | `es_core/objectivity_guard.py` | Disclaimer everywhere, neutral wording, POLICY_CHOICE without verdicts |
-| `es_core/publish_guard.py` | Clean-room, hygiene and quote-length checks; blocks release until Gate G3 approval |
-| `config/sources.yaml` → `SOURCES.md` | Source-rights register (URL, licence, access, SHA-256, exclusions) |
-| `jurisdictions/registry.yaml` | Tier-1 active jurisdictions and community placeholders |
-| `cards/`, `issues/`, `archetypes/`, `disciplines/` | Filled from Gate G1 on |
+| `es_core/publish_guard.py` | Clean-room, hygiene and quote-length checks; release gate |
+| `disciplines/` | One archetype per discipline (`registry.py` lists the named scenarios) |
+| `cards/`, `issues/` | Clause cards (one clause, its bounds with units, a pinpoint quote) and findings |
+| `config/sources.yaml` → `SOURCES.md` | Source-rights register |
+| `explorer/` | The dashboard: comparator, issue ledger (finding → card → source), jurisdictions |
+| `scripts/build_static.py` | The static public edition (GitHub Pages) |
 
 ## Run
 
@@ -43,12 +67,19 @@ jurisdictions: US, CA, IN, UK, EU, JP, AU. Other countries are community placeho
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest
 .venv/bin/python -m es_core.objectivity_guard
-.venv/bin/python -m es_core.publish_guard --ci
+scripts/esctl.sh start          # interactive comparator on http://127.0.0.1:8785/
 ```
 
-## Copyright
+## What this tool does not say
 
-Only official texts that are free to read are used. Source documents are never committed: the repository
-holds clean-room code, own-words summaries, numbers with units, canonical URLs, SHA-256 hashes and pinpoint
-quotes of 25 words or fewer. Paywalled standards (ISO, IEC, EN, BS, ASTM, ASME, CSA, AS/NZS, BIS sale titles)
-are cited by number and edition only. See `SOURCES.md`.
+It does not judge whether any limit is adequate or safe, why a committee chose a value, how well rules are
+enforced, or whether a real design complies with the law. Each card and finding lists its verifiable claims
+and the boundaries of what can be verified.
+
+## Copyright and licence
+
+Only official texts that are free to read are used, and no source document is committed. The repository holds
+clean-room code, own-words summaries, numbers with units, canonical URLs, SHA-256 hashes and pinpoint quotes
+of 25 words or fewer. Paywalled standards (ISO, IEC, EN, BS, ASTM, ASME, CSA, AS/NZS, BIS sale titles) are
+cited by number and edition only. Code: MIT. Cards, findings and documentation: CC BY 4.0. The official texts
+remain their publishers'. See [`LICENSE`](LICENSE).
