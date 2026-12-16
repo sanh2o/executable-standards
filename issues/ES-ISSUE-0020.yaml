@@ -1,0 +1,36 @@
+id: ES-ISSUE-0020
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+archetype: lv_supply_voltage
+bucket: GOOD
+bucket_code: physical_context_grounded
+jurisdictions:
+  works_in:
+  - AU
+  - UK
+  fails_in:
+  - US
+quantitative_delta: 'System frequency 50 Hz (GB, Victoria) vs 60 Hz (Texas): a 10 Hz (20 % of 50 Hz) difference.
+  A device built for 50 Hz meets the GB and Victorian frequency and not the Texan one.'
+physical_parameter:
+  name: system frequency
+  values:
+  - 50 Hz (GB, ESQCR reg 27(2); Victoria EDCoP 20.3.1)
+  - 60 Hz (Texas, 16 TAC 25.51(b))
+  citation: UK-ESQCR-2002-27; AU-VIC-EDCOP-20.3; US-TX-16TAC-25.51
+cards:
+- UK-ESQCR-2002-27
+- AU-VIC-EDCOP-20.3
+- US-TX-16TAC-25.51
+archetype_inputs:
+  voltage_pu: 1.0652
+  system_frequency: 50 Hz
+verifiable_claims:
+- Each frequency is read from the cited clause
+- The voltage in this scenario is inside the GB and Victorian bands
+non_verifiable_boundaries:
+- How a particular device behaves at 60 Hz (depends on the device)
+neutral_summary: Great Britain and Victoria run their systems at 50 Hz and Texas at 60 Hz. A device built for 50
+  Hz meets the frequency of the first two and not of Texas; the difference is the physical frequency of the grid.
+state: agent_verified

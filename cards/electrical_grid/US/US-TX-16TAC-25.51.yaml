@@ -1,0 +1,49 @@
+id: US-TX-16TAC-25.51
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: US
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: US-TX-16TAC-25-51
+  clause: 16 TAC 25.51(a)(2) and (b)
+  pinpoint_quote: Each electric utility supplying alternating current shall adopt a standard frequency of 60 Hertz.
+kind: limit
+summary: Texas utilities use a standard frequency of 60 Hz. Distribution voltage limits are those of ANSI C84.1,
+  which this text does not reproduce.
+applicability: Texas, United States (standing in for US); electric utilities
+inputs:
+- name: system_frequency
+  unit: Hz
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: system_frequency
+  op: '>='
+  value: 60
+  unit: Hz
+  label: standard frequency 60 Hz
+- param: system_frequency
+  op: <=
+  value: 60
+  unit: Hz
+  label: standard frequency 60 Hz
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- '25.51(b): standard frequency 60 Hertz'
+- '25.51(a)(2): distribution voltages within the limits of the current ANSI C84.1 (no numbers in the rule)'
+non_verifiable_boundaries:
+- 'US LV voltage band: a documented gap (ANSI C84.1 is paywalled)'
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: Cornell LII HTML of 16 TAC 25.51 fetched 2026-12-16, read directly
+status: tested

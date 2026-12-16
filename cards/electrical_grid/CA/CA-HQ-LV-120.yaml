@@ -1,0 +1,47 @@
+id: CA-HQ-LV-120
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: CA
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: CA-HQ-VOLTAGE
+  clause: Voltage limits at the point of delivery, single-phase 120/240 V (from CAN3-C235)
+  pinpoint_quote: ''
+kind: limit
+summary: Normal operating limits 110 to 125 V on a 120 V service. NOT read in the primary text.
+applicability: Quebec, Canada; single-phase 120/240 V service
+inputs:
+- name: voltage_pu
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: voltage_at_120v
+  op: '>='
+  value: 110
+  unit: V
+  label: normal minimum (unverified)
+- param: voltage_at_120v
+  op: <=
+  value: 125
+  unit: V
+  label: normal maximum (unverified)
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- Values seen only in a web-search summary of a Hydro-Québec page
+non_verifiable_boundaries:
+- Hydro-Québec stands in for Canada
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: hydroquebec.com serves an 'unavailable from abroad' page to the server; values from a search summary
+status: tested

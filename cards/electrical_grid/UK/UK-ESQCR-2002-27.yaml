@@ -1,0 +1,62 @@
+id: UK-ESQCR-2002-27
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: UK
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: UK-ESQCR-2002
+  clause: Regulation 27(2) and 27(3)(a)-(b)
+  pinpoint_quote: in the case of a low voltage supply, a variation not exceeding 10 per cent above or 6 per cent
+    below the declared voltage
+kind: limit
+summary: LV supply declared at 230 V and 50 Hz; permitted variation +10 % / -6 % of the declared voltage.
+applicability: Great Britain (E+W+S); LV supply terminals
+inputs:
+- name: voltage_pu
+  unit: dimensionless
+- name: system_frequency
+  unit: Hz
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: voltage_pu
+  op: '>='
+  value: 0.94
+  unit: dimensionless
+  label: -6 % of declared voltage
+- param: voltage_pu
+  op: <=
+  value: 1.1
+  unit: dimensionless
+  label: +10 % of declared voltage
+- param: system_frequency
+  op: '>='
+  value: 50
+  unit: Hz
+  label: declared frequency 50 Hz
+- param: system_frequency
+  op: <=
+  value: 50
+  unit: Hz
+  label: declared frequency 50 Hz
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- 'Reg 27(2): declared frequency 50 hertz, LV declared voltage 230 volts phase to neutral'
+- 'Reg 27(3)(b): LV variation not exceeding 10 per cent above or 6 per cent below'
+- 'Reg 27(3)(a): frequency variation not exceeding 1 per cent'
+non_verifiable_boundaries:
+- '''Unless otherwise agreed in writing'' allows other declared values'
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: legislation.gov.uk HTML of regulation 27 fetched 2026-12-16, read directly
+status: tested
