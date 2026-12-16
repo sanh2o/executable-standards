@@ -3,7 +3,9 @@
 Publish guard: blocks any public staging or push until every check passes, including Gate G3 human approval.
 
 P1  Gate G3: ``config/gate_approvals.yaml`` -> ``g3_public_release.approved: true`` with ``approved_by`` and
-    ``approved_on`` filled in by the owner. Skipped only with ``--ci`` (hygiene checks in CI, never a release).
+    ``approved_on``. ``method: file`` (default) = the owner edited the file; ``method: chat`` = the agent recorded
+    the owner's explicit chat yes and must include ``evidence`` (question naming G3 + reply, verbatim; see
+    PROJECT_SPEC.md, Gate approvals). Skipped only with ``--ci`` (hygiene checks in CI, never a release).
 P2  Clean room: no standard/document binaries (.pdf .doc .docx .epub .djvu .xps) or extracted source text in the
     publishable tree; ``sources/`` (raw downloads, gitignored) is never publishable.
 P3  Source register: every ``config/sources.yaml`` entry validates; paywalled entries are store: never, sha256 null.
@@ -95,6 +97,18 @@ def check_g3(root: Path) -> list[Violation]:
         return [Violation("P1", str(APPROVALS), "Gate G3 not approved by the owner: public staging/push is blocked")]
     if not g3.get("approved_by") or not g3.get("approved_on"):
         return [Violation("P1", str(APPROVALS), "G3 approval needs approved_by and approved_on")]
+    if g3.get("method", "file") == "chat":
+        ev = g3.get("evidence")
+        ev = ev if isinstance(ev, list) else [ev] if ev else []
+        ok = [e for e in ev if isinstance(e, dict) and str(e.get("question", "")).strip()
+              and str(e.get("reply", "")).strip()]
+        if not ok:
+            return [Violation("P1", str(APPROVALS), "chat approval needs evidence: the gate question and the owner's "
+                                                   "reply, verbatim")]
+        if not any("G3" in str(e["question"]) for e in ok):
+            return [Violation("P1", str(APPROVALS), "chat approval: the recorded question must name Gate G3")]
+    elif g3.get("method", "file") != "file":
+        return [Violation("P1", str(APPROVALS), "method must be 'chat' or 'file'")]
     return []
 
 

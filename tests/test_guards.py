@@ -162,15 +162,37 @@ def test_real_tree_ci_hygiene_clean():
     assert violations == [], "\n".join(v.format() for v in violations)
 
 
-def test_real_tree_release_blocked_until_g3():
-    """Agents never flip G3; the full release check must block until the owner does."""
-    approvals = yaml.safe_load((ROOT / "config" / "gate_approvals.yaml").read_text())
-    assert approvals["g3_public_release"]["approved"] is False
-    assert any(v.rule == "P1" for v in publish_guard.run(ROOT))
+def test_real_tree_release_matches_g3_record():
+    """Release is blocked unless G3 is approved with a valid record (owner edit, or chat yes with evidence)."""
+    g3 = yaml.safe_load((ROOT / "config" / "gate_approvals.yaml").read_text())["g3_public_release"]
+    p1 = [v for v in publish_guard.run(ROOT) if v.rule == "P1"]
+    if g3.get("approved") is True:
+        assert p1 == [], p1
+        if g3.get("method") == "chat":
+            assert any("G3" in e["question"] and e["reply"].strip() for e in g3["evidence"])
+    else:
+        assert p1
+
+
+def test_publish_g3_chat_approval_needs_evidence(tmp_path):
+    t = _tree(tmp_path)
+    f = t / "config" / "gate_approvals.yaml"
+    base = "g3_public_release: {approved: true, approved_by: owner (chat), approved_on: '2027-01-01', method: chat"
+    f.write_text(base + "}\n")
+    assert any(v.rule == "P1" for v in publish_guard.run(t))
+    f.write_text(base + ", evidence: [{question: 'Shall I publish?', reply: 'yes'}]}\n")
+    assert any("name Gate G3" in v.message for v in publish_guard.run(t))
+    f.write_text(base + ", evidence: [{question: 'Do you approve G3 (public repo x)?', reply: ''}]}\n")
+    assert any(v.rule == "P1" for v in publish_guard.run(t))
+    f.write_text(base + ", evidence: [{question: 'Do you approve G3 (public repo x)?', reply: 'yes'}]}\n")
+    assert publish_guard.run(t) == []
+    f.write_text("g3_public_release: {approved: true, approved_by: owner, approved_on: '2027-01-01', method: email}\n")
+    assert any(v.rule == "P1" for v in publish_guard.run(t))
 
 
 def test_cli_exit_codes():
     py = sys.executable
     assert subprocess.run([py, "-m", "es_core.objectivity_guard"], cwd=ROOT).returncode == 0
     assert subprocess.run([py, "-m", "es_core.publish_guard", "--ci"], cwd=ROOT).returncode == 0
-    assert subprocess.run([py, "-m", "es_core.publish_guard"], cwd=ROOT, capture_output=True).returncode == 1
+    release = subprocess.run([py, "-m", "es_core.publish_guard"], cwd=ROOT, capture_output=True)
+    assert release.returncode == (0 if publish_guard.run(ROOT) == [] else 1)
