@@ -1,0 +1,32 @@
+id: ES-ISSUE-0023
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+archetype: lv_supply_voltage
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - AU
+  - UK
+  fails_in:
+  - JP
+quantitative_delta: 'Upper limit as a share of nominal: GB +10 %; Victoria 253 V on 230 V = +10 %; Japan 107 V on
+  a 100 V standard voltage = +7 %. At 1.08 per unit (248.4 V on 230 V, 108 V on 100 V) the GB and Victorian limits
+  are met and the Japanese one is exceeded by 1 V.'
+cards:
+- UK-ESQCR-2002-27
+- AU-VIC-EDCOP-20.4
+- JP-EBA-ORD-38
+archetype_inputs:
+  voltage_pu: 1.08
+  system_frequency: 50 Hz
+verifiable_claims:
+- Each band is read from the cited clause
+- 107/100 = 1.07; 253/230 = 1.10 (pint-checked)
+non_verifiable_boundaries:
+- Reasons for each band (not stated in the clauses)
+- Comparability of tolerance bands on 100 V and 230 V systems beyond per-unit arithmetic
+neutral_summary: Measured as a share of nominal voltage, Japan's upper limit on 100 V supplies is +7 % and the GB
+  and Victorian upper limits on 230 V supplies are +10 %. A supply at +8 % meets the latter two and not the former.
+state: agent_verified

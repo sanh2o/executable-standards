@@ -1,0 +1,47 @@
+id: IN-CEA-2023-VOLT
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: IN
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: IN-CEA-SAFETY-2023
+  clause: Regulation on permissible variation of supply voltage (number to be confirmed)
+  pinpoint_quote: ''
+kind: limit
+summary: Low-voltage supply within plus or minus 6 % of the declared voltage. NOT read in the primary text.
+applicability: India; low-voltage supply
+inputs:
+- name: voltage_pu
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: voltage_pu
+  op: '>='
+  value: 0.94
+  unit: dimensionless
+  label: -6 % (unverified)
+- param: voltage_pu
+  op: <=
+  value: 1.06
+  unit: dimensionless
+  label: +6 % (unverified)
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- Value to be confirmed from the gazette text
+non_verifiable_boundaries:
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: 'No reachable copy: CEA site is script-driven, the KSEB mirror times out from the server and from a fetch
+    agent; value from general knowledge'
+status: tested

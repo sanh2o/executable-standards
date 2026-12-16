@@ -1,0 +1,48 @@
+id: AU-VIC-EDCOP-20.3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: AU
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: AU-VIC-EDCOP-V3
+  clause: Clause 20.3.1 Supply frequency
+  pinpoint_quote: use reasonable endeavours to maintain system frequency at 50 Hz, subject to the allowable variations
+    permitted under the NER
+kind: limit
+summary: System frequency is maintained at 50 Hz (AEMO, under the National Electricity Rules).
+applicability: Victoria, Australia (standing in for AU)
+inputs:
+- name: system_frequency
+  unit: Hz
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: system_frequency
+  op: '>='
+  value: 50
+  unit: Hz
+  label: system frequency 50 Hz
+- param: system_frequency
+  op: <=
+  value: 50
+  unit: Hz
+  label: system frequency 50 Hz
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- 'Clause 20.3.1: system frequency at 50 Hz'
+- 'Clause 20.3.2: distributors have no frequency obligation'
+non_verifiable_boundaries:
+- Allowable variations are in the NER Frequency Operating Standard (not read)
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the ESC PDF (sha256 c3825c92…), clause 20.3 read directly
+status: tested

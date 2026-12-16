@@ -1,0 +1,50 @@
+id: JP-EBA-ORD-38
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: JP
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: JP-EBA-ORD-1995
+  clause: Article 38(1) table, standard voltage 100 V row
+  pinpoint_quote: 百ボルト 百一ボルトの上下六ボルトを超えない値
+kind: limit
+summary: Where the standard voltage is 100 V, the supply voltage is to be kept within 101 V plus or minus 6 V (95
+  to 107 V).
+applicability: Japan; 100 V standard-voltage supply points
+inputs:
+- name: voltage_pu
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: voltage_at_100v
+  op: '>='
+  value: 95
+  unit: V
+  label: 101 V - 6 V
+- param: voltage_at_100v
+  op: <=
+  value: 107
+  unit: V
+  label: 101 V + 6 V
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- 'Art. 38(1): 100 V standard voltage -> value not exceeding 6 V above or below 101 V'
+- 'Art. 38(1): 200 V standard voltage -> 202 V plus or minus 20 V (not used by this archetype)'
+- 'Art. 38(2): frequency equal to the supplier''s standard frequency (no numeric tolerance stated)'
+non_verifiable_boundaries:
+- Which of 50 Hz or 60 Hz applies depends on the supplier's area; no frequency bound encoded
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: e-Gov API v1 XML of 407M50000400077 fetched 2026-12-16, article 38 read directly
+status: tested

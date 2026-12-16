@@ -1,0 +1,33 @@
+id: ES-ISSUE-0022
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+archetype: lv_supply_voltage
+bucket: BAD
+bucket_code: path_dependent_unharmonized
+jurisdictions:
+  works_in:
+  - AU
+  fails_in:
+  - UK
+quantitative_delta: 'Lower voltage threshold on a 230 V supply: GB -6 % = 216.2 V; Victoria 216 V. Upper thresholds
+  agree (GB +10 % = 253.0 V; Victoria 253 V). The 0.2 V band 216.0 to 216.2 V meets the Victorian figure and not
+  the GB one; 0.2 V is less than half of a 1 V rounding step.'
+evidence_status: no_physical_basis_found_in_primary_text
+cards:
+- AU-VIC-EDCOP-20.4
+- UK-ESQCR-2002-27
+archetype_inputs:
+  voltage_pu: 216.1 V / 230 V
+  system_frequency: 50 Hz
+verifiable_claims:
+- 230 x 0.94 = 216.2 V and 230 x 1.10 = 253.0 V (pint-checked)
+- Victoria states 216 V and 253 V in Table 2 note *
+- Neither text states a physical reason for its lower value
+non_verifiable_boundaries:
+- Whether 216 V is a rounded -6 % (the underlying AS 61000.3.100 is paywalled and not read)
+- The Victorian figure is a statistical compliance criterion, not a per-measurement limit
+neutral_summary: On a 230 V supply the GB lower limit (-6 %) is 216.2 V and the Victorian figure is 216 V, while
+  both upper figures are 253 V. A supply between 216.0 and 216.2 V meets the Victorian figure and not the GB limit.
+state: agent_verified
+notes: 'Delta smaller than a rounding step: recorded as BAD (DECISIONS.md, bucket rule).'

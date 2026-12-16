@@ -1,0 +1,51 @@
+id: AU-VIC-EDCOP-20.4
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: electrical_grid
+jurisdiction: AU
+archetypes:
+- lv_supply_voltage
+source:
+  source_id: AU-VIC-EDCOP-V3
+  clause: Clause 20.4.1 Table 1 and 20.4.2 Table 2, row 1 and note *
+  pinpoint_quote: up to 1% of measurements below 216 V and up to 1% of measurements above 253 V
+kind: limit
+summary: Standard nominal voltage 230 V at the meter; network-wide functional compliance is met if no more than
+  1 % of measurements fall below 216 V or above 253 V.
+applicability: Victoria, Australia (standing in for AU); distribution network supply at the meter
+inputs:
+- name: voltage_pu
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: voltage_at_230v
+  op: '>='
+  value: 216
+  unit: V
+  label: 216 V (Table 2 note)
+- param: voltage_at_230v
+  op: <=
+  value: 253
+  unit: V
+  label: 253 V (Table 2 note)
+implementation: disciplines/electrical_grid/lv_supply.py::run
+tests:
+- tests/electrical_grid/test_lv_supply.py
+verifiable_claims:
+- 'Table 1: 230 V standard nominal voltage measured at the meter'
+- 'Table 2 note *: compliance if up to 1 % of measurements below 216 V and up to 1 % above 253 V, across at least
+  95 % of customers'
+- Table 2 row 1 refers the steady-state range to AS 61000.3.100 (paywalled, not read)
+non_verifiable_boundaries:
+- The criterion is statistical (share of measurements), not a hard per-measurement limit
+- Bands are compared at the same per-unit deviation from each jurisdiction's own nominal voltage (archetype assumption).
+- Whether the tolerance is adequate for equipment or customers
+- Reasons the band was chosen (not stated in the clause)
+- Actual supply quality anywhere
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the ESC PDF (sha256 c3825c92…), clause 20.4 read directly
+status: tested
