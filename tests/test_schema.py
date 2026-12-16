@@ -29,6 +29,9 @@ CARD = {
     "verifiable_claims": ["the limit is a maximum in mm"],
     "non_verifiable_boundaries": ["whether the limit is appropriate"],
     "status": "drafted",
+    "archetypes": ["synthetic_stair"],
+    "verification": {"status": "verified_primary_text", "checked": "2026-12-16", "method": "read PDF"},
+    "bounds": [{"param": "riser", "op": "<=", "value": 200, "unit": "mm"}],
 }
 
 
@@ -198,3 +201,32 @@ def test_registry_rejects_non_string_code():
     # YAML 1.1 reads an unquoted NO (Norway) as boolean false.
     reg = {"disclaimer": DISCLAIMER, "tier_1_active": {}, "community_placeholders": {False: {}}}
     assert any("country code" in e for e in validate_registry(reg))
+
+
+def test_card_verification_required_and_checked():
+    c = copy.deepcopy(CARD)
+    c["verification"] = {"status": "probably", "checked": "2026-12-16", "method": "x"}
+    assert any("verification.status" in e for e in validate_card(c, jurisdictions={"UK"}))
+    c["verification"] = {"status": "unverified", "checked": "yesterday", "method": ""}
+    errs = validate_card(c, jurisdictions={"UK"})
+    assert any("checked" in e for e in errs) and any("method" in e for e in errs)
+
+
+@pytest.mark.parametrize("bound,needle", [
+    ({"param": "riser", "op": "=<", "value": 1, "unit": "mm"}, "op"),
+    ({"param": "riser", "op": "<=", "value": "200 mm", "unit": "mm"}, "number"),
+    ({"param": "riser", "op": "<=", "value": 200, "unit": ""}, "unit"),
+    ({"param": "riser", "op": "<="}, "needs"),
+])
+def test_card_bounds_rules(bound, needle):
+    c = copy.deepcopy(CARD)
+    c["bounds"] = [bound]
+    assert any(needle in e for e in validate_card(c, jurisdictions={"UK"}))
+
+
+def test_non_candidate_issue_needs_verified_cards():
+    iss = issue("POLICY_CHOICE", state="agent_verified")
+    assert validate_issue(iss, card_verification={"UK-TESTCODE-2099-1.1": "verified_primary_text"}) == []
+    errs = validate_issue(iss, card_verification={"UK-TESTCODE-2099-1.1": "unverified"})
+    assert any("verified in the primary text" in e for e in errs)
+    assert validate_issue(issue("POLICY_CHOICE"), card_verification={"UK-TESTCODE-2099-1.1": "unverified"}) == []

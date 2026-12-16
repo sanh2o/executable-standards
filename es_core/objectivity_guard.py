@@ -129,6 +129,7 @@ def check_py_disclaimers(root: Path) -> list[Finding]:
 def check_yaml(root: Path) -> list[Finding]:
     out: list[Finding] = []
     card_ids: set[str] = set()
+    card_ver: dict[str, str] = {}
     issues: list[tuple[Path, dict]] = []
     for p in _walk(root, YAML_DIRS, {".yaml", ".yml"}):
         rel = _rel(p, root)
@@ -149,13 +150,14 @@ def check_yaml(root: Path) -> list[Finding]:
         top = rel.split("/", 1)[0]
         if top == "cards":
             card_ids.add(str(doc.get("id")))
+            card_ver[str(doc.get("id"))] = str((doc.get("verification") or {}).get("status"))
             for e in validate_card(doc):
                 out.append(Finding("O4", rel, e))
         elif top == "issues":
             issues.append((p, doc))
     for p, doc in issues:
         rel = _rel(p, root)
-        for e in validate_issue(doc, project_root=root, card_ids=card_ids):
+        for e in validate_issue(doc, project_root=root, card_ids=card_ids, card_verification=card_ver):
             out.append(Finding("O4", rel, e))
         if doc.get("bucket") == "POLICY_CHOICE":
             for key, s in _yaml_strings(doc):

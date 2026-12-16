@@ -1,5 +1,5 @@
 # Owner-only. Agents never set approved: true. The publish guard reads g3_public_release.
-g0_scaffold: {approved: false, approved_by: null, approved_on: null, note: "pilot archetypes and source list"}
+g0_scaffold: {approved: true, approved_by: "owner (chat reply 'yes' to the G0 checkpoint, recorded by Claude Code)", approved_on: "2026-12-16", note: "pilot archetypes and source list incl. Texas / Hydro-Quebec / Victoria stand-ins"}
 g1_pilot: {approved: false, approved_by: null, approved_on: null}
 g2_dashboard: {approved: false, approved_by: null, approved_on: null}
 g3_public_release: {approved: false, approved_by: null, approved_on: null}

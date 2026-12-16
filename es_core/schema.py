@@ -46,6 +46,11 @@ UGLY_DEFECT_TYPES = {
 CARD_KINDS = {"limit", "formula", "table", "procedure", "definition", "requirement", "cross_ref"}
 CARD_STATUSES = {"drafted", "implemented", "tested", "reviewed", "issue_found"}
 ISSUE_STATES = {"candidate", "agent_verified", "human_reviewed", "published", "reported", "resolved"}
+# verified_primary_text: the agent read the clause in the primary text itself (file hashed or URL fetched).
+# unverified: value known only from a secondary route (search summary, agent summary, memory); shown in the
+# comparator but never used in a finding.
+VERIFICATION_STATUSES = {"verified_primary_text", "unverified"}
+BOUND_OPS = {"<=", ">=", "<", ">"}
 ACCESS_CLASSES = {
     "public_domain",  # e.g. US federal works (17 USC 105), statutes in jurisdictions that exclude them from copyright
     "open_licence",  # OGL, CC BY, EU reuse decision, Japan government standard terms
@@ -78,6 +83,8 @@ CARD_REQUIRED = (
     "verifiable_claims",
     "non_verifiable_boundaries",
     "status",
+    "archetypes",
+    "verification",
 )
 ISSUE_REQUIRED = (
     "id",
@@ -179,11 +186,32 @@ def validate_card(card: Mapping[str, Any], *, sources: Mapping[str, Any] | None 
         errs.append(f"{label}: 'tests' must list at least one pytest node id")
     errs += _nonempty_str_list(card, "verifiable_claims", label)
     errs += _nonempty_str_list(card, "non_verifiable_boundaries", label)
+    if not isinstance(card["archetypes"], list):
+        errs.append(f"{label}: 'archetypes' must be a list of archetype ids (may be empty)")
+    ver = card["verification"]
+    if not isinstance(ver, Mapping) or ver.get("status") not in VERIFICATION_STATUSES:
+        errs.append(f"{label}: verification.status must be one of {sorted(VERIFICATION_STATUSES)}")
+    else:
+        if not ISO_DATE_RE.match(str(ver.get("checked", ""))):
+            errs.append(f"{label}: verification.checked must be YYYY-MM-DD")
+        if not str(ver.get("method", "")).strip():
+            errs.append(f"{label}: verification.method must say how the clause was read")
+    for i, b in enumerate(card.get("bounds") or []):
+        if not isinstance(b, Mapping) or not all(k in b for k in ("param", "op", "value", "unit")):
+            errs.append(f"{label}: bounds[{i}] needs param, op, value, unit")
+            continue
+        if b["op"] not in BOUND_OPS:
+            errs.append(f"{label}: bounds[{i}].op must be one of {sorted(BOUND_OPS)}")
+        if not isinstance(b["value"], (int, float)) or isinstance(b["value"], bool):
+            errs.append(f"{label}: bounds[{i}].value must be a number (its unit goes in 'unit')")
+        if not str(b["unit"]).strip():
+            errs.append(f"{label}: bounds[{i}].unit must not be empty (use 'dimensionless' for ratios)")
     return errs
 
 
 def validate_issue(issue: Mapping[str, Any], *, project_root: Path | None = None,
-                   card_ids: set[str] | None = None) -> list[str]:
+                   card_ids: set[str] | None = None,
+                   card_verification: Mapping[str, str] | None = None) -> list[str]:
     """Validate a divergence/issue record (``issues/ES-ISSUE-NNNN.yaml``) and its bucket-specific rules."""
     label = f"issue {issue.get('id', '<no id>')}"
     errs = _missing(issue, ISSUE_REQUIRED, label)
@@ -207,6 +235,11 @@ def validate_issue(issue: Mapping[str, Any], *, project_root: Path | None = None
         for cid in issue["cards"]:
             if cid not in card_ids:
                 errs.append(f"{label}: unknown card id '{cid}'")
+    if card_verification is not None and issue["state"] != "candidate" and isinstance(issue["cards"], list):
+        for cid in issue["cards"]:
+            if card_verification.get(cid) != "verified_primary_text":
+                errs.append(f"{label}: state '{issue['state']}' needs every card verified in the primary text; "
+                            f"'{cid}' is not")
     errs += _nonempty_str_list(issue, "verifiable_claims", label)
     errs += _nonempty_str_list(issue, "non_verifiable_boundaries", label)
 

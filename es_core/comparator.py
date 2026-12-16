@@ -114,6 +114,7 @@ class RuleSet:
     archetype_id: str
     bounds: tuple[Bound, ...]
     applicability: str = ""
+    verified: bool = True  # False if any card behind it was not read in the primary text
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,7 @@ class Verdict:
     passes: bool
     checks: tuple[CheckResult, ...]
     missing: tuple[str, ...] = ()  # parameters a rule needs that the archetype does not provide
+    verified: bool = True
 
     @property
     def failing(self) -> tuple[CheckResult, ...]:
@@ -137,7 +139,7 @@ def evaluate(ruleset: RuleSet, params: Mapping[str, pint.Quantity]) -> Verdict:
             continue
         checks.append(evaluate_bound(b, params[b.param]))
     ok = not missing and all(c.passes for c in checks)
-    return Verdict(ruleset.jurisdiction, ok, tuple(checks), tuple(missing))
+    return Verdict(ruleset.jurisdiction, ok, tuple(checks), tuple(missing), ruleset.verified)
 
 
 @dataclass(frozen=True)
@@ -156,8 +158,12 @@ class Comparison:
     params: Mapping[str, pint.Quantity]
     verdicts: Mapping[str, Verdict]
 
-    def divergences(self, issues: Iterable[Mapping[str, Any]] = ()) -> list[Divergence]:
-        """Every ordered (passes, fails) pair; bucket taken from a matching reviewed issue record, if any."""
+    def divergences(self, issues: Iterable[Mapping[str, Any]] = (), *,
+                    include_unverified: bool = False) -> list[Divergence]:
+        """Every ordered (passes, fails) pair; bucket taken from a matching reviewed issue record, if any.
+
+        Pairs involving a rule set built from unverified cards are left out unless ``include_unverified``.
+        """
         index: dict[tuple[str, str], Mapping[str, Any]] = {}
         for iss in issues:
             if iss.get("archetype") != self.archetype.id:
@@ -170,6 +176,8 @@ class Comparison:
         out: list[Divergence] = []
         for x, vx in sorted(self.verdicts.items()):
             for y, vy in sorted(self.verdicts.items()):
+                if not include_unverified and not (vx.verified and vy.verified):
+                    continue
                 if vx.passes and not vy.passes:
                     iss = index.get((x, y))
                     out.append(Divergence(self.archetype.id, x, y, vy.failing,

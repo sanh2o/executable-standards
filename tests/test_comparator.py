@@ -114,3 +114,29 @@ def test_max_bound_monotonic(v, lim, shrink):
     b = Bound("x", "<=", Q_(lim, "mm"), "X")
     if evaluate_bound(b, Q_(v, "mm")).passes:
         assert evaluate_bound(b, Q_(v * shrink, "mm")).passes
+
+
+def test_unverified_rulesets_excluded_from_divergences_by_default():
+    rs = rules()
+    rs[1] = RuleSet("BB", "synthetic_stair", rs[1].bounds, verified=False)
+    c = compare(STAIR, rs)
+    assert ("AA", "BB") not in {(d.works_in, d.fails_in) for d in c.divergences()}
+    assert ("AA", "BB") in {(d.works_in, d.fails_in) for d in c.divergences(include_unverified=True)}
+    assert c.verdicts["BB"].verified is False
+
+
+def test_rulesets_from_cards():
+    from es_core.cards import rulesets_for
+    cards = [
+        {"id": "AA-T-1-1", "jurisdiction": "AA", "archetypes": ["synthetic_stair"],
+         "verification": {"status": "verified_primary_text"},
+         "bounds": [{"param": "riser", "op": "<=", "value": 7.75, "unit": "inch"}]},
+        {"id": "AA-T-1-2", "jurisdiction": "AA", "archetypes": ["synthetic_stair"],
+         "verification": {"status": "unverified"},
+         "bounds": [{"param": "going", "op": ">=", "value": 10, "unit": "inch"}]},
+        {"id": "BB-T-1-1", "jurisdiction": "BB", "archetypes": ["other"],
+         "bounds": [{"param": "riser", "op": "<=", "value": 1, "unit": "m"}]},
+    ]
+    (aa,) = rulesets_for("synthetic_stair", cards)
+    assert aa.jurisdiction == "AA" and len(aa.bounds) == 2 and aa.verified is False
+    assert compare(STAIR, [aa]).verdicts["AA"].passes  # 178 <= 196.85 mm, 254 >= 254 mm (boundary)
