@@ -1,0 +1,43 @@
+id: AU-ADWG-NITRATE
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: AU
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: AU-NHMRC-ADWG
+  clause: 'Chapter 10 / fact sheet: Nitrate and nitrite'
+  pinpoint_quote: ''
+kind: limit
+summary: Nitrate 50 mg/L as nitrate (protects bottle-fed infants under 3 months). NOT yet read.
+applicability: Australia; drinking water guideline
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate
+  op: <=
+  value: 50
+  unit: mg/L
+  label: nitrate (unverified)
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- Value to be confirmed from the ADWG PDF
+non_verifiable_boundaries:
+- Guideline values gain force through state health law
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: nhmrc.gov.au returned HTTP 403 to a fetch agent and timed out from the server; value from general knowledge
+status: tested

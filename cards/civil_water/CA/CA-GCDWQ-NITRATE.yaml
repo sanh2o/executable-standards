@@ -1,0 +1,49 @@
+id: CA-GCDWQ-NITRATE
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: CA
+archetypes:
+- drinking_water_nitrate
+source:
+  source_id: CA-HC-GCDWQ
+  clause: 'Summary table, chemical parameters: Nitrate (2013), Nitrite (2013)'
+  pinpoint_quote: ''
+kind: limit
+summary: MAC nitrate 45 mg/L as nitrate (10 as nitrate-nitrogen); MAC nitrite 3 mg/L as nitrite (1 as nitrite-nitrogen).
+  NOT yet read verbatim.
+applicability: Canada; drinking water guideline (provincially adopted)
+inputs:
+- name: nitrate
+  unit: mg/L as NO3-
+- name: nitrite
+  unit: mg/L as NO2-
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: nitrate
+  op: <=
+  value: 45
+  unit: mg/L
+  label: nitrate MAC (unverified)
+- param: nitrite
+  op: <=
+  value: 3
+  unit: mg/L
+  label: nitrite MAC (unverified)
+implementation: disciplines/civil_water/nitrate.py::run
+tests:
+- tests/civil_water/test_nitrate.py
+verifiable_claims:
+- Values reported by a fetch agent from the summary of the page, not verbatim
+non_verifiable_boundaries:
+- Guidelines bind through provincial law
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: canada.ca times out from the server; a fetch agent saw the values only in a model summary of the page
+status: tested
