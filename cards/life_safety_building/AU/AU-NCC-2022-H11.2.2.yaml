@@ -1,0 +1,69 @@
+id: AU-NCC-2022-H11.2.2
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: AU
+archetypes:
+- residential_private_stair
+source:
+  source_id: AU-ABCB-NCC-2022
+  clause: ABCB Housing Provisions 2022, 11.2.2(1)(b), Table 11.2.2a
+  pinpoint_quote: goings (G), risers (R) and a slope relationship quantity (2R + G) in accordance with Table 11.2.2a
+kind: limit
+summary: 'Stairs other than spiral: riser 115 to 190 mm, going 240 to 355 mm, and 2R+G between 550 and 700 mm.'
+applicability: Australia; Class 1 and 10 buildings (housing), stairs other than spiral
+inputs:
+- name: riser
+  unit: mm
+- name: going
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: riser
+  op: '>='
+  value: 115
+  unit: mm
+  label: min riser
+- param: riser
+  op: <=
+  value: 190
+  unit: mm
+  label: max riser
+- param: going
+  op: '>='
+  value: 240
+  unit: mm
+  label: min going
+- param: going
+  op: <=
+  value: 355
+  unit: mm
+  label: max going
+- param: two_r_plus_g
+  op: '>='
+  value: 550
+  unit: mm
+  label: 2R+G min
+- param: two_r_plus_g
+  op: <=
+  value: 700
+  unit: mm
+  label: 2R+G max
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+verifiable_claims:
+- 'Table 11.2.2a row ''Stairs (other than spiral)'': R 115-190, G 240-355, 2R+G 550-700 mm'
+non_verifiable_boundaries:
+- State and territory variations exist and were not checked
+- Compared at zero nosing projection, so tread depth equals going (archetype assumption).
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: NCC online Part 11.2 HTML (sha256 960aaa96…), Table 11.2.2a read directly
+status: tested

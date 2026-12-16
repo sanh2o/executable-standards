@@ -1,0 +1,59 @@
+id: IN-MBBL-2016-5.4.3d
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes: []
+source:
+  source_id: IN-MBBL-2016
+  clause: Clause 5.4.3(d) Stairways (Chapter 5, high-rise buildings)
+  pinpoint_quote: The maximum height of riser shall be 0.19m in the case of residential buildings … and shall be
+    limited to 15 risers per flight.
+kind: limit
+summary: 'High-rise buildings (above 4 storeys): residential tread at least 0.25 m, riser at most 0.19 m, at most
+  15 risers per flight. Chapter 5 applies in addition to Chapter 4.'
+applicability: India (model bye-laws); high-rise buildings (above 4 storeys)
+inputs:
+- name: riser
+  unit: mm
+- name: going
+  unit: mm
+- name: risers_per_flight
+  unit: dimensionless
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: going
+  op: '>='
+  value: 0.25
+  unit: m
+  label: min tread (residential)
+- param: riser
+  op: <=
+  value: 0.19
+  unit: m
+  label: max riser (residential)
+- param: risers_per_flight
+  op: <=
+  value: 15
+  unit: dimensionless
+  label: max risers per flight
+implementation: tests/issues/test_es_issue_0001.py
+tests:
+- tests/issues/test_es_issue_0001.py
+verifiable_claims:
+- 'Clause 5.4.3(d): 15 risers per flight'
+- 'Chapter 5 note: provisions are ''in addition to'' Chapter 4'
+- 'Definition clause: high-rise building means a building above 4 storeys'
+non_verifiable_boundaries:
+- Whether a reader should treat 5.4.3(d) as overriding 4.17.4.1 for high-rise buildings (not stated)
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the MBBL 2016 PDF (sha256 29f29ed0…), clause 5.4.3(d), Chapter 5 note and definitions read
+    directly
+status: tested

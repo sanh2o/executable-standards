@@ -1,0 +1,79 @@
+id: UK-ADK-2013-T1.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: UK
+archetypes:
+- residential_private_stair
+source:
+  source_id: UK-ADK-2013
+  clause: Section 1, para 1.3, Table 1.1 and notes
+  page: '1.3'
+  pinpoint_quote: '[1] The maximum pitch for a private stair is 42°.'
+kind: limit
+summary: 'Private stair: rise 150 to 220 mm, going 220 to 300 mm, pitch at most 42 degrees, and 2R+G between 550
+  and 700 mm.'
+applicability: England; private stair in a dwelling
+inputs:
+- name: riser
+  unit: mm
+- name: going
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: riser
+  op: '>='
+  value: 150
+  unit: mm
+  label: min rise
+- param: riser
+  op: <=
+  value: 220
+  unit: mm
+  label: max rise
+- param: going
+  op: '>='
+  value: 220
+  unit: mm
+  label: min going
+- param: going
+  op: <=
+  value: 300
+  unit: mm
+  label: max going
+- param: pitch
+  op: <=
+  value: 42
+  unit: degree
+  label: max pitch (note 1)
+- param: two_r_plus_g
+  op: '>='
+  value: 550
+  unit: mm
+  label: 2R+G min
+- param: two_r_plus_g
+  op: <=
+  value: 700
+  unit: mm
+  label: 2R+G max
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+verifiable_claims:
+- Table 1.1 private-stair rise and going limits in mm
+- Note 1 maximum pitch 42 degrees
+- 'Table note: 2R+G between 550 mm and 700 mm'
+non_verifiable_boundaries:
+- Table note calls 2R+G the 'normal relationship'; it is applied here as a limit because para 1.3 requires compliance
+  with the table notes
+- Compared at zero nosing projection, so tread depth equals going (archetype assumption).
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: verified_primary_text
+  checked: '2026-12-16'
+  method: pdftotext of the GOV.UK PDF (sha256 134e7b07…), Table 1.1 read directly
+status: tested

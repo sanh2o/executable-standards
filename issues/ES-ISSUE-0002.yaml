@@ -1,0 +1,37 @@
+id: ES-ISSUE-0002
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: residential_private_stair
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - AU
+  - IN
+  - JP
+  - UK
+  fails_in:
+  - CA
+quantitative_delta: 'Minimum going for a private/dwelling stair: CA 255 mm, IN 250 mm, AU 240 mm, UK 220 mm, JP
+  150 mm. A 254 mm going is 1 mm below the CA minimum and 4 to 104 mm above the others.'
+cards:
+- CA-NBC-2020-9.8.4.2
+- AU-NCC-2022-H11.2.2
+- IN-MBBL-2016-4.17.3
+- JP-BSLO-23
+- UK-ADK-2013-T1.1
+archetype_inputs:
+  riser: 178 mm
+  going: 254 mm
+verifiable_claims:
+- Each minimum is read from the cited clause
+- 254 mm < 255 mm and 254 mm >= 250, 240, 220 and 150 mm
+non_verifiable_boundaries:
+- Reasons for each minimum (none stated in the clauses or in NBC Note A-9.8.4)
+- Fall-risk effect of a 1 mm difference
+neutral_summary: A 178/254 mm stair meets the minimum-going limits of Australia, India, Japan and the UK and is
+  1 mm short of Canada's 255 mm minimum run for private stairs. The five minimums range from 150 to 255 mm.
+state: agent_verified
+notes: Values differ by more than a rounding step, so the delta is recorded as a policy choice (DECISIONS.md, bucket
+  rule).

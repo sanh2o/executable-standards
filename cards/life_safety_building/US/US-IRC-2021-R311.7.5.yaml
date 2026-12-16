@@ -1,0 +1,50 @@
+id: US-IRC-2021-R311.7.5
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: US
+archetypes:
+- residential_private_stair
+source:
+  source_id: US-ICC-IRC-2021
+  clause: R311.7.5.1 Risers; R311.7.5.2 Treads
+  pinpoint_quote: ''
+kind: limit
+summary: Riser at most 7-3/4 inches and tread depth at least 10 inches (values NOT yet read in the primary text).
+applicability: United States (model code); one- and two-family dwellings
+inputs:
+- name: riser
+  unit: mm
+- name: going
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: riser
+  op: <=
+  value: 7.75
+  unit: inch
+  label: max riser (unverified)
+- param: going
+  op: '>='
+  value: 10
+  unit: inch
+  label: min tread depth (unverified)
+implementation: disciplines/life_safety_building/private_stair.py::run
+tests:
+- tests/life_safety_building/test_private_stair.py
+verifiable_claims:
+- Values to be confirmed from the IRC 2021 text or a state adoption
+non_verifiable_boundaries:
+- Model code; binds only through state or local adoption
+- Compared at zero nosing projection, so tread depth equals going (archetype assumption).
+- Whether these limits are adequate for safety
+- Reasons the limit was chosen (not stated in the clause)
+- Compliance of any real stair
+verification:
+  status: unverified
+  checked: '2026-12-16'
+  method: codes.iccsafe.org refused automated access (HTTP 403); values held from general knowledge pending owner
+    browser check
+status: tested

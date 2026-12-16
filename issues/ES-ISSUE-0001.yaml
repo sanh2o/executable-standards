@@ -1,0 +1,36 @@
+id: ES-ISSUE-0001
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: residential_private_stair
+bucket: UGLY
+bucket_code: deterministic_defect
+jurisdictions:
+- IN
+quantitative_delta: 'Maximum risers per flight for residential stairs: 12 (clause 4.17.4.1) vs 15 (clause 5.4.3(d)).
+  A flight of 13, 14 or 15 risers in a residential building above 4 storeys meets one clause and not the other.'
+defect_type: textual_contradiction
+reproducer: tests/issues/test_es_issue_0001.py
+cards:
+- IN-MBBL-2016-4.17.4.1
+- IN-MBBL-2016-5.4.3d
+archetype_inputs:
+  risers_per_flight:
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+verifiable_claims:
+- Clause 4.17.4.1 limits residential stair flights to 12 risers
+- Clause 5.4.3(d) limits residential stair flights in high-rise buildings to 15 risers
+- The Chapter 5 note says its provisions apply in addition to Chapter 4
+- Both clauses give the same riser (190 mm) and tread (250 mm) values, so only the flight limit differs
+non_verifiable_boundaries:
+- Whether 5.4.3(d) replaces 4.17.4.1 for high-rise buildings (the text does not say)
+- Whether any state's adopted bye-laws carry the same pair of clauses
+- Which limit an approving authority applies in practice
+neutral_summary: Two clauses of the Model Building Bye-Laws 2016 that both apply to residential stairs in buildings
+  above 4 storeys give different maximum numbers of risers per flight, 12 and 15. The riser and tread values in
+  the two clauses agree.
+state: agent_verified
