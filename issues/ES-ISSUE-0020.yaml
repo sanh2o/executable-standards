@@ -33,4 +33,4 @@ non_verifiable_boundaries:
 - How a particular device behaves at 60 Hz (depends on the device)
 neutral_summary: Great Britain and Victoria run their systems at 50 Hz and Texas at 60 Hz. A device built for 50
   Hz meets the frequency of the first two and not of Texas; the difference is the physical frequency of the grid.
-state: agent_verified
+state: human_reviewed

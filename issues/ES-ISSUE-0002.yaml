@@ -32,6 +32,6 @@ non_verifiable_boundaries:
 - Fall-risk effect of a 1 mm difference
 neutral_summary: A 178/254 mm stair meets the minimum-going limits of Australia, India, Japan and the UK and is
   1 mm short of Canada's 255 mm minimum run for private stairs. The five minimums range from 150 to 255 mm.
-state: agent_verified
+state: human_reviewed
 notes: Values differ by more than a rounding step, so the delta is recorded as a policy choice (DECISIONS.md, bucket
   rule).

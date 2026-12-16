@@ -140,3 +140,25 @@ def test_rulesets_from_cards():
     (aa,) = rulesets_for("synthetic_stair", cards)
     assert aa.jurisdiction == "AA" and len(aa.bounds) == 2 and aa.verified is False
     assert compare(STAIR, [aa]).verdicts["AA"].passes  # 178 <= 196.85 mm, 254 >= 254 mm (boundary)
+
+
+def test_issue_record_applies_only_when_its_whole_pattern_holds():
+    """A record saying AA works and CC fails does not label AA->BB if, at these inputs, CC passes."""
+    iss = {"id": "ES-ISSUE-0008", "disclaimer": DISCLAIMER, "archetype": "synthetic_stair",
+           "jurisdictions": {"works_in": ["AA"], "fails_in": ["BB", "CC"]}, "bucket": "POLICY_CHOICE"}
+    c = compare(STAIR, rules())
+    assert {d.issue_id for d in c.divergences([iss])} == {"ES-ISSUE-0008"}
+    c2 = compare(STAIR, rules(), overrides={"riser": Q_(165, "mm")})
+    assert all(d.issue_id is None for d in c2.divergences([iss]))
+
+
+def test_prefer_and_alternatives_when_two_records_apply():
+    a = {"id": "ES-ISSUE-0006", "disclaimer": DISCLAIMER, "archetype": "synthetic_stair",
+         "jurisdictions": {"works_in": ["AA"], "fails_in": ["BB"]}, "bucket": "POLICY_CHOICE"}
+    b = dict(a, id="ES-ISSUE-0007", bucket="BAD")
+    pair = lambda divs: next(d for d in divs if (d.works_in, d.fails_in) == ("AA", "BB"))
+    c = compare(STAIR, rules())
+    d = pair(c.divergences([b, a]))
+    assert (d.issue_id, d.alternatives) == ("ES-ISSUE-0006", ("ES-ISSUE-0007",))
+    d = pair(c.divergences([a, b], prefer=["ES-ISSUE-0007"]))
+    assert (d.issue_id, d.bucket, d.alternatives) == ("ES-ISSUE-0007", "BAD", ("ES-ISSUE-0006",))
