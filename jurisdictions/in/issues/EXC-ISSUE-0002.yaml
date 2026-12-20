@@ -1,0 +1,39 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: EXC-ISSUE-0002
+title: Ambiguous 15% System Loss Basis (Additive Markup vs. Supply-Share Cap) and
+  Groundwater/NRW Mismatch
+type: ambiguity
+clauses:
+- CPHEEO-WS-2024-A-2.8.2.5.i
+- CPHEEO-WS-2024-A-2.8.2.5.v
+expected: A self-consistent water demand manual should specify unambiguously whether
+  percentage system losses L are applied as an additive markup on consumer demand
+  (Q_gross = Q_c * (1 + L)) or as a loss fraction of gross supplied water (Q_gross
+  = Q_c / (1 - L)), and align stage-level loss caps across surface-water, direct-groundwater,
+  and NRW benchmark clauses.
+identified: Clause 2.8.2.5(i) Note (p. 40) directs "15% system losses shall be added
+  to the demand" (1.15x consumer demand), whereas Clause 2.8.2.5(v) (p. 42) caps total
+  losses at "15%" for surface water and "11%" for direct groundwater (implying 1.1765x
+  for surface water if losses are a fraction of produced supply), while Table 2.1
+  (p. 24) targets 20% NRW vs. 10% distribution loss in §2.8.2.5(v)(e).
+impact: For a 100 MLD consumer demand, additive (+15%) gives 115.00 MLD whereas supply-share
+  (1/(1-0.15)) gives 117.65 MLD (+2.65 MLD difference per 100 MLD). Groundwater schemes
+  also lack explicit reconciliation against the blanket 15% Note on p. 40.
+next_verification: Independent second-model audit of §2.8.1.1, §2.8.2.5(i), §2.8.2.5(v),
+  and Table 2.7 parameter 6 before promoting from candidate to agent_verified.
+evidence: Part A §2.8.2.5(i) Note (p. 40, PDF p. 136) states "Supply should be at
+  the consumer end. This means 15% system losses shall be added to the demand." By
+  contrast, §2.8.2.5(v) (p. 42, PDF p. 138) states "Total losses in the system (surface
+  water) should not exceed 15%" (11% for direct groundwater), while Table 2.1 (p.
+  24) targets 20% NRW vs 10% distribution loss in §2.8.2.5(v)(e). For 100 MLD consumer
+  demand, additive markup gives 115.00 MLD whereas a 15% supply-share loss cap gives
+  100/(1-0.15) = 117.65 MLD.
+reproduce: pytest tests/issues/test_exc_issue_0002.py
+severity: significant
+state: candidate
+neutral_summary: 'Chapter 2 leaves the mathematical basis of the 15% system loss allowance
+  ambiguous: §2.8.2.5(i) directs adding 15% to consumer demand (1.15x), whereas §2.8.2.5(v)
+  caps system losses at 15% of surface-water supply (or 11% for groundwater), implying
+  1.1765x for surface water if losses are measured on produced volume, alongside differing
+  NRW caps.'

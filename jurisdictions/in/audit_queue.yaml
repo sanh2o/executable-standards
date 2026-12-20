@@ -1,0 +1,76 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+phases:
+- id: phase-1
+  name: Phase 1 · CPHEEO Water Supply & Sewerage (2024)
+  status: active
+  note: MoHUA Parts A/B/C downloaded & hashed; Part A Chapter 2 G1 pilot active.
+- id: phase-2
+  name: Phase 2 · CWC / NIH Manuals & Flood Estimation Reports
+  status: queued
+  note: Cross-linked to HydroAuditSeries FFA formula cards.
+- id: phase-3
+  name: Phase 3 · IRC Codes (IRC SP-13 Bridge Hydraulics)
+  status: queued
+  note: Public.Resource.Org sources; cross-linked to FFA.
+- id: phase-4
+  name: Phase 4 · BIS & NBC (IS 456, 800, 875, 1893, 1172)
+  status: queued
+  note: Cross-code demand audit vs CPHEEO & NBC.
+active_pilot:
+  code: CPHEEO-WS-2024
+  chapter: Part A · Chapter 2 (§2.8.2 Design Norms & Annexure 2.8)
+  gate: Gate G1
+  clauses:
+  - id: CPHEEO-WS-2024-A-2.8.2.5.i
+    label: Table 2.4 Per-Capita LPCD
+    kind: table
+    page: 39
+  - id: CPHEEO-WS-2024-A-2.8.2.5.iv
+    label: Eq 2.1 Fire Demand
+    kind: formula
+    page: 41
+  - id: CPHEEO-WS-2024-A-2.8.2.5.v
+    label: §2.8.2.5(v) System Losses
+    kind: limit
+    page: 42
+  - id: CPHEEO-WS-2024-A-ANN2.8-ARITH
+    label: Annex 2.8 Arithmetic Growth
+    kind: formula
+    page: 977
+  - id: CPHEEO-WS-2024-A-ANN2.8-GEOM
+    label: Annex 2.8 Geometric Growth
+    kind: formula
+    page: 978
+  - id: CPHEEO-WS-2024-A-2.8.1.1
+    label: Table 2.1 Service Benchmarks
+    kind: table
+    page: 24
+  - id: CPHEEO-WS-2024-A-2.8.1.24
+    label: Equivalent Area Weights
+    kind: formula
+    page: 35
+  - id: CPHEEO-WS-2024-A-2.8.2.1
+    label: Table 2.2 Design Periods
+    kind: table
+    page: 36
+  - id: CPHEEO-WS-2024-A-2.8.2.5.ii
+    label: Table 2.5 Floating Population
+    kind: table
+    page: 40
+  - id: CPHEEO-WS-2024-A-2.8.2.5.iii
+    label: Table 2.6 Institutional Demand
+    kind: table
+    page: 41
+  - id: CPHEEO-WS-2024-A-2.13
+    label: Table 2.7 Peak & Residual Head
+    kind: table
+    page: 69
+  - id: CPHEEO-WS-2024-A-ANN2.8-INCR
+    label: Annex 2.8 Incremental Increase
+    kind: formula
+    page: 977
+  - id: CPHEEO-WS-2024-A-ANN2.8-DECR
+    label: Annex 2.8 Decreasing Growth
+    kind: formula
+    page: 978

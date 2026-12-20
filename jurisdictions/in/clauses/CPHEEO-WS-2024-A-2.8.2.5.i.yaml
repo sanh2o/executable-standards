@@ -1,0 +1,54 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: CPHEEO-WS-2024-A-2.8.2.5.i
+source:
+  code: CPHEEO-WS
+  edition: 4th Edition (Drink from Tap), March 2024
+  amendment: None
+  part: A
+  clause: 2.8.2.5(i)
+  page: 39
+  pdf_page: 135
+  sha256_of_pdf: 5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279
+kind: table
+summary: 'Sets maximum consumer-end per-capita supply levels: 150 LPCD for cities
+  with at least 10 lakh population and sewerage within 3 years, 135 LPCD below 10
+  lakh with sewerage, and 100 LPCD for source-constrained towns without sewerage within
+  5 years.'
+equation_latex: ''
+inputs:
+- name: population
+  unit: capita
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8-ARITH
+- name: sewerage_within_3yr
+  unit: boolean
+  range: true|false
+  source_clause: CPHEEO-WS-2024-A-2.8.2.5.i
+- name: source_constrained_no_sewerage_5yr
+  unit: boolean
+  range: true|false
+  source_clause: CPHEEO-WS-2024-A-2.8.2.5.i
+outputs:
+- name: recommended_lpcd
+  unit: LPCD
+depends_on:
+- IS 1172:1993 (Reaffirmed 2007)
+- CPHEEO-WS-2024-A-Table-2.3
+- CPHEEO-WS-2024-A-Table-2.4
+conditions: Consumer-end domestic/non-domestic allowance; excludes bulk commercial,
+  institutional, industrial, and fire demands. Table 2.4 row 2 says 'less than 10
+  lakhs or below' while prose uses 10 lakh cutoff.
+assumptions:
+- Discrete threshold at 1,000,000 capita per Table 2.4 prose (no interpolation).
+- Non-source-constrained towns without sewerage within 5 years are not assigned a
+  separate row.
+implementation: exc/cpheeo_ws/demand.py::recommended_per_capita_supply
+tests:
+- tests/cpheeo_ws/test_demand.py::test_recommended_lpcd_categories
+- tests/cpheeo_ws/test_demand.py::test_recommended_lpcd_units_and_errors
+worked_examples: []
+status: tested
+issues:
+- EXC-ISSUE-0002
+ffa_card: null

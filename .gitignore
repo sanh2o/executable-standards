@@ -1,5 +1,7 @@
 # Raw source documents and extracted text: private, hashed in config/sources.yaml, never published
 sources/
+# Staged India CPHEEO trickle candidates: local review staging, never committed or published
+jurisdictions/in/candidates/
 # Runtime
 logs/
 cache/
@@ -12,3 +14,4 @@ __pycache__/
 *.log
 .env
 _site/
+studies/

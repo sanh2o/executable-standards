@@ -1,0 +1,38 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: EXC-ISSUE-0001
+title: Geometrical Increase Worked Example Mixes Percent and Decimal Notation (0.39/100
+  vs 39.01%)
+type: worked_example_mismatch
+clauses:
+- CPHEEO-WS-2024-A-ANN2.8-GEOM
+expected: Equation (2.3) defines future population as Pn = P * (1 + r_g / 100)^n,
+  where r_g is the geometric mean decadal percentage growth rate computed by Eq. (2.4)
+  in percent (here r_g = 39.01%). Substituting r_g = 39.01 into (1 + r_g/100)^n for
+  n = 1.4, 2.9, and 4.4 decades from P(2011) = 112,085 yields 177,752 (2025), 291,330
+  (2040), and 477,482 (2055).
+identified: On p. 983 (PDF p. 1119), after finding Rg = 39.01%, the worked-example
+  substitution lines literally write P(2025) = 112085 (1 + 0.39/100)^1.4 = 1,77,752
+  (and likewise 0.39/100 for 2040 and 2055). Evaluating the printed substitution 1
+  + 0.39/100 yields 112,698, 113,357, and 114,021—under-predicting the printed results
+  by 36.6% to 76.1%.
+impact: An engineer or automated reader following the printed numerical substitution
+  literally obtains virtually flat population growth (~0.39% per decade instead of
+  ~39% per decade), severely under-sizing water demand if the printed equation line
+  is copied without noticing the /100 error.
+next_verification: Independent second-model re-implementation of Annexure 2.8 Eq.
+  (2.3)-(2.4) from raw PDF text before promoting from candidate to agent_verified.
+evidence: Part A, Annexure 2.8, p. 983 (PDF p. 1119) derives geometric mean decadal
+  growth rate "Rg = (43.216*74.104*18.533*39.020)^(1/4) = 39.01%" and states Pn =
+  P(1 + rg/100)^n, but prints "P(2025) = 112085 (1 + 0.39/100)^1.4 = 1,77,752" (and
+  likewise 0.39/100 for 2040 and 2055). Evaluating the literal printed expression
+  (1 + 0.39/100)^1.4 yields 112,698 rather than 177,752; the printed result comes
+  from (1 + 39.01/100)^1.4 = 177,752.
+reproduce: pytest tests/issues/test_exc_issue_0001.py
+severity: minor
+state: candidate
+neutral_summary: 'In Part A Annexure 2.8 (p. 983), the Geometrical Increase worked
+  example mixes decimal and percent notation: having computed r_g = 39.01%, it substitutes
+  0.39/100 into P(1 + r_g/100)^n for 2025, 2040, and 2055 while reporting the results
+  of 39.01/100. Literal evaluation of the printed substitution underpredicts by 36.6%
+  to 76.1%.'

@@ -1,0 +1,49 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: CPHEEO-WS-2024-A-2.8.2.5.v
+source:
+  code: CPHEEO-WS
+  edition: 4th Edition (Drink from Tap), March 2024
+  amendment: None
+  part: A
+  clause: 2.8.2.5(v)
+  page: 42
+  pdf_page: 138
+  sha256_of_pdf: 5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279
+kind: limit
+summary: Caps water system losses at 15% for surface-water schemes with combined transmission
+  up to 20 km (1% headworks-to-WTP, 3% WTP, 1% WTP-to-ESR, 10% distribution, scaling
+  conveyance at 1% per 10 km beyond 20 km) and 11% for direct groundwater.
+equation_latex: L_{\text{sw}} = \begin{cases} 15\%, & L_{\text{tr}} \le 20\text{ km}
+  \\ 13\% + 1\%\cdot\frac{L_{\text{tr}}}{10\text{ km}}, & L_{\text{tr}} > 20\text{
+  km} \end{cases}, \quad L_{\text{gw}} = 11\%
+inputs:
+- name: source_type
+  unit: categorical
+  range: surface_water|groundwater_direct
+  source_clause: CPHEEO-WS-2024-A-2.8.2.5.v
+- name: transmission_length
+  unit: km
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-2.8.2.5.v
+outputs:
+- name: max_loss_limit
+  unit: percent
+depends_on:
+- CPHEEO-WS-2024-A-2.8.2.5.i
+- CPHEEO-WS-2024-A-Table-2.1
+conditions: Applies to metered 24x7 water supply schemes; conveyance rule applies
+  to combined headworks-to-WTP and WTP-to-ESR length.
+assumptions:
+- Continuous linear conveyance scaling (1% per 10 km) above 20 km.
+- Clause 2.8.2.5(i) Note says '15% system losses shall be added to the demand' (additive),
+  whereas 2.8.2.5(v) caps total system losses at 15% (surface) or 11% (groundwater).
+implementation: exc/cpheeo_ws/demand.py::max_allowable_loss_limit
+tests:
+- tests/cpheeo_ws/test_demand.py::test_system_loss_limits_and_scaling
+- tests/cpheeo_ws/test_demand.py::test_gross_demand_loss_basis_comparison
+worked_examples: []
+status: issue_found
+issues:
+- EXC-ISSUE-0002
+ffa_card: null

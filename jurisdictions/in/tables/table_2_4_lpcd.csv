@@ -1,0 +1,4 @@
+category,min_population_capita,max_population_inclusive,sewerage_status,source_constrained,recommended_lpcd
+metro_mega,1000000,,existing_or_within_3yr,false,150
+other_sewered,0,999999,existing_or_within_3yr,false,135
+source_constrained_no_sewerage,0,,not_within_5yr,true,100

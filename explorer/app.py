@@ -2,8 +2,9 @@
 
 Owner-only dashboard (Gate G2). Served on 127.0.0.1:8785 and reached through FrontDoor at ``:8770/exec-standards/``.
 
-Four views: Progress & Branch Monitor (``/``), Comparator (``/compare``), Issue Ledger L0–L3 (``/issues`` →
-``/issues/<id>`` → ``/cards/<id>`` → ``/sources/<id>``), Jurisdictions & Placeholders (``/jurisdictions``).
+Five views: Executive Summary (``/``), Comparator (``/compare``), Issue Ledger L0–L3 (``/issues`` →
+``/issues/<id>`` → ``/cards/<id>`` → ``/sources/<id>``), Jurisdictions & India CPHEEO Deep-Dive
+(``/jurisdictions``), and Progress & Ops (``/ops``).
 
 Server-rendered HTML, GET only, no JavaScript, strict CSP. Links are relative to a ``<base>`` computed from the
 request path, so the same pages work at the root and under the FrontDoor prefix. The dashboard reads the
@@ -40,8 +41,55 @@ SEC_HEADERS = {"content-security-policy": CSP, "x-content-type-options": "nosnif
                "cache-control": "no-store", "x-frame-options": "DENY"}
 NUM_RE = re.compile(r"^\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d{1,3})?)\s*([A-Za-zµ°/ ]{0,20})\s*$")
 MAX_INPUT = 40
-NAV = [("", "Progress & branches"), ("compare", "Comparator"), ("issues", "Issue ledger"),
-       ("jurisdictions", "Jurisdictions")]
+NAV = [("", "Summary"), ("compare", "Comparator"), ("issues", "Issue ledger"),
+       ("jurisdictions", "Jurisdictions"), ("ops", "Progress & ops")]
+MATRIX_JURISDICTIONS = ("US", "CA", "EU", "UK", "IN", "AU", "JP")
+HEADLINE_SPECS: tuple[dict[str, Any], ...] = (
+    {
+        "issue_id": "ES-ISSUE-0010",
+        "pilot_id": "drinking_water_nitrate",
+        "scenario_key": "default",
+        "title": "Drinking Water Nitrate at 47 mg/L",
+        "tag": "Civil & Water",
+        "focus_param": "nitrate",
+        "primary_card": "UK-WSWQR-2016-S1",
+        "why": ("Safety-margin and chemical-basis choice: the UK sets 50 mg/L as nitrate, India sets 45 mg/L, "
+                "and the US and Japan set 10 mg/L as nitrogen (44.27 mg/L as nitrate)."),
+    },
+    {
+        "issue_id": "ES-ISSUE-0002",
+        "pilot_id": "residential_private_stair",
+        "scenario_key": "default",
+        "title": "Residential Stair Tread at 254 mm (10 in)",
+        "tag": "Life Safety & Building",
+        "focus_param": "going",
+        "primary_card": "CA-NBC-2020-9.8.4.2",
+        "why": ("Policy tradeoff and metric rounding: a 178 / 254 mm stair passes in Australia, India, Japan, "
+                "and the UK, while sitting 1 mm below Canada's 255 mm minimum run."),
+    },
+    {
+        "issue_id": "ES-ISSUE-0022",
+        "pilot_id": "lv_supply_voltage",
+        "scenario_key": "low",
+        "title": "230 V Mains Supply Floor at 216.1 V",
+        "tag": "Electrical Grid",
+        "focus_param": "voltage_at_230v",
+        "primary_card": "UK-ESQCR-2002-27",
+        "why": ("0.2 V rounding discrepancy: Victoria rounds −6% of 230 V down to 216 V while Great Britain "
+                "keeps 216.2 V, leaving a 0.2 V pass/fail sliver."),
+    },
+    {
+        "issue_id": "ES-ISSUE-0023",
+        "pilot_id": "lv_supply_voltage",
+        "scenario_key": "high",
+        "title": "Low-Voltage Upper Limit at +8% (1.08 pu)",
+        "tag": "Electrical Grid",
+        "focus_param": "voltage_pu",
+        "primary_card": "JP-EBA-ORD-38",
+        "why": ("Upper tolerance margin choice: Great Britain and Victoria allow +10% on 230 V supplies, "
+                "whereas Japan caps 100 V mains at 107 V (+7%)."),
+    },
+)
 BUCKET_TONE = {"GOOD": "sage", "BAD": "ochre", "UGLY": "terra", "POLICY_CHOICE": "indigo", UNCLASSIFIED: "muted"}
 GATES = [("g0_scaffold", "G0", "Scaffold, guards, source audit"), ("g1_pilot", "G1", "Three-discipline pilot"),
          ("g2_dashboard", "G2", "Owner-only dashboard"), ("g3_public_release", "G3", "GitHub & Pages release"),
@@ -170,7 +218,309 @@ def not_found(request: Request, what: str) -> HTMLResponse:
     return page(request, "Not found", "", hero("Not found", what, "Nothing with that id in the repository."), 404)
 
 
-# ---------------------------------------------------------------------------------------- view 1: progress
+# -------------------------------------------------------------------------------------- view 1: summary & ops
+
+def _fmt_num(val: Any) -> str:
+    try:
+        return f"{float(val):g}"
+    except (TypeError, ValueError):
+        return str(val)
+
+
+def _fmt_unit(unit: str) -> str:
+    return {"degree": "°", "dimensionless": "pu", "inch": "in"}.get(unit, unit)
+
+
+def _bound_summary_for_jur(cards_for_j: list[dict[str, Any]], pilot_id: str) -> str:
+    """Concise, data-driven threshold summary extracted directly from card bounds."""
+    bounds = [b for c in cards_for_j for b in (c.get("bounds") or [])]
+    if not bounds:
+        return "—"
+    by_p: dict[str, list[dict[str, Any]]] = {}
+    for b in bounds:
+        by_p.setdefault(str(b["param"]), []).append(b)
+    if pilot_id == "drinking_water_nitrate":
+        parts = []
+        if "nitrate" in by_p:
+            b = by_p["nitrate"][0]
+            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']}")
+        elif "nitrate_as_n" in by_p:
+            b = by_p["nitrate_as_n"][0]
+            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']} as N")
+        elif "nitrate_plus_nitrite_as_n" in by_p:
+            b = by_p["nitrate_plus_nitrite_as_n"][0]
+            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']} as N")
+        if "ratio_sum_50_3" in by_p:
+            parts.append("ratio ≤ 1")
+        elif "nitrite_as_n" in by_p:
+            b = by_p["nitrite_as_n"][0]
+            parts.append(f"NO₂⁻ ≤ {_fmt_num(b['value'])} N")
+        elif "nitrite" in by_p:
+            b = by_p["nitrite"][0]
+            parts.append(f"NO₂⁻ ≤ {_fmt_num(b['value'])}")
+        return " · ".join(parts) or "—"
+    if pilot_id == "residential_private_stair":
+        parts = []
+        r_hi = [b for b in by_p.get("riser", []) if b["op"] in ("<=", "<")]
+        g_lo = [b for b in by_p.get("going", []) if b["op"] in (">=", ">")]
+        if r_hi:
+            parts.append(f"R ≤ {_fmt_num(r_hi[0]['value'])} {_fmt_unit(r_hi[0]['unit'])}")
+        if g_lo:
+            parts.append(f"G ≥ {_fmt_num(g_lo[0]['value'])} {_fmt_unit(g_lo[0]['unit'])}")
+        if "pitch" in by_p:
+            parts.append(f"≤ {_fmt_num(by_p['pitch'][0]['value'])}°")
+        return " · ".join(parts) or "—"
+    if pilot_id == "lv_supply_voltage":
+        parts = []
+        for p_name, u_lbl in (("voltage_at_230v", "V"), ("voltage_at_120v", "V"), ("voltage_at_100v", "V"),
+                              ("voltage_pu", "pu")):
+            if p_name in by_p:
+                lo = [b["value"] for b in by_p[p_name] if b["op"] in (">=", ">")]
+                hi = [b["value"] for b in by_p[p_name] if b["op"] in ("<=", "<")]
+                if lo and hi:
+                    parts.append(f"{_fmt_num(lo[0])}–{_fmt_num(hi[0])} {u_lbl}")
+                break
+        if "system_frequency" in by_p:
+            parts.append(f"{_fmt_num(by_p['system_frequency'][0]['value'])} Hz")
+        return " · ".join(parts) or "—"
+    b0 = bounds[0]
+    return f"{b0['op']} {_fmt_num(b0['value'])} {_fmt_unit(b0['unit'])}"
+
+
+def _badge_threshold(cards_for_j: list[dict[str, Any]], pilot_id: str, focus_param: str) -> str:
+    """Short numeric threshold label for a country badge on a headline divergence card."""
+    bounds = [b for c in cards_for_j for b in (c.get("bounds") or [])]
+    if pilot_id == "drinking_water_nitrate":
+        for b in bounds:
+            if b["param"] == "nitrate":
+                return f"≤ {_fmt_num(b['value'])} {b['unit']}"
+        for b in bounds:
+            if b["param"] in ("nitrate_as_n", "nitrate_plus_nitrite_as_n"):
+                return f"≤ {_fmt_num(b['value'])} mg/L N (44.27 NO₃⁻)"
+    if pilot_id == "residential_private_stair":
+        for b in bounds:
+            if b["param"] == "going" and b["op"] in (">=", ">"):
+                return f"≥ {_fmt_num(b['value'])} {_fmt_unit(b['unit'])}"
+    if pilot_id == "lv_supply_voltage":
+        if focus_param == "voltage_at_230v":
+            for b in bounds:
+                if b["param"] == "voltage_at_230v" and b["op"] in (">=", ">"):
+                    return f"≥ {_fmt_num(b['value'])} V"
+                if b["param"] == "voltage_pu" and b["op"] in (">=", ">"):
+                    v_floor = float(b["value"]) * 230.0
+                    pct = round((float(b["value"]) - 1.0) * 100)
+                    return f"≥ {v_floor:.1f} V ({pct:+d}%)"
+        if focus_param == "voltage_pu":
+            for b in bounds:
+                if b["param"] == "voltage_pu" and b["op"] in ("<=", "<"):
+                    pct = round((float(b["value"]) - 1.0) * 100)
+                    return f"≤ {_fmt_num(b['value'])} pu ({pct:+d}%)"
+                if b["param"] == "voltage_at_230v" and b["op"] in ("<=", "<"):
+                    return f"≤ {_fmt_num(b['value'])} V (+10%)"
+                if b["param"] == "voltage_at_100v" and b["op"] in ("<=", "<"):
+                    return f"≤ {_fmt_num(b['value'])} V (+7%)"
+    return _bound_summary_for_jur(cards_for_j, pilot_id)
+
+
+def headline_divergence_cards(snap: data.Snapshot) -> str:
+    """Auto-generated plain-English 'Works in X, Fails in Y' cards from verified issues & scenarios."""
+    cards_html: list[str] = []
+    for spec in HEADLINE_SPECS:
+        issue = snap.issues.get(spec["issue_id"])
+        pilot = PILOTS.get(spec["pilot_id"])
+        if not issue or not pilot:
+            continue
+        scen = next((s for s in pilot.scenarios if s.key == spec["scenario_key"]), pilot.scenarios[0])
+        comp = pilot.module.run(scen.overrides, cards=snap.cards)
+        j_map = issue.get("jurisdictions") if isinstance(issue.get("jurisdictions"), Mapping) else {}
+        works_jurs = list(j_map.get("works_in") or [])
+        fails_jurs = list(j_map.get("fails_in") or [])
+
+        def _chips(jurs: list[str], tone: str) -> str:
+            out = []
+            for j in jurs:
+                v = comp.verdicts.get(j)
+                if v and not v.verified:
+                    continue
+                j_cards = [c for c in snap.cards.values()
+                           if c["jurisdiction"] == j and spec["pilot_id"] in (c.get("archetypes") or []) and is_verified(c)]
+                lim = _badge_threshold(j_cards, spec["pilot_id"], spec["focus_param"])
+                out.append(f'<span class="badge {tone}"><strong class="mono">{h(j)}</strong> {h(lim)}</span>')
+            return " ".join(out) or '<span class="muted">—</span>'
+
+        primary_card = spec["primary_card"]
+        if primary_card not in snap.cards:
+            cited = issue.get("cards") or []
+            primary_card = cited[0] if cited else ""
+        clause_link = (f'<a class="btn-ghost" href="cards/{h(primary_card)}">Read primary clause →</a>'
+                       if primary_card else "")
+        cards_html.append(
+            f'<article class="div-card">'
+            f'<header class="div-head"><span class="kicker">{h(spec["tag"])}</span>'
+            f'{bucket_badge(issue["bucket"])}</header>'
+            f'<h3>{h(spec["title"])}</h3>'
+            f'<div class="verdict-split">'
+            f'<div class="verdict-row"><span class="v-lbl v-pass">PASSES in</span><div class="v-badges">{_chips(works_jurs, "teal")}</div></div>'
+            f'<div class="verdict-row"><span class="v-lbl v-fail">FAILS in</span><div class="v-badges">{_chips(fails_jurs, "terra")}</div></div>'
+            f'</div>'
+            f'<p class="div-why">{h(spec["why"])}</p>'
+            f'<div class="div-actions">'
+            f'<a class="btn-primary" href="{h(cmp_href(pilot.id, scen.key))}">Test this scenario in Comparator →</a>'
+            f'{clause_link}'
+            f'<a class="div-id mono" href="issues/{h(issue["id"])}">{h(issue["id"])}</a>'
+            f'</div></article>'
+        )
+    return '<div class="div-grid">' + "".join(cards_html) + "</div>"
+
+
+def standards_matrix_table(snap: data.Snapshot) -> str:
+    """At-a-glance Standards × Jurisdictions matrix across US · CA · EU · UK · IN · AU · JP."""
+    tier1 = snap.registry.get("tier_1_active") or {}
+    head_cells = "".join(f'<th><a href="jurisdictions#{h(j)}">{h(j)}</a></th>' for j in MATRIX_JURISDICTIONS)
+    topic_labels = {
+        "drinking_water_nitrate": ("Drinking-water nitrate", "Civil & water"),
+        "residential_private_stair": ("Residential private stair", "Life safety"),
+        "lv_supply_voltage": ("Low-voltage mains supply", "Electrical grid"),
+    }
+    rows = []
+    for pid, pilot in PILOTS.items():
+        title, sub = topic_labels.get(pid, (pilot.archetype.title, pilot.discipline))
+        cells = []
+        for j in MATRIX_JURISDICTIONS:
+            j_cards = sorted(
+                [c for c in snap.cards.values() if c["jurisdiction"] == j and pid in (c.get("archetypes") or [])],
+                key=lambda c: c["id"],
+            )
+            if not j_cards:
+                disc_status = ((tier1.get(j) or {}).get("disciplines") or {}).get(pilot.discipline, "")
+                if disc_status == "member_state_only":
+                    cells.append('<td class="mx-cell mx-na"><span class="dot dot-none"></span>'
+                                 '<span class="mx-txt muted">Member-state</span></td>')
+                else:
+                    cells.append('<td class="mx-cell mx-na"><span class="dot dot-none"></span>'
+                                 '<span class="mx-txt muted">—</span></td>')
+                continue
+            all_ver = all(is_verified(c) for c in j_cards)
+            txt = _bound_summary_for_jur(j_cards, pid)
+            primary = j_cards[-1]["id"]
+            dot_cls = "dot-v" if all_ver else "dot-u"
+            cell_cls = "mx-v" if all_ver else "mx-u"
+            state_lbl = "verified" if all_ver else "unverified"
+            cells.append(
+                f'<td class="mx-cell {cell_cls}"><a href="cards/{h(primary)}" title="{h(primary)} ({state_lbl})">'
+                f'<span class="dot {dot_cls}" aria-label="{state_lbl}"></span>'
+                f'<span class="mx-txt mono">{h(txt)}</span></a></td>'
+            )
+        rows.append(
+            f'<tr><th class="mx-topic"><a href="{h(cmp_href(pid))}">{h(title)}</a>'
+            f'<span class="mx-sub">{h(sub)}</span></th>{"".join(cells)}</tr>'
+        )
+    return (
+        f'<table class="data matrix"><thead><tr><th>Standard / topic</th>{head_cells}</tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
+        '<p class="legend"><span class="dot dot-v"></span> verified in primary text · '
+        '<span class="dot dot-u"></span> unverified card (shown for orientation, excluded from findings) · '
+        '<span class="dot dot-none"></span> not covered / member-state only · click any cell to open its clause card.</p>'
+    )
+
+
+def india_cpheeo_callout(snap: data.Snapshot) -> str:
+    """Summary callout for the absorbed India CPHEEO 2024 Water Supply pack."""
+    ip = snap.india_pack
+    if not ip.clauses and not ip.issues:
+        return ""
+    pub = SITE["public"]
+    n_clauses = len(ip.clauses)
+    n_issues = len(ip.issues)
+    issue_bullets = "".join(
+        f'<li><span class="mono">{h(str(i.get("id", "")))}</span> '
+        f'{badge(str(i.get("type", "candidate")).replace("_", " "), "ochre")} '
+        f'{h(str(i.get("title", "")))}</li>'
+        for i in ip.issues
+    )
+    trickle_note = ""
+    if not pub and ip.candidates:
+        sm = ip.candidates.get("summary") or {}
+        trickle_note = (
+            f' · <span class="mono">{h(str(sm.get("total_staged", 0)))} staged candidates '
+            f'({h(str(sm.get("pass", 0)))} passing) · {h(str(sm.get("remaining_ch2_queue", 0)))} Ch. 2 + '
+            f'{h(str(sm.get("discovered_queue_remaining", 0)))} Part A items queued</span>'
+        )
+    return (
+        '<section class="india-callout"><div class="panel india-panel">'
+        '<div class="india-head"><div>'
+        '<p class="kicker">India deep-dive · CPHEEO 2024 Water Supply</p>'
+        f'<h2>{n_clauses} executable Chapter 2 clauses &amp; {n_issues} candidate code discrepancies</h2>'
+        '</div>'
+        '<div class="india-stats">'
+        f'{badge(f"{n_clauses} promoted clauses", "teal")} '
+        f'{badge(f"{n_issues} candidate issues", "ochre")}'
+        '</div></div>'
+        '<p class="muted">Consolidated from the India water-supply audit pack (CPHEEO <em>Manual on Water Supply and '
+        'Treatment Systems, Drink from Tap</em>, 4th ed. March 2024, Part A — per-capita LPCD, fire demand, system '
+        f'loss caps, and population growth methods){trickle_note}.</p>'
+        f'<ul class="plain india-issues">{issue_bullets}</ul>'
+        '<div class="div-actions">'
+        '<a class="btn-primary" href="jurisdictions#IN-CPHEEO">Explore India CPHEEO 2024 pack →</a>'
+        '<a class="btn-ghost" href="sources/IN-CPHEEO-WS-2024-A">View official source record →</a>'
+        '</div></div></section>'
+    )
+
+
+@app.get("/", response_class=HTMLResponse)
+def executive_summary(request: Request):
+    snap = data.load()
+    f = data.funnel(snap)
+    st = data.check_status() or {}
+    tests = st.get("pytest", {}).get("passed")
+    first = next(iter(PILOTS))
+    ug = snap.issues.get("ES-ISSUE-0001")
+    ugly_note = ""
+    if ug:
+        ugly_note = (
+            f'<p class="callout"><strong>Inside one code ({bucket_badge("UGLY")}):</strong> '
+            f'India MBBL 2016 states <code>≤ 12</code> risers per residential flight in clause 4.17.4.1 and '
+            f'<code>≤ 15</code> risers in clause 5.4.3(d), shipped with a runnable pytest reproducer · '
+            f'<a href="issues/ES-ISSUE-0001">inspect ES-ISSUE-0001 →</a></p>'
+        )
+    gate_done = sum(1 for k, _, _ in GATES if (snap.gates.get(k) or {}).get("approved") is True)
+    test_str = f"{tests} tests passing" if tests is not None else "pytest + guards verified"
+    ops_summary = (
+        f"{f['cards']} executable clause cards ({f['cards_verified']} verified) · "
+        f"{f['issues']} cross-code findings · {len(snap.india_pack.clauses)} India CPHEEO clauses · "
+        f"{test_str} · G0–G{max(gate_done - 1, 0)} gates"
+    )
+    hero_actions = (
+        f'<div class="hero-actions">'
+        f'<a class="btn-primary" href="{h(cmp_href(first))}">Open interactive Comparator →</a>'
+        f'<a class="btn-ghost" href="issues">Browse all {f["issues"]} findings →</a>'
+        f'</div>'
+    )
+    body = (
+        '<section class="hero">'
+        '<p class="kicker">Executable engineering standards · 7 jurisdictions</p>'
+        '<h1>Works in Country X, fails in Country Y</h1>'
+        '<p class="thesis">Official engineering standards from 7 jurisdictions turned into unit-checked executable code. '
+        'Enter one real-world design — see immediately where it passes in Country X, fails in Country Y, and whether '
+        'the difference is a policy choice or a code error.</p>'
+        f'{hero_actions}</section>'
+    )
+    body += (
+        '<section><h2>Headline divergences: same design, different verdicts</h2>'
+        '<p class="muted">Evaluated live against verified primary-text clause cards. Green badges pass; terracotta badges fail.</p>'
+        f'{headline_divergence_cards(snap)}{ugly_note}</section>'
+    )
+    body += (
+        '<section><h2>At-a-glance standards × jurisdictions matrix</h2>'
+        f'{standards_matrix_table(snap)}</section>'
+    )
+    body += india_cpheeo_callout(snap)
+    body += (
+        f'<div class="ops-bar"><span class="mono">{h(ops_summary)}</span>'
+        '<a href="ops">Progress, gates &amp; ops →</a></div>'
+    )
+    return page(request, "Summary", "", body)
+
 
 def gate_strip(gates: Mapping[str, Any]) -> str:
     cells, current = [], None
@@ -231,7 +581,8 @@ def check_panel() -> str:
             ("objectivity guard", st.get("objectivity", {}).get("summary", "?"), st.get("objectivity", {}).get("ok")),
             ("publish guard (CI hygiene)", st.get("publish_ci", {}).get("summary", "?"),
              st.get("publish_ci", {}).get("ok")),
-            ("publish guard (release)", st.get("publish_release", {}).get("summary", "?"), None)]
+            ("publish guard (release)", st.get("publish_release", {}).get("summary", "?"),
+             st.get("publish_release", {}).get("ok"))]
     body = "".join(f"<tr><th>{h(n)}</th><td class=mono>{h(s)}</td><td>"
                    f"{badge('pass', 'teal') if ok else badge('fail', 'terra') if ok is False else badge('blocked until G3', 'indigo')}"
                    f"</td></tr>" for n, s, ok in rows)
@@ -257,7 +608,7 @@ def how_this_began() -> str:
             f'that revision:</p><ol>{steps}</ol><p class="muted">{h(b.get("limits", ""))}</p></div></section>')
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/ops", response_class=HTMLResponse)
 def progress(request: Request):
     snap = data.load()
     f = data.funnel(snap)
@@ -277,14 +628,14 @@ def progress(request: Request):
         '<section><h2>Branches</h2><table class="data"><thead><tr><th>Branch</th><th>Head</th><th>Committed</th>'
         f'<th>Last commit</th><th>vs main</th><th></th></tr></thead><tbody>{branch_rows}</tbody></table></section>')
     body = hero(
-        "Progress & branch monitor",
+        "Progress & ops",
         f"{len(PILOTS)} pilot archetypes, {f['issues']} findings, {f['cards_verified']} of {f['cards']} clause cards "
         "read in the primary text",
         "Each discipline is built on its own <code>eng/*</code> branch and merged into <code>main</code> only when the "
         "full test suite, the unit checks and the objectivity guard pass. Gates stop for the owner.",
         "Static public edition: generated from the repository, every number cited from a clause card. Read the "
         "findings as cross-code comparison, not as design guidance." if SITE["public"] else
-        "Nothing here is public. The publish guard blocks any release until the owner approves Gate G3.")
+        "Owner-only operations view: gates, test/guard snapshots, Tier-1 coverage, and branch monitor.")
     body += f"""
 <section><h2>Gates</h2>{gate_strip(snap.gates)}</section>
 {how_this_began()}
@@ -299,7 +650,7 @@ def progress(request: Request):
 {branches_html}
 <section><h2>{'Development milestones' if SITE["public"] else 'Tags'}</h2><table class="data"><thead><tr><th>Tag</th><th>Commit</th><th>Date</th><th>Note</th></tr></thead>
 <tbody>{tag_rows or '<tr><td colspan=4 class=muted>no tags</td></tr>'}</tbody></table></section>"""
-    return page(request, "Progress", "", body)
+    return page(request, "Progress & ops", "ops", body)
 
 
 # -------------------------------------------------------------------------------------- view 2: comparator
@@ -622,6 +973,76 @@ def source_page(request: Request, source_id: str):
 
 # ---------------------------------------------------------------------------------- view 4: jurisdictions
 
+def india_cpheeo_section(snap: data.Snapshot) -> str:
+    """Full India CPHEEO 2024 Water Supply pack section on /jurisdictions."""
+    ip = snap.india_pack
+    if not ip.clauses and not ip.issues:
+        return ""
+    pub = SITE["public"]
+    clause_rows = "".join(
+        f'<tr><td class="mono">{h(str(c.get("id", "")))}</td>'
+        f'<td class="mono">{h(str((c.get("source") or {}).get("clause", "")))} · p. {h(str((c.get("source") or {}).get("page", "")))}</td>'
+        f'<td>{badge(str(c.get("kind", "")), "muted")}</td>'
+        f'<td>{badge(str(c.get("status", "")), "ochre" if c.get("status") == "issue_found" else "teal")}</td>'
+        f'<td>{h(str(c.get("summary", "")))}</td></tr>'
+        for c in ip.clauses
+    )
+    issue_cards = "".join(
+        f'<article class="card-mini">'
+        f'<header><span class="jur">IN</span><strong class="mono">{h(str(i.get("id", "")))}</strong>'
+        f'{badge(str(i.get("type", "")).replace("_", " "), "ochre")}'
+        f'{state_badge(str(i.get("state", "candidate")))}</header>'
+        f'<p class="clause">{h(str(i.get("title", "")))}</p>'
+        f'<p>{h(str(i.get("neutral_summary", "")))}</p>'
+        f'<p class="muted"><strong>Expected:</strong> {h(str(i.get("expected", "")))}</p>'
+        f'<p class="muted"><strong>Identified:</strong> {h(str(i.get("identified", "")))}</p>'
+        f'<p class="src mono">Clauses: {h(", ".join(i.get("clauses") or []))}</p>'
+        f'</article>'
+        for i in ip.issues
+    )
+    queue_clauses = ((ip.queue.get("active_pilot") or {}).get("clauses") or [])
+    promoted_ids = {str(c.get("id")) for c in ip.clauses}
+    staged_html = ""
+    if not pub and ip.candidates:
+        sm = ip.candidates.get("summary") or {}
+        cand_rows = "".join(
+            f'<tr><td class="mono">{h(str(it.get("id", "")))}</td>'
+            f'<td>{h(str(it.get("label", "")))}</td>'
+            f'<td class="mono">p. {h(str(it.get("page", "")))}</td>'
+            f'<td>{badge(str(it.get("test_status", "")), "teal" if it.get("test_status") == "pass" else "ochre" if it.get("test_status") == "discrepancy" else "terra")}</td>'
+            f'<td class="mono">{h(str(it.get("drafted_at", ""))[:16].replace("T", " "))}</td></tr>'
+            for it in (ip.candidates.get("items") or [])
+        )
+        staged_html = (
+            f'<h3>Owner-only staged candidate queue (local trickle)</h3>'
+            f'<p class="muted">Staged in gitignored <code>jurisdictions/in/candidates/</code> via '
+            f'<code>jurisdictions/in/audit_next.py</code>: '
+            f'<span class="mono">{h(str(sm.get("total_staged", 0)))} staged ({h(str(sm.get("pass", 0)))} pass, '
+            f'{h(str(sm.get("discrepancy", 0)))} discrepancy, {h(str(sm.get("error", 0)))} error) · '
+            f'{h(str(sm.get("remaining_ch2_queue", 0)))} Ch. 2 + '
+            f'{h(str(sm.get("discovered_queue_remaining", 0)))} discovered Part A remaining</span>.</p>'
+            f'<table class="data"><thead><tr><th>Candidate ID</th><th>Label</th><th>Page</th><th>Test status</th>'
+            f'<th>Drafted (UTC)</th></tr></thead><tbody>'
+            f'{cand_rows or "<tr><td colspan=5 class=muted>No staged candidates yet.</td></tr>"}</tbody></table>'
+        )
+    queue_note = (
+        f'<p class="muted">Chapter 2 active pilot tracks <span class="mono">{len(promoted_ids)}</span> promoted '
+        f'clauses out of <span class="mono">{len(queue_clauses)}</span> queued items in '
+        '<code>jurisdictions/in/audit_queue.yaml</code>. Official source record: '
+        '<a class="mono" href="sources/IN-CPHEEO-WS-2024-A">IN-CPHEEO-WS-2024-A</a>.</p>'
+    )
+    return (
+        '<section id="IN-CPHEEO"><h2>India deep-dive: CPHEEO 2024 Water Supply pack</h2>'
+        f'{queue_note}'
+        '<h3>Promoted Chapter 2 executable clauses</h3>'
+        '<table class="data"><thead><tr><th>Clause ID</th><th>Reference</th><th>Kind</th><th>Status</th>'
+        f'<th>Summary</th></tr></thead><tbody>{clause_rows}</tbody></table>'
+        '<h3>Candidate code discrepancies</h3>'
+        f'<div class="card-grid">{issue_cards}</div>'
+        f'{staged_html}</section>'
+    )
+
+
 @app.get("/jurisdictions", response_class=HTMLResponse)
 def jurisdictions(request: Request):
     snap = data.load()
@@ -637,6 +1058,8 @@ def jurisdictions(request: Request):
             n = f" · {c['verified']} V {c['unverified']} u" if c and (c["verified"] or c["unverified"]) else ""
             tone = "teal" if status == "pilot" and c and c["verified"] else "muted"
             chips.append(badge(f"{d}: {status}{n}", tone))
+        if code == "IN" and snap.india_pack.clauses:
+            chips.append(f'<a href="jurisdictions#IN-CPHEEO">{badge(f"CPHEEO 2024: {len(snap.india_pack.clauses)} clauses", "indigo")}</a>')
         rows.append(f'<tr id="{h(code)}"><th class="mono">{h(code)}</th><td><strong>{h(str(j.get("name", "")))}</strong>'
                     f'<p class="muted">{h(str(ctx.get("how_rules_bind", "")))}</p></td>'
                     f'<td class="mono">{h(str(ctx.get("grid_frequency", "")))}</td><td class="chips">{"".join(chips)}</td></tr>')
@@ -652,6 +1075,7 @@ def jurisdictions(request: Request):
         "Context values on this page are orientation only; any number used in a finding is cited from a clause card.")
     body += f"""<section><h2>Tier-1</h2><table class="data juris"><thead><tr><th>Code</th><th>Jurisdiction</th><th>Grid</th>
 <th>Disciplines (V = verified cards, u = unverified)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></section>
+{india_cpheeo_section(snap)}
 <section><h2>Community placeholders</h2><div class="ph-grid">{ph}</div></section>"""
     return page(request, "Jurisdictions", "jurisdictions", body)
 

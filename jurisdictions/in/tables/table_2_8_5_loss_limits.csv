@@ -1,0 +1,8 @@
+stage,max_loss_percent,condition
+headworks_to_wtp_inlet,1.0,surface_water_conveyance_le_20km
+wtp_treatment,3.0,surface_water_with_wtp
+wtp_outlet_to_esr,1.0,surface_water_conveyance_le_20km
+combined_transmission_headworks_and_esr,2.0,total_transmission_length_le_20km
+distribution_system,10.0,all_24x7_metered_systems
+total_surface_water,15.0,surface_water_conveyance_le_20km
+total_groundwater_direct,11.0,groundwater_without_wtp

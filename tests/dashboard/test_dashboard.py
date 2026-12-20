@@ -30,7 +30,7 @@ def get(path: str, status: int = 200):
     return r
 
 
-PAGES = ["/", "/compare", "/issues", "/jurisdictions"] + [f"/compare?a={a}" for a in PILOTS] + \
+PAGES = ["/", "/ops", "/compare", "/issues", "/jurisdictions"] + [f"/compare?a={a}" for a in PILOTS] + \
         [f"/compare?a={a}&s={s.key}" for a, p in PILOTS.items() for s in p.scenarios] + \
         [f"/issues/{i}" for i in ISSUES]
 
@@ -75,9 +75,30 @@ def test_base_href_for_prefix_and_depth():
 
 def test_links_are_relative():
     """No absolute-path link: behind FrontDoor the app lives under /exec-standards/."""
-    for path in ["/", "/compare", "/issues", "/jurisdictions", f"/issues/{ISSUES[0]}"]:
+    for path in ["/", "/ops", "/compare", "/issues", "/jurisdictions", f"/issues/{ISSUES[0]}"]:
         for href in HREF.findall(get(path).text):
             assert not href.startswith("/"), (path, href)
+
+
+def test_executive_summary_and_ops_and_india_pack():
+    home = get("/").text
+    assert "Official engineering standards from 7 jurisdictions" in home
+    assert "PASSES in" in home and "FAILS in" in home
+    assert "Test this scenario in Comparator" in home
+    assert "Read primary clause" in home
+    assert "At-a-glance standards × jurisdictions matrix" in home
+    assert "CPHEEO 2024 Water Supply" in home
+    assert 'href="ops"' in home
+
+    ops = get("/ops").text
+    assert "Progress &amp; ops" in ops
+    assert "How this began" in ops
+    assert "Coverage of Tier-1 jurisdictions" in ops
+
+    jur = get("/jurisdictions").text
+    assert "India deep-dive: CPHEEO 2024 Water Supply pack" in jur
+    assert "CPHEEO-WS-2024-A-2.8.2.5.i" in jur
+    assert "EXC-ISSUE-0001" in jur and "EXC-ISSUE-0002" in jur
 
 
 def _resolve(current: str, href: str) -> str:

@@ -33,12 +33,12 @@ sources:
   licence_note: Crown copyright; canada.ca terms allow non-commercial reproduction with attribution (re-confirm
     at G1).
   store: hash_only
-  sha256: null
-  checked: '2026-12-16'
-  http_status: timeout from server; a fetch agent read the page but saw the nitrate row only in a model summary
-    (not verbatim)
+  sha256: 2241e7118786a1b7451e5ff1b71b36412b794a1220d1de442624eb002a20ec63
+  checked: '2026-12-17'
+  http_status: 200 (text/html, 125,534 bytes; Table 2 Nitrate row verbatim 45 mg/L as nitrate, 10 mg/L as nitrate-nitrogen)
   role: pilot
-  notes: Guidelines become binding through provincial law; record the province when a card relies on it.
+  notes: Dated snapshot hash (HTML responses change over time; hash identifies what was read on 2026-12-17). Guidelines
+    become binding through provincial law; record the province when a card relies on it.
 - id: IN-IS10500-2012
   jurisdiction: IN
   discipline: civil_water
@@ -90,16 +90,18 @@ sources:
   jurisdiction: EU
   discipline: civil_water
   title: Directive (EU) 2020/2184 on the quality of water intended for human consumption (recast), Annex I
-  issuer: European Parliament and Council (EUR-Lex)
-  url: https://eur-lex.europa.eu/eli/dir/2020/2184/oj
+  issuer: European Parliament and Council (Publications Office of the EU / EUR-Lex Cellar)
+  url: https://publications.europa.eu/resource/celex/32020L2184
   access: open_licence
   licence_note: 'EU legal acts: reuse allowed under Commission Decision 2011/833/EU.'
   store: hash_only
-  sha256: null
-  checked: '2026-12-16'
-  http_status: 202 with empty body (EUR-Lex bot challenge) to the server and to a fetch agent; Annex I not read
+  sha256: 49c37c623efc99e1afbcffa7a5679df200cdec860838768a819bba6be76db345
+  checked: '2026-12-17'
+  http_status: 200 (EU Publications Office Cellar XHTML, 534,098 bytes; Annex I Part B Nitrate 50 mg/l and [nitrate]/50
+    + [nitrite]/3 <= 1 verbatim)
   role: pilot
-  notes: Binding on member states via transposition; values are minimum requirements.
+  notes: Official EU Publications Office Cellar URI for ELI http://data.europa.eu/eli/dir/2020/2184/oj. Binding on
+    member states via transposition; values are minimum requirements.
 - id: JP-MHLW-WQS-2003
   jurisdiction: JP
   discipline: civil_water
@@ -126,8 +128,8 @@ sources:
     unconfirmed).
   store: hash_only
   sha256: null
-  checked: '2026-12-16'
-  http_status: timeout from server; HTTP 403 to a fetch agent
+  checked: '2026-12-17'
+  http_status: timeout from server on 2026-12-17 re-check (nhmrc.gov.au silent TLS read drop from non-AU datacenter IP)
   role: pilot
   notes: Guideline values are health-based guidance; state health acts give them force.
 - id: US-TX-16TAC-25-51
@@ -152,30 +154,32 @@ sources:
   discipline: electrical_grid
   title: Characteristics of the voltage supplied by the Hydro-Québec medium- and low-voltage systems
   issuer: Hydro-Québec (Quebec)
-  url: https://www.hydroquebec.com/documents-data/official-publications/characteristics-voltage-medium-low-voltage.html
+  url: https://www.hydroquebec.com/data/documents/clientele-affaires/caracteristiques-tension-reseaux-moyenne-basse-tension.pdf
   access: free_to_read
   licence_note: Utility publication, free to read; no reuse licence stated. Its limits restate CSA CAN3-C235 (paywalled).
   store: hash_only
   sha256: null
-  checked: '2026-12-16'
-  http_status: 200 but an 'unavailable from abroad' page is served to the server; values seen only in a search summary
+  checked: '2026-12-17'
+  http_status: 200 redirecting to acces-restreint.solutions.hydroquebec.com ('Indisponibilité' geofence page from EU server
+    for both HTML and direct PDF paths)
   role: pilot
-  notes: Provincial utility document stands in for Canada; technical PDF is French-only.
+  notes: Provincial utility document stands in for Canada; direct PDF and landing page are geofenced outside North America.
 - id: IN-CEA-SAFETY-2023
   jurisdiction: IN
   discipline: electrical_grid
   title: CEA (Measures relating to Safety and Electric Supply) Regulations, 2023
   issuer: Central Electricity Authority
-  url: https://cea.nic.in/notification/central-electricity-authority-measures-relating-to-safety-and-electric-supply-regulations-2023/?lang=en
+  url: https://cea.nic.in/
   access: open_licence
   licence_note: Official Gazette matter; reproduction permitted by Indian Copyright Act 1957 s.52(1)(q)(i).
   store: hash_only
   sha256: null
-  checked: '2026-12-16'
-  http_status: 'no reachable copy: CEA site is script-driven; KSEB mirror timed out twice from the server and once
-    from a fetch agent; India Environment Portal link returned HTML'
+  checked: '2026-12-17'
+  http_status: 'cea.nic.in root returns 200 (client-side SPA shell); legacy /notification/... WordPress URL now returns
+    404 without SSR PDF link'
   role: pilot
-  notes: Card stays unverified until the gazette text is read. A draft 1st amendment (2025) is listed by CEA.
+  notes: Card stays unverified until the Official Gazette PDF is fetched from eGazette or an SSR CEA endpoint. A draft
+    1st amendment (2025) is listed by CEA.
 - id: IN-CERC-IEGC-2023
   jurisdiction: IN
   discipline: electrical_grid
@@ -209,17 +213,17 @@ sources:
   jurisdiction: EU
   discipline: electrical_grid
   title: Commission Regulation (EU) 2016/631, network code on requirements for grid connection of generators (RfG)
-  issuer: European Commission (EUR-Lex)
-  url: https://eur-lex.europa.eu/eli/reg/2016/631/oj
+  issuer: European Commission (Publications Office of the EU / EUR-Lex Cellar)
+  url: https://publications.europa.eu/resource/celex/32016R0631
   access: open_licence
   licence_note: 'EU legal acts: reuse allowed under Commission Decision 2011/833/EU.'
   store: hash_only
-  sha256: null
-  checked: '2026-12-16'
-  http_status: 202 (EUR-Lex bot challenge); ELI URI is the canonical identifier
+  sha256: e53464d1815c41a1998fcde58462270102cfdff0f6bcc05708817278e3eece9f
+  checked: '2026-12-17'
+  http_status: 200 (EU Publications Office Cellar XHTML, 1,610,291 bytes)
   role: context
-  notes: EU-level open law covers frequency ranges, not the LV consumer band (that is EN 50160, paywalled). EU LV
-    band = documented gap unless a member-state statute is used.
+  notes: Official EU Publications Office Cellar URI for ELI http://data.europa.eu/eli/reg/2016/631/oj. EU-level open
+    law covers frequency ranges, not the LV consumer band (that is EN 50160, paywalled).
 - id: JP-EBA-ORD-1995
   jurisdiction: JP
   discipline: electrical_grid

@@ -1,0 +1,68 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: CPHEEO-WS-2024-A-ANN2.8-GEOM
+source:
+  code: CPHEEO-WS
+  edition: 4th Edition (Drink from Tap), March 2024
+  amendment: None
+  part: A
+  clause: Annexure 2.8 (Eq. 2.3 & 2.4)
+  page: 978
+  pdf_page: 1114
+  sha256_of_pdf: 5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279
+kind: formula
+summary: Projects future population by compounding the last census population over
+  elapsed decades using the geometric mean of past decadal percentage growth rates.
+equation_latex: P_n = P \left(1 + \frac{r_g}{100}\right)^n, \quad r_g(\%) = (r_1 r_2
+  \cdots r_m)^{1/m}
+inputs:
+- name: present_population
+  unit: capita
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+- name: forecast_horizon
+  unit: year
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+- name: decade_growth_rate
+  unit: percent
+  range: '> -100%'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+outputs:
+- name: projected_population
+  unit: capita
+depends_on:
+- CPHEEO-WS-2024-A-2.8.2.2
+conditions: Applicable to rapidly expanding towns; zero or negative decade growth
+  rates must be excluded so the geometric mean remains real.
+assumptions:
+- r_g in Eq. (2.3) is expressed in percent per decade (e.g. 39.01%), not as a decimal
+  fraction (0.3901) divided again by 100.
+implementation: exc/cpheeo_ws/population.py::geometric_increase_forecast
+tests:
+- tests/cpheeo_ws/test_population.py::test_geometric_worked_example_1971_2011
+- tests/cpheeo_ws/test_population.py::test_geometric_monotonicity_and_units
+worked_examples:
+- location: Part A, Annexure 2.8, p. 983 (PDF p. 1119)
+  inputs:
+    census_1971_to_2011:
+    - 27279
+    - 39068
+    - 68019
+    - 80625
+    - 112085
+    present_population_2011: 112085
+    r_g_percent: 39.01
+    horizons_years:
+    - 14
+    - 29
+    - 44
+  expected:
+    P_2025: 177752
+    P_2040: 291330
+    P_2055: 477482
+  tolerance: 50
+status: issue_found
+issues:
+- EXC-ISSUE-0001
+ffa_card: null

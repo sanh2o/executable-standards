@@ -1,0 +1,67 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: CPHEEO-WS-2024-A-ANN2.8-ARITH
+source:
+  code: CPHEEO-WS
+  edition: 4th Edition (Drink from Tap), March 2024
+  amendment: None
+  part: A
+  clause: Annexure 2.8 (Eq. 2.1)
+  page: 977
+  pdf_page: 1113
+  sha256_of_pdf: 5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279
+kind: formula
+summary: Projects future population by adding the historical mean decadal population
+  increment multiplied by elapsed decades to the last known census population, suited
+  to large well-settled cities.
+equation_latex: P_n = P + n \cdot X_{\text{av}}
+inputs:
+- name: present_population
+  unit: capita
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+- name: forecast_horizon
+  unit: year
+  range: '>= 0'
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+- name: average_decade_increase
+  unit: capita/decade
+  range: real
+  source_clause: CPHEEO-WS-2024-A-ANN2.8
+outputs:
+- name: projected_population
+  unit: capita
+depends_on:
+- CPHEEO-WS-2024-A-2.8.2.2
+conditions: Assumes constant arithmetic growth per decade; manual notes lower predictions
+  for small or growing towns.
+assumptions:
+- Worked example on pp. 981-982 rounds mean decadal increment X_av from 21,201.5 to
+  21,202 before multiplying by n.
+implementation: exc/cpheeo_ws/population.py::arithmetic_increase_forecast
+tests:
+- tests/cpheeo_ws/test_population.py::test_arithmetic_worked_example_1971_2011
+- tests/cpheeo_ws/test_population.py::test_arithmetic_monotonicity_and_units
+worked_examples:
+- location: Part A, Annexure 2.8, Tables 1-2 & p. 982 (PDF pp. 1117-1118)
+  inputs:
+    census_1971_to_2011:
+    - 27279
+    - 39068
+    - 68019
+    - 80625
+    - 112085
+    present_population_2011: 112085
+    rounded_X_av: 21202
+    horizons_years:
+    - 14
+    - 29
+    - 44
+  expected:
+    P_2025: 141768
+    P_2040: 173571
+    P_2055: 205374
+  tolerance: 3
+status: tested
+issues: []
+ffa_card: null

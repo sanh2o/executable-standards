@@ -43,5 +43,8 @@ def test_static_edition(tmp_path: Path):
             target = urljoin(root, href).split("#")[0].replace("http://x/", "")
             assert (tmp_path / target).is_file(), (rel, href)
     assert (tmp_path / "static" / "styles.css").is_file()
+    assert "ops.html" in pages
     home = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "How this began" in home and "public edition" in home
+    assert "Official engineering standards from 7 jurisdictions" in home and "public edition" in home
+    ops = (tmp_path / "ops.html").read_text(encoding="utf-8")
+    assert "How this began" in ops and "public edition" in ops

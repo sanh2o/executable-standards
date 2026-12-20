@@ -169,3 +169,58 @@ footer { border-top: 1px solid var(--strong); padding: 1rem 2rem 2rem; color: va
 .began .panel { border-left: 4px solid var(--indigo); }
 .began .kicker { color: var(--indigo); }
 .began ol { margin: 0.3rem 0 0.6rem; }
+
+/* Executive Summary (/) */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.btn-primary, .btn-ghost { display: inline-block; padding: 0.42rem 0.9rem; border-radius: 6px; font-size: 0.88rem;
+  font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: #135557; color: #fff; }
+.btn-ghost { background: var(--surface2); color: var(--ink); border-color: var(--strong); }
+.btn-ghost:hover { background: var(--card); border-color: var(--teal); color: var(--teal); }
+
+.div-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1rem; margin-top: 0.7rem; }
+.div-card { background: var(--card); border: 1px solid var(--hair); border-radius: 10px; padding: 1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.65rem; }
+.div-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.div-card h3 { margin: 0; font-size: 1.18rem; }
+.verdict-split { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem 0.75rem; background: var(--surface2);
+  border-radius: 8px; border: 1px solid var(--hair); }
+.verdict-row { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.v-lbl { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; min-width: 6.2em; }
+.v-pass { color: var(--teal); }
+.v-fail { color: #9A3F28; }
+.v-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.div-why { margin: 0; font-size: 0.92rem; color: var(--ink2); }
+.div-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: auto; padding-top: 0.2rem; }
+.div-id { margin-left: auto; color: var(--muted); font-size: 0.8rem; }
+
+table.matrix th a { color: var(--ink); text-decoration: none; }
+table.matrix th a:hover { color: var(--teal); text-decoration: underline; }
+.mx-topic { min-width: 12.5em; }
+.mx-sub { display: block; font-size: 0.76rem; font-weight: 400; color: var(--muted); font-family: var(--sans); }
+.mx-cell { font-size: 0.82rem; padding: 0.45rem 0.5rem; }
+.mx-cell a { text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 0.35rem; }
+.mx-cell a:hover { color: var(--teal); }
+.mx-v { background: rgba(214, 231, 230, 0.38); }
+.mx-u { background: rgba(242, 231, 207, 0.42); }
+.mx-na { color: var(--muted); }
+.mx-txt { line-height: 1.25; }
+.dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 999px; flex-shrink: 0; }
+.dot-v { background: var(--teal); }
+.dot-u { background: transparent; border: 2px solid var(--ochre); }
+.dot-none { background: var(--strong); opacity: 0.5; }
+
+.india-panel { border-left: 4px solid var(--indigo); padding: 1.1rem 1.3rem; }
+.india-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+.india-head h2 { margin: 0.25rem 0 0; font-size: 1.3rem; }
+.india-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.india-issues li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.92rem; }
+
+.ops-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 1rem;
+  background: var(--surface2); border: 1px solid var(--hair); border-radius: 8px; padding: 0.6rem 1rem;
+  font-size: 0.85rem; color: var(--ink2); margin-top: 2rem; }
+
+@media (max-width: 700px) {
+  .div-grid { grid-template-columns: 1fr; }
+}

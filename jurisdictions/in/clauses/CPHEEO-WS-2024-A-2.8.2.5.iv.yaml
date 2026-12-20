@@ -1,0 +1,47 @@
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering
+  design. Always verify against the current official published standard.
+id: CPHEEO-WS-2024-A-2.8.2.5.iv
+source:
+  code: CPHEEO-WS
+  edition: 4th Edition (Drink from Tap), March 2024
+  amendment: None
+  part: A
+  clause: 2.8.2.5(iv)
+  page: 41
+  pdf_page: 137
+  sha256_of_pdf: 5e476f3bcd2e30d1db09121f425a845a9b2b018048a659a23cf7582b45c01279
+kind: formula
+summary: Computes city-wide fire-fighting water requirement as 100 times the square
+  root of population in thousands, in cubic metres per day, and apportions it to each
+  Operational Zone by its population share.
+equation_latex: Q_{\text{fire,city}} = 100 \sqrt{P_{\text{thousands}}}\;(\text{m}^3/\text{day}),
+  \quad Q_{\text{fire,OZ}} = \frac{P_{\text{OZ}}}{P_{\text{city}}} Q_{\text{fire,city}}
+inputs:
+- name: city_population
+  unit: capita
+  range: '> 0'
+  source_clause: CPHEEO-WS-2024-A-2.8.2.2
+- name: oz_population
+  unit: capita
+  range: 0 <= oz <= city
+  source_clause: CPHEEO-WS-2024-A-2.8.2.7
+outputs:
+- name: fire_demand
+  unit: m^3/day
+depends_on: []
+conditions: Uses intermediate-stage (15-year) population, or ultimate-stage (30-year)
+  population if service reservoir is sized for ultimate stage; one-third of OZ fire
+  demand is recommended in service storage.
+assumptions:
+- 'Empirical formula with hidden dimensional constant: 100 has implied units m^3 /
+  (day * (1000 capita)^0.5).'
+- Manual numbers this equation 'Eq 2.1' in Chapter 2 and reuses 'Eq. (2.1)' for arithmetic
+  population growth in Annexure 2.8.
+implementation: exc/cpheeo_ws/demand.py::fire_fighting_demand
+tests:
+- tests/cpheeo_ws/test_demand.py::test_fire_fighting_demand_values_and_oz_split
+- tests/cpheeo_ws/test_demand.py::test_fire_fighting_demand_monotonicity
+worked_examples: []
+status: tested
+issues: []
+ffa_card: null

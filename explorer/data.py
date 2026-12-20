@@ -26,6 +26,14 @@ BRANCH_RE = re.compile(r"^(main|eng/[a-z0-9-]+|edition/[a-z0-9.-]+|g\d/[a-z0-9-]
 
 
 @dataclass
+class IndiaPack:
+    clauses: list[dict[str, Any]]
+    issues: list[dict[str, Any]]
+    queue: dict[str, Any]
+    candidates: dict[str, Any] | None
+
+
+@dataclass
 class Snapshot:
     cards: dict[str, dict[str, Any]]
     issues: dict[str, dict[str, Any]]
@@ -33,6 +41,7 @@ class Snapshot:
     registry: dict[str, Any]
     placeholders: list[dict[str, Any]]
     gates: dict[str, Any]
+    india_pack: IndiaPack
 
 
 def _yaml(path: Path) -> Any:
@@ -48,6 +57,10 @@ def _signature(root: Path) -> tuple:
         for p in sorted((root / sub).rglob("*.yaml")):
             st = p.stat()
             files.append((str(p), st.st_mtime_ns, st.st_size))
+    idx = root / "jurisdictions" / "in" / "candidates" / "index.json"
+    if idx.is_file():
+        st = idx.stat()
+        files.append((str(idx), st.st_mtime_ns, st.st_size))
     return tuple(files)
 
 
@@ -61,6 +74,36 @@ def load(root: Path = ROOT) -> Snapshot:
     return snap
 
 
+def _load_india_pack(root: Path) -> IndiaPack:
+    base = root / "jurisdictions" / "in"
+    clauses = []
+    if (base / "clauses").is_dir():
+        for p in sorted((base / "clauses").glob("*.yaml")):
+            doc = _yaml(p)
+            if isinstance(doc, dict):
+                clauses.append(doc)
+    issues = []
+    if (base / "issues").is_dir():
+        for p in sorted((base / "issues").glob("*.yaml")):
+            doc = _yaml(p)
+            if isinstance(doc, dict):
+                issues.append(doc)
+    queue = _yaml(base / "audit_queue.yaml") if (base / "audit_queue.yaml").is_file() else {}
+    candidates = None
+    idx = base / "candidates" / "index.json"
+    if idx.is_file():
+        try:
+            candidates = json.loads(idx.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            candidates = None
+    return IndiaPack(
+        clauses=clauses,
+        issues=issues,
+        queue=queue if isinstance(queue, dict) else {},
+        candidates=candidates if isinstance(candidates, dict) else None,
+    )
+
+
 def _load(root: Path) -> Snapshot:
     srcs = (_yaml(root / "config" / "sources.yaml") or {}).get("sources") or []
     ph = [_yaml(p) for p in sorted((root / "jurisdictions" / "placeholders").glob("*.yaml"))]
@@ -71,6 +114,7 @@ def _load(root: Path) -> Snapshot:
         registry=_yaml(root / "jurisdictions" / "registry.yaml") or {},
         placeholders=[p for p in ph if isinstance(p, dict)],
         gates=_yaml(root / "config" / "gate_approvals.yaml") or {},
+        india_pack=_load_india_pack(root),
     )
 
 
@@ -148,4 +192,4 @@ def check_status(path: Path = STATUS_FILE) -> dict[str, Any] | None:
         return None
 
 
-__all__ = ["Snapshot", "load", "coverage", "funnel", "branches", "tags", "head", "check_status", "STATUS_FILE"]
+__all__ = ["IndiaPack", "Snapshot", "load", "coverage", "funnel", "branches", "tags", "head", "check_status", "STATUS_FILE"]
