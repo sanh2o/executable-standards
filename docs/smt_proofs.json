@@ -1,0 +1,4697 @@
+{
+  "schema_version": "1.0",
+  "solver": "Z3 5.5.0",
+  "disclaimer": "Research, education, and cross-code comparison tool. Not for engineering design.",
+  "archetypes": {
+    "residential_private_stair": {
+      "global_all": {
+        "archetype_id": "residential_private_stair",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "riser": {
+            "unit": "mm",
+            "min": 150.0,
+            "max": 190.0
+          },
+          "going": {
+            "unit": "mm",
+            "min": 255.0,
+            "max": 300.0
+          },
+          "risers_per_flight": {
+            "unit": "dimensionless",
+            "min": 1.0,
+            "max": 12.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "residential_private_stair",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "riser": {
+            "unit": "mm",
+            "min": 150.0,
+            "max": 190.0
+          },
+          "going": {
+            "unit": "mm",
+            "min": 255.0,
+            "max": 300.0
+          },
+          "risers_per_flight": {
+            "unit": "dimensionless",
+            "min": 1.0,
+            "max": 12.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "residential_private_stair",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 30,
+        "sat_pairs": 25,
+        "strict_subset_pairs": 5,
+        "strict_subsets": [
+          [
+            "AU",
+            "JP"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "UK",
+            "JP"
+          ],
+          [
+            "US",
+            "JP"
+          ]
+        ],
+        "verified_witnesses": 25,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 148.01,
+              "going": 253.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 150.51,
+              "going": 248.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 115.01,
+              "going": 319.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 148.51,
+              "going": 252.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 199.99,
+              "going": 301.03,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 125.01,
+              "going": 255.01,
+              "risers_per_flight": 13.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 125.01,
+              "going": 255.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 197.86,
+              "going": 255.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 250.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 250.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 250.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 250.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 150.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 150.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 191.01,
+              "going": 150.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 150.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 150.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 191.01,
+              "going": 220.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 150.01,
+              "going": 249.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 150.01,
+              "going": 249.99,
+              "risers_per_flight": 13.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 150.01,
+              "going": 249.99,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 254.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 356.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 254.01,
+              "risers_per_flight": 13.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "riser": 50.0,
+              "going": 301.01,
+              "risers_per_flight": 1.0
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "drinking_water_nitrate": {
+      "global_all": {
+        "archetype_id": "drinking_water_nitrate",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "nitrate": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 44.2664
+          },
+          "nitrite": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 0.1314
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "drinking_water_nitrate",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "nitrate": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 44.2664
+          },
+          "nitrite": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 0.1314
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "drinking_water_nitrate",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 42,
+        "sat_pairs": 27,
+        "strict_subset_pairs": 15,
+        "strict_subsets": [
+          [
+            "CA",
+            "AU"
+          ],
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "EU",
+            "AU"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "IN",
+            "AU"
+          ],
+          [
+            "JP",
+            "AU"
+          ],
+          [
+            "JP",
+            "CA"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "JP",
+            "IN"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "JP",
+            "US"
+          ],
+          [
+            "UK",
+            "AU"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "US",
+            "AU"
+          ],
+          [
+            "US",
+            "IN"
+          ]
+        ],
+        "verified_witnesses": 27,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 4.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.164221
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 4.317274
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.164221
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 44.99,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 0.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 48.67025,
+              "nitrite": 0.049785
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 4.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.164221
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 4.317274
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 46.01,
+              "nitrite": 0.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 0.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 48.67025,
+              "nitrite": 0.049785
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 3.251585
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.164221
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "nitrate": 0.0,
+              "nitrite": 1.51
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "lv_supply_voltage": {
+      "global_all": {
+        "archetype_id": "lv_supply_voltage",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "UNSAT",
+        "unsat_core": [
+          "AU",
+          "US"
+        ],
+        "feasible_intervals": {}
+      },
+      "global_verified": {
+        "archetype_id": "lv_supply_voltage",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "UNSAT",
+        "unsat_core": [
+          "AU",
+          "US"
+        ],
+        "feasible_intervals": {}
+      },
+      "pairwise": {
+        "archetype_id": "lv_supply_voltage",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 30,
+        "sat_pairs": 29,
+        "strict_subset_pairs": 1,
+        "strict_subsets": [
+          [
+            "UK",
+            "AU"
+          ]
+        ],
+        "verified_witnesses": 29,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.099957,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.099957,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.099957,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.939131,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.939174,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.91675,
+              "system_frequency": 50.032337
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.91675,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.91675,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.91675,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.91675,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.95,
+              "system_frequency": 51.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.05,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.941,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.95,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.95,
+              "system_frequency": 61.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.9501,
+              "system_frequency": 51.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.0699,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.06999,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.9501,
+              "system_frequency": 51.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.9501,
+              "system_frequency": 45.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.09,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.09,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.09,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.95,
+              "system_frequency": 50.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.5,
+              "system_frequency": 60.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 1.5,
+              "system_frequency": 60.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.5,
+              "system_frequency": 60.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.5,
+              "system_frequency": 60.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "voltage_pu": 0.5,
+              "system_frequency": 60.0
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "drinking_water_lead": {
+      "global_all": {
+        "archetype_id": "drinking_water_lead",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "lead": {
+            "unit": "µg/L",
+            "min": 0.0,
+            "max": 5.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "drinking_water_lead",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "lead": {
+            "unit": "µg/L",
+            "min": 0.0,
+            "max": 5.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "drinking_water_lead",
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 4,
+        "strict_subset_pairs": 16,
+        "strict_subsets": [
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "EU",
+            "IN"
+          ],
+          [
+            "EU",
+            "JP"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "IN",
+            "EU"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "IN",
+            "UK"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "JP",
+            "IN"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "UK",
+            "IN"
+          ],
+          [
+            "UK",
+            "JP"
+          ]
+        ],
+        "verified_witnesses": 4,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "lead": 6.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "lead": 6.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "lead": 6.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "lead": 6.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "drinking_water_fluoride": {
+      "global_all": {
+        "archetype_id": "drinking_water_fluoride",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "fluoride": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 0.8
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "drinking_water_fluoride",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "fluoride": {
+            "unit": "mg/L",
+            "min": 0.0,
+            "max": 0.8
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "drinking_water_fluoride",
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 30,
+        "sat_pairs": 9,
+        "strict_subset_pairs": 21,
+        "strict_subsets": [
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "CA",
+            "US"
+          ],
+          [
+            "EU",
+            "CA"
+          ],
+          [
+            "EU",
+            "IN"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "EU",
+            "US"
+          ],
+          [
+            "IN",
+            "CA"
+          ],
+          [
+            "IN",
+            "EU"
+          ],
+          [
+            "IN",
+            "UK"
+          ],
+          [
+            "IN",
+            "US"
+          ],
+          [
+            "JP",
+            "CA"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "JP",
+            "IN"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "JP",
+            "US"
+          ],
+          [
+            "UK",
+            "CA"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "UK",
+            "IN"
+          ],
+          [
+            "UK",
+            "US"
+          ]
+        ],
+        "verified_witnesses": 9,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 1.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 1.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 1.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 1.49
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 2.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 2.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 2.51
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 1.81
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "fluoride": 2.51
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "drinking_water_pfos": {
+      "global_all": {
+        "archetype_id": "drinking_water_pfos",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "JP",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "pfos": {
+            "unit": "ng/L",
+            "min": 0.0,
+            "max": 4.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "drinking_water_pfos",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "JP",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "pfos": {
+            "unit": "ng/L",
+            "min": 0.0,
+            "max": 4.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "drinking_water_pfos",
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "JP",
+          "US"
+        ],
+        "total_pairs": 12,
+        "sat_pairs": 6,
+        "strict_subset_pairs": 6,
+        "strict_subsets": [
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "US",
+            "CA"
+          ],
+          [
+            "US",
+            "EU"
+          ],
+          [
+            "US",
+            "JP"
+          ]
+        ],
+        "verified_witnesses": 6,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 5.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 31.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 51.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 5.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 31.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "pfos": 5.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "drinking_water_arsenic": {
+      "global_all": {
+        "archetype_id": "drinking_water_arsenic",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "arsenic": {
+            "unit": "µg/L",
+            "min": 0.0,
+            "max": 10.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "drinking_water_arsenic",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "arsenic": {
+            "unit": "µg/L",
+            "min": 0.0,
+            "max": 10.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "drinking_water_arsenic",
+        "jurisdictions": [
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 30,
+        "sat_pairs": 0,
+        "strict_subset_pairs": 30,
+        "strict_subsets": [
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "CA",
+            "US"
+          ],
+          [
+            "EU",
+            "CA"
+          ],
+          [
+            "EU",
+            "IN"
+          ],
+          [
+            "EU",
+            "JP"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "EU",
+            "US"
+          ],
+          [
+            "IN",
+            "CA"
+          ],
+          [
+            "IN",
+            "EU"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "IN",
+            "UK"
+          ],
+          [
+            "IN",
+            "US"
+          ],
+          [
+            "JP",
+            "CA"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "JP",
+            "IN"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "JP",
+            "US"
+          ],
+          [
+            "UK",
+            "CA"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "UK",
+            "IN"
+          ],
+          [
+            "UK",
+            "JP"
+          ],
+          [
+            "UK",
+            "US"
+          ],
+          [
+            "US",
+            "CA"
+          ],
+          [
+            "US",
+            "EU"
+          ],
+          [
+            "US",
+            "IN"
+          ],
+          [
+            "US",
+            "JP"
+          ],
+          [
+            "US",
+            "UK"
+          ]
+        ],
+        "verified_witnesses": 0,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "access_ramp": {
+      "global_all": {
+        "archetype_id": "access_ramp",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "rise": {
+            "unit": "mm",
+            "min": 50.0,
+            "max": 473.6842
+          },
+          "going": {
+            "unit": "m",
+            "min": 0.6,
+            "max": 9.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "access_ramp",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "rise": {
+            "unit": "mm",
+            "min": 50.0,
+            "max": 473.6842
+          },
+          "going": {
+            "unit": "m",
+            "min": 0.6,
+            "max": 9.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "access_ramp",
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 11,
+        "strict_subset_pairs": 9,
+        "strict_subsets": [
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "CA",
+            "US"
+          ],
+          [
+            "IN",
+            "CA"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "IN",
+            "US"
+          ],
+          [
+            "JP",
+            "US"
+          ],
+          [
+            "UK",
+            "JP"
+          ],
+          [
+            "UK",
+            "US"
+          ]
+        ],
+        "verified_witnesses": 11,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 240.0,
+              "going": 3.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 240.0,
+              "going": 3.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 10.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 10.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 11.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 50.0,
+              "going": 9.5
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 50.0,
+              "going": 9.5
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 10.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 10.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 751.0,
+              "going": 10.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "rise": 51.0,
+              "going": 11.0
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "accessible_door": {
+      "global_all": {
+        "archetype_id": "accessible_door",
+        "verified_only": false,
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "clear_width": {
+            "unit": "mm",
+            "min": 900.0,
+            "max": 1500.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "accessible_door",
+        "verified_only": true,
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "clear_width": {
+            "unit": "mm",
+            "min": 900.0,
+            "max": 1500.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "accessible_door",
+        "jurisdictions": [
+          "CA",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 9,
+        "strict_subset_pairs": 11,
+        "strict_subsets": [
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "CA",
+            "US"
+          ],
+          [
+            "IN",
+            "CA"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "IN",
+            "UK"
+          ],
+          [
+            "IN",
+            "US"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "UK",
+            "JP"
+          ],
+          [
+            "US",
+            "JP"
+          ],
+          [
+            "US",
+            "UK"
+          ]
+        ],
+        "verified_witnesses": 9,
+        "pairs": [
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 850.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 800.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 812.81
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "clear_width": 812.81
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "balcony_guard": {
+      "global_all": {
+        "archetype_id": "balcony_guard",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "guard_height": {
+            "unit": "mm",
+            "min": 1100.0,
+            "max": 1200.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "balcony_guard",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "guard_height": {
+            "unit": "mm",
+            "min": 1100.0,
+            "max": 1200.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "balcony_guard",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "UK"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 12,
+        "strict_subset_pairs": 8,
+        "strict_subsets": [
+          [
+            "CA",
+            "AU"
+          ],
+          [
+            "IN",
+            "AU"
+          ],
+          [
+            "JP",
+            "AU"
+          ],
+          [
+            "JP",
+            "CA"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "UK",
+            "AU"
+          ],
+          [
+            "UK",
+            "CA"
+          ],
+          [
+            "UK",
+            "JP"
+          ]
+        ],
+        "verified_witnesses": 12,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1201.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1201.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1070.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1070.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1000.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1201.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "guard_height": 1201.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "bedroom_ceiling": {
+      "global_all": {
+        "archetype_id": "bedroom_ceiling",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "ceiling_height": {
+            "unit": "mm",
+            "min": 2750.0,
+            "max": 4000.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "bedroom_ceiling",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "ceiling_height": {
+            "unit": "mm",
+            "min": 2750.0,
+            "max": 4000.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "bedroom_ceiling",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "IN",
+          "JP",
+          "US"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 9,
+        "strict_subset_pairs": 11,
+        "strict_subsets": [
+          [
+            "AU",
+            "CA"
+          ],
+          [
+            "AU",
+            "JP"
+          ],
+          [
+            "AU",
+            "US"
+          ],
+          [
+            "CA",
+            "JP"
+          ],
+          [
+            "IN",
+            "AU"
+          ],
+          [
+            "IN",
+            "CA"
+          ],
+          [
+            "IN",
+            "JP"
+          ],
+          [
+            "IN",
+            "US"
+          ],
+          [
+            "JP",
+            "CA"
+          ],
+          [
+            "US",
+            "CA"
+          ],
+          [
+            "US",
+            "JP"
+          ]
+        ],
+        "verified_witnesses": 9,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2400.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2100.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2133.61
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "ceiling_height": 2133.61
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "workplace_noise": {
+      "global_all": {
+        "archetype_id": "workplace_noise",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "level": {
+            "unit": "dBA",
+            "min": 60.0,
+            "max": 100.0515
+          },
+          "duration": {
+            "unit": "hour",
+            "min": 0.25,
+            "max": 16.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "workplace_noise",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "level": {
+            "unit": "dBA",
+            "min": 60.0,
+            "max": 100.0515
+          },
+          "duration": {
+            "unit": "hour",
+            "min": 0.25,
+            "max": 16.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "workplace_noise",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 20,
+        "sat_pairs": 7,
+        "strict_subset_pairs": 13,
+        "strict_subsets": [
+          [
+            "AU",
+            "CA"
+          ],
+          [
+            "AU",
+            "EU"
+          ],
+          [
+            "AU",
+            "UK"
+          ],
+          [
+            "AU",
+            "US"
+          ],
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "CA",
+            "US"
+          ],
+          [
+            "EU",
+            "CA"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "EU",
+            "US"
+          ],
+          [
+            "UK",
+            "CA"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "UK",
+            "US"
+          ]
+        ],
+        "verified_witnesses": 7,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 82.9997,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 82.9997,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 82.9997,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 82.9997,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 84.99,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 84.99,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "level": 84.99,
+              "duration": 16.0
+            },
+            "comparator_verified": true
+          }
+        ]
+      }
+    },
+    "truck_weight": {
+      "global_all": {
+        "archetype_id": "truck_weight",
+        "verified_only": false,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "gross_weight": {
+            "unit": "tonne",
+            "min": 10.0,
+            "max": 36.0
+          },
+          "drive_axle": {
+            "unit": "tonne",
+            "min": 2.0,
+            "max": 9.0
+          }
+        }
+      },
+      "global_verified": {
+        "archetype_id": "truck_weight",
+        "verified_only": true,
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "status": "SAT",
+        "unsat_core": [],
+        "feasible_intervals": {
+          "gross_weight": {
+            "unit": "tonne",
+            "min": 10.0,
+            "max": 36.0
+          },
+          "drive_axle": {
+            "unit": "tonne",
+            "min": 2.0,
+            "max": 9.0
+          }
+        }
+      },
+      "pairwise": {
+        "archetype_id": "truck_weight",
+        "jurisdictions": [
+          "AU",
+          "CA",
+          "EU",
+          "IN",
+          "JP",
+          "UK",
+          "US"
+        ],
+        "total_pairs": 42,
+        "sat_pairs": 23,
+        "strict_subset_pairs": 19,
+        "strict_subsets": [
+          [
+            "AU",
+            "CA"
+          ],
+          [
+            "AU",
+            "EU"
+          ],
+          [
+            "AU",
+            "IN"
+          ],
+          [
+            "AU",
+            "JP"
+          ],
+          [
+            "AU",
+            "UK"
+          ],
+          [
+            "AU",
+            "US"
+          ],
+          [
+            "CA",
+            "EU"
+          ],
+          [
+            "CA",
+            "IN"
+          ],
+          [
+            "CA",
+            "UK"
+          ],
+          [
+            "EU",
+            "IN"
+          ],
+          [
+            "EU",
+            "UK"
+          ],
+          [
+            "JP",
+            "EU"
+          ],
+          [
+            "JP",
+            "IN"
+          ],
+          [
+            "JP",
+            "UK"
+          ],
+          [
+            "UK",
+            "EU"
+          ],
+          [
+            "UK",
+            "IN"
+          ],
+          [
+            "US",
+            "EU"
+          ],
+          [
+            "US",
+            "IN"
+          ],
+          [
+            "US",
+            "UK"
+          ]
+        ],
+        "verified_witnesses": 23,
+        "pairs": [
+          {
+            "works_in": "AU",
+            "fails_in": "CA",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "JP",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "AU",
+            "fails_in": "US",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 36.09,
+              "drive_axle": 9.09
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 36.09,
+              "drive_axle": 2.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "CA",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 10.0,
+              "drive_axle": 9.09
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 10.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.11,
+              "drive_axle": 10.11
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 11.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "EU",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.29739,
+              "drive_axle": 10.081847
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 10.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.11,
+              "drive_axle": 10.11
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "EU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 41.01,
+              "drive_axle": 2.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 11.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "UK",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 41.01,
+              "drive_axle": 2.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "IN",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.29739,
+              "drive_axle": 10.081847
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 10.0,
+              "drive_axle": 9.99
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 10.0,
+              "drive_axle": 9.99
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "JP",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 10.0,
+              "drive_axle": 9.99
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 10.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.11,
+              "drive_axle": 10.11
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.01,
+              "drive_axle": 11.01
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "UK",
+            "fails_in": "US",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 37.29739,
+              "drive_axle": 10.081847
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "AU",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 36.061847,
+              "drive_axle": 9.061847
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "CA",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 36.27739,
+              "drive_axle": 2.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "EU",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "IN",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "JP",
+            "status": "SAT",
+            "strict_subset_proven": false,
+            "witness": {
+              "gross_weight": 36.27739,
+              "drive_axle": 2.0
+            },
+            "comparator_verified": true
+          },
+          {
+            "works_in": "US",
+            "fails_in": "UK",
+            "status": "UNSAT",
+            "strict_subset_proven": true,
+            "witness": null,
+            "comparator_verified": true
+          }
+        ]
+      }
+    }
+  },
+  "generated_at": "2026-12-22T17:40:52Z",
+  "elapsed_s": 1.472
+}

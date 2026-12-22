@@ -5,3 +5,4 @@ hypothesis>=6
 fastapi
 uvicorn
 httpx
+z3-solver>=4.12
