@@ -1,0 +1,40 @@
+id: JP-WQS-2003-T12-FLUORIDE
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: JP
+archetypes:
+- drinking_water_fluoride
+source:
+  source_id: JP-MHLW-WQS-2003
+  clause: Table, item 12 (fluorine and its compounds)
+  pinpoint_quote: フッ素の量に関して、〇・八ｍｇ／ｌ以下であること。
+kind: limit
+summary: Fluorine and its compounds at most 0.8 mg/L as fluorine.
+applicability: Japan; water supplied by waterworks
+inputs:
+- name: fluoride
+  unit: mg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: fluoride
+  op: <=
+  value: 0.8
+  unit: mg/L
+  label: fluoride
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Item 12: 0.8 mg/L or less'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: e-Gov law text of Ordinance 101 of 2003 (hashed), table row read directly in Japanese
+status: tested

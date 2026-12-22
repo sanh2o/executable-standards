@@ -1,0 +1,51 @@
+id: JP-VRO-3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: JP
+archetypes:
+- truck_weight
+source:
+  source_id: JP-VEHRESTR-1961
+  clause: Vehicle Restriction Order, art. 3(1)(ii)(b) and 3(2)
+  pinpoint_quote: 高速自動車国道を通行するものにあつては三十六トン以下
+kind: limit
+summary: 36 t or less for van-type and similar semi-trailer combinations on national expressways, and 10 t on one
+  axle.
+applicability: Japan; national expressways, van, tank, container and similar semi-trailers
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: gross_weight
+  op: <=
+  value: 36
+  unit: tonne
+  label: expressway, upper value
+- param: drive_axle
+  op: <=
+  value: 10
+  unit: tonne
+  label: axle weight
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- 'Art. 3(2): 36 t or less on expressways, 27 t or less on other roads'
+- 'Art. 3(1): axle weight 10 t'
+non_verifiable_boundaries:
+- The ordinance sets the exact value by wheelbase and can be lower than 36 t
+- Designated routes for sea containers allow up to 44 t and 11.5 t
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: e-Gov law data for Cabinet Order 265 of 1961 (hashed), read directly in Japanese
+status: tested

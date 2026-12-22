@@ -1,0 +1,41 @@
+id: EU-DWD-2020-AI-B-FLUORIDE
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: EU
+archetypes:
+- drinking_water_fluoride
+source:
+  source_id: EU-DWD-2020-2184
+  clause: Annex I, Part B, Fluoride
+  pinpoint_quote: Fluoride | 1,5 | mg/l
+kind: limit
+summary: Fluoride at most 1.5 mg/L.
+applicability: European Union; water intended for human consumption
+inputs:
+- name: fluoride
+  unit: mg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: fluoride
+  op: <=
+  value: 1.5
+  unit: mg/L
+  label: fluoride
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 1.5 mg/L
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Official Journal text from the EU Publications Office (hashed), Annex I Part B row read directly
+status: tested

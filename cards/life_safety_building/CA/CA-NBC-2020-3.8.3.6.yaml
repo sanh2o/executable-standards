@@ -1,0 +1,40 @@
+id: CA-NBC-2020-3.8.3.6
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: CA
+archetypes:
+- accessible_door
+source:
+  source_id: CA-NRC-NBC-2020
+  clause: Division B, 3.8.3.6.(2)
+  pinpoint_quote: clear width not less than 850 mm when the door is in the open position
+kind: limit
+summary: Doorways in a barrier-free path of travel at least 850 mm clear.
+applicability: Canada; barrier-free path of travel, where the code is adopted
+inputs:
+- name: clear_width
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: clear_width
+  op: '>='
+  value: 850
+  unit: mm
+  label: clear width
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '3.8.3.6.(2): 850 mm'
+non_verifiable_boundaries:
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: National Building Code of Canada 2020 (private hashed copy), article read directly
+status: tested

@@ -1,0 +1,43 @@
+id: UK-RVAWR-1998-S2S3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: UK
+archetypes:
+- truck_weight
+source:
+  source_id: UK-RVAWR-1998-S2
+  clause: Schedule 2, Table 3 item 8
+  pinpoint_quote: 8. | Articulated vehicle | 5 or more | 40000
+kind: limit
+summary: 40,000 kg gross for an articulated vehicle with five or more axles.
+applicability: Great Britain; roads
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: gross_weight
+  op: <=
+  value: 40
+  unit: tonne
+  label: articulated vehicle, 5+ axles
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- 'Table 3 item 8: 40 000 kg'
+non_verifiable_boundaries:
+- Six-axle vehicles with road-friendly suspension have a higher limit
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: legislation.gov.uk Schedule 2 fetched 2026-12-22 (hashed), read directly
+status: tested

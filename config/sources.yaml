@@ -277,11 +277,11 @@ sources:
   access: public_domain
   licence_note: US federal government work (17 U.S.C. 105).
   store: hash_only
-  sha256: null
-  checked: '2026-12-16'
+  sha256: a2f0dc7adef43a4ace25e5f2792b7ab83a828e56d101f2ed84cbd40c77727554
+  checked: '2026-12-22'
   http_status: '200'
-  role: context
-  notes: Public accommodations, not private dwellings; used for the later ramp archetype, not the private-stair
+  role: pilot
+  notes: Public accommodations, not private dwellings; used for the ramp and door archetypes, not the private-stair
     pilot.
 - id: CA-NRC-NBC-2020
   jurisdiction: CA
@@ -359,6 +359,303 @@ sources:
   role: pilot
   notes: Dated snapshot hash (HTML/API responses change over time; the hash identifies what was read on 2026-12-16).
     Check whether NCC 2025 has superseded 2022 in each state at G1 (edition-drift candidate).
+- id: US-40CFR141-61
+  jurisdiction: US
+  discipline: civil_water
+  title: 40 CFR 141.61, Maximum contaminant levels for organic contaminants (PFAS table)
+  issuer: US EPA (eCFR)
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-G/section-141.61
+  access: public_domain
+  licence_note: US federal government work (17 U.S.C. 105).
+  store: hash_only
+  sha256: 1c1a776da13428c9a648ed8282c6e280ffa21a3ffb4f0260c4966c10a075ebc3
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Compliance dates are set in other sections and were not read.
+- id: US-40CFR141-80
+  jurisdiction: US
+  discipline: civil_water
+  title: '40 CFR 141.80, Lead and copper: general requirements and action level'
+  issuer: US EPA (eCFR)
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-I/section-141.80
+  access: public_domain
+  licence_note: US federal government work (17 U.S.C. 105).
+  store: hash_only
+  sha256: 1e7873f5d37ceebac80ab4cbb1a5ab52f87b7a7adc97c5a8ca4050a19ac7f967
+  checked: '2026-12-22'
+  http_status: '200'
+  role: context
+  notes: 'Context only: a treatment-technique trigger on the 90th percentile, not a limit on one sample.'
+- id: US-29CFR1910-95
+  jurisdiction: US
+  discipline: mechanical_thermal
+  title: 29 CFR 1910.95, Occupational noise exposure (Table G-16)
+  issuer: US OSHA (eCFR)
+  url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-G/section-1910.95
+  access: public_domain
+  licence_note: US federal government work (17 U.S.C. 105).
+  store: hash_only
+  sha256: b9df7e7beab1d2dbe3e39ec7c91b43c4bc3a056abea152c6b0c5f5c7e5a565d9
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: US-23CFR658-17
+  jurisdiction: US
+  discipline: structural_loads
+  title: 23 CFR 658.17, Weight (Interstate System)
+  issuer: US FHWA (eCFR)
+  url: https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.17
+  access: public_domain
+  licence_note: US federal government work (17 U.S.C. 105).
+  store: hash_only
+  sha256: 6e7e07c466dd014eec4c9bf532334fb226035cfb36bdc9fe5f8acab66a41d436
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: US-24CFR3280
+  jurisdiction: US
+  discipline:
+  - life_safety_building
+  - structural_loads
+  title: 24 CFR Part 3280, Manufactured Home Construction and Safety Standards
+  issuer: US HUD (eCFR)
+  url: https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280
+  access: public_domain
+  licence_note: US federal government work (17 U.S.C. 105).
+  store: hash_only
+  sha256: 52e53307acaf26ec4fc8f2fb9ace7bc547a9c4112d6748b7666f2e19dfc590aa
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Applies to manufactured homes only; used because site-built model codes refuse automated reading.
+- id: CA-COHSR-SOR-86-304
+  jurisdiction: CA
+  discipline: mechanical_thermal
+  title: Canada Occupational Health and Safety Regulations, SOR/86-304, Part VII
+  issuer: Department of Justice Canada (consolidated XML)
+  url: https://github.com/justicecanada/laws-lois-xml/blob/main/eng/regulations/SOR-86-304.xml
+  access: open_licence
+  licence_note: Reproduction of Federal Law Order SI/97-5 permits copying with due diligence on accuracy.
+  store: hash_only
+  sha256: 6ecf69a55348c9de77a5604e72dec42c63a859727894c44a2b63f611d971a0ef
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Read from Justice Canada's own XML repository; the laws-lois website refuses automated requests.
+- id: CA-COMT-MOU-2026
+  jurisdiction: CA
+  discipline: structural_loads
+  title: Heavy Truck Weight and Dimension Limits for Interprovincial Operations in Canada (December 2026)
+  issuer: Council of Ministers Responsible for Transportation, Task Force on Vehicle Weights and Dimensions
+  url: https://comt.ca/english/programs/trucking/MOU%20Summary%202026.pdf
+  access: free_to_read
+  licence_note: Free to read; no redistribution licence stated.
+  store: hash_only
+  sha256: 3a5852ec19e8d9d9b3253e1f08f45f75994de5e0e6b241bfd364a9d02daaae2c
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Provinces may allow more; seasonal limits also apply.
+- id: IN-SO3467E-2018
+  jurisdiction: IN
+  discipline: structural_loads
+  title: S.O. 3467(E), 16 July 2018, Maximum safe axle weight (Motor Vehicles Act 1988, s. 58)
+  issuer: Ministry of Road Transport and Highways, Gazette of India No. 2696
+  url: https://www.acma.in/uploads/ciculer-attachement/FinalNotification_AxleLoad-CVs.pdf
+  access: open_licence
+  licence_note: Gazette notification; reproduction permitted by Copyright Act 1957 s. 52(1)(q).
+  store: hash_only
+  sha256: 4962fcb5eb257289d8e3a254d475d29cc5fadeb5829f8dacceee3f1bc9b752fb
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Copy of the Gazette page hosted by an industry association; the ministry link returned a web page, not the
+    PDF.
+- id: UK-CNWR-2005
+  jurisdiction: UK
+  discipline: mechanical_thermal
+  title: The Control of Noise at Work Regulations 2005, regulation 4
+  issuer: UK Statutory Instruments 2005 No. 1643
+  url: https://www.legislation.gov.uk/uksi/2005/1643/regulation/4
+  access: open_licence
+  licence_note: Open Government Licence v3.0.
+  store: hash_only
+  sha256: bf3bf965ef095edb4007f1731dcd82cfb98414c0a8e256880ab4e6c8a9346d85
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: UK-RVAWR-1998-S2
+  jurisdiction: UK
+  discipline: structural_loads
+  title: The Road Vehicles (Authorised Weight) Regulations 1998, Schedule 2 (combinations)
+  issuer: UK Statutory Instruments 1998 No. 3111
+  url: https://www.legislation.gov.uk/uksi/1998/3111/schedule/2
+  access: open_licence
+  licence_note: Open Government Licence v3.0.
+  store: hash_only
+  sha256: 913318c2645b85dbed015d58e31a5170244cf7da2e4c57382a77feaf18c20a7a
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: UK-RVAWR-1998-S3
+  jurisdiction: UK
+  discipline: structural_loads
+  title: The Road Vehicles (Authorised Weight) Regulations 1998, Schedule 3 (axles)
+  issuer: UK Statutory Instruments 1998 No. 3111
+  url: https://www.legislation.gov.uk/uksi/1998/3111/schedule/3
+  access: open_licence
+  licence_note: Open Government Licence v3.0.
+  store: hash_only
+  sha256: 9a1ca432497fef966029f293a70cd0a778b7c30a79a952fb60e0257acede1ded
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: UK-ADM2-2024
+  jurisdiction: UK
+  discipline: life_safety_building
+  title: 'Approved Document M Volume 2: buildings other than dwellings (2015 edition with 2020 and 2024 amendments)'
+  issuer: HM Government (England)
+  url: https://assets.publishing.service.gov.uk/media/66f6c5eec71e42688b65ee11/ADM__V2_with_2024_amendments.pdf
+  access: open_licence
+  licence_note: Open Government Licence v3.0.
+  store: hash_only
+  sha256: 0e5d4dee25b341f4e80a99a40a6b36bb1a0251926867aa17e9f71e5b12a1046c
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Statutory guidance for England.
+- id: EU-DIR-2003-10
+  jurisdiction: EU
+  discipline: mechanical_thermal
+  title: Directive 2003/10/EC, exposure of workers to noise, Article 3
+  issuer: European Parliament and Council
+  url: https://publications.europa.eu/resource/celex/32003L0010
+  access: open_licence
+  licence_note: Commission Decision 2011/833/EU allows reuse with attribution.
+  store: hash_only
+  sha256: 9eace5e7139686cb9e85e213c7130eb6d602dc18db7849f52a3eb20520ef7896
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: EU-DIR-96-53
+  jurisdiction: EU
+  discipline: structural_loads
+  title: Council Directive 96/53/EC, Annex I (consolidated to 2019-08-14)
+  issuer: Council of the European Union
+  url: https://publications.europa.eu/resource/celex/01996L0053-20190814
+  access: open_licence
+  licence_note: Commission Decision 2011/833/EU allows reuse with attribution.
+  store: hash_only
+  sha256: 437dc827f75115a047cc1448f76e5e61104a95b9ff512995ca15e2a7cff31063
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Consolidated text; limits apply to international traffic, and member states may allow more at home.
+- id: JP-VEHRESTR-1961
+  jurisdiction: JP
+  discipline: structural_loads
+  title: 車両制限令 (Vehicle Restriction Order), Cabinet Order 265 of 1961, art. 3
+  issuer: Cabinet of Japan (e-Gov)
+  url: https://laws.e-gov.go.jp/law/336CO0000000265
+  access: open_licence
+  licence_note: Laws are outside copyright (Japan Copyright Act art. 13); e-Gov terms allow reuse.
+  store: hash_only
+  sha256: 2748a8af3fee9e0f968e6126077a88db57b5ebac8331b4fcb3e32e550ca32b66
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: JP-BARRIERFREE-2006
+  jurisdiction: JP
+  discipline: life_safety_building
+  title: 移動等円滑化の促進に関する法律施行令, Cabinet Order 379 of 2006 (barrier-free order)
+  issuer: Cabinet of Japan (e-Gov)
+  url: https://laws.e-gov.go.jp/law/418CO0000000379
+  access: open_licence
+  licence_note: Laws are outside copyright (Japan Copyright Act art. 13); e-Gov terms allow reuse.
+  store: hash_only
+  sha256: 6ac7f09b7e786570f2cdc7b918e4d382c859c12553792736bb596a266f347842
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: JP-OSH-ORD-1972
+  jurisdiction: JP
+  discipline: mechanical_thermal
+  title: 労働安全衛生規則, Ministry of Labour Ordinance 32 of 1972, noise articles (art. 588 and following)
+  issuer: Ministry of Health, Labour and Welfare (e-Gov)
+  url: https://laws.e-gov.go.jp/law/347M50002000032
+  access: open_licence
+  licence_note: Laws are outside copyright (Japan Copyright Act art. 13); e-Gov terms allow reuse.
+  store: hash_only
+  sha256: a0a1b8d118122e5d94c26b40c6c7693824efa0790b9121ff56ceab4e58f68735
+  checked: '2026-12-22'
+  http_status: '200'
+  role: context
+  notes: 'Context only: requires measurement, barriers and protectors but the articles read state no numeric dBA limit.'
+- id: AU-NCC-2022-HP-10-3
+  jurisdiction: AU
+  discipline: life_safety_building
+  title: NCC 2022 Housing Provisions, Part 10.3 Room heights
+  issuer: Australian Building Codes Board
+  url: https://ncc.abcb.gov.au/editions/ncc-2022/adopted/housing-provisions/10-health-and-amenity/part-103-room-heights
+  access: open_licence
+  licence_note: NCC 2022 is published by ABCB under CC BY 4.0.
+  store: hash_only
+  sha256: 39bb90579342834f4fb2a836c6be00036d41928358711e8bcc49c558b6159598
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: ''
+- id: AU-NCC-2022-HP-11-3
+  jurisdiction: AU
+  discipline: life_safety_building
+  title: NCC 2022 Housing Provisions, Part 11.3 Barriers and handrails
+  issuer: Australian Building Codes Board
+  url: https://ncc.abcb.gov.au/editions/ncc-2022/adopted/housing-provisions/11-safe-movement-and-access/part-113-barriers-and-handrails
+  access: open_licence
+  licence_note: NCC 2022 is published by ABCB under CC BY 4.0.
+  store: hash_only
+  sha256: b41fa290bc5f9e843d6969db6d2d4347f99fdfb26294f3e6cfc50c6518092be7
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Housing Provisions cover Class 1 and 10 buildings; apartments are in NCC Volume One.
+- id: AU-QLD-WHSR-2011
+  jurisdiction: AU
+  discipline: mechanical_thermal
+  title: Work Health and Safety Regulation 2011 (Queensland), ss. 56 and 57
+  issuer: Queensland Parliamentary Counsel
+  url: https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2011-0240
+  access: open_licence
+  licence_note: Queensland legislation site licenses content under CC BY 4.0.
+  store: hash_only
+  sha256: faf7c581df383f0e032a4a67d3be0e1e0fe3e121d003322c7396e5abb06f95bf
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: Queensland stands in for Australia; most states use the same model regulation.
+- id: AU-HVNL-MDL
+  jurisdiction: AU
+  discipline: structural_loads
+  title: Heavy Vehicle (Mass, Dimension and Loading) National Regulation, Schedule 1
+  issuer: Queensland Parliamentary Counsel (Heavy Vehicle National Law)
+  url: https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2013-0077
+  access: open_licence
+  licence_note: Queensland legislation site licenses content under CC BY 4.0.
+  store: hash_only
+  sha256: ee0709adbc8a0f8f7bce3363758023c6c82db2f2eb7a63af99937007161a1d70
+  checked: '2026-12-22'
+  http_status: '200'
+  role: pilot
+  notes: National law; Western Australia and the Northern Territory do not apply it.
 - id: EU-EN50160
   jurisdiction: EU
   discipline: electrical_grid

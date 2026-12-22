@@ -23,9 +23,11 @@ DISCLAIMER = (
     "Always verify against the current official published standard."
 )
 PILOT_TITLES = {
-    "civil_water": "civil_water — drinking-water nitrate limit",
+    "civil_water": "civil_water — drinking-water limits",
     "electrical_grid": "electrical_grid — low-voltage supply band at the consumer's terminals",
-    "life_safety_building": "life_safety_building — residential private stair geometry",
+    "life_safety_building": "life_safety_building — stairs, ramps, guards, ceilings and doors",
+    "mechanical_thermal": "mechanical_thermal — machinery noise at work",
+    "structural_loads": "structural_loads — truck weight on roads and bridges",
 }
 TIER1 = ["US", "CA", "IN", "UK", "EU", "JP", "AU"]
 
@@ -64,8 +66,8 @@ def render(doc: dict) -> str:
     sources = doc["sources"]
     lines = [HEADER]
 
-    lines.append("## Coverage of the three pilots (Tier-1)\n")
-    lines.append("| Pilot | " + " | ".join(TIER1) + " |")
+    lines.append("## Coverage by discipline (Tier-1)\n")
+    lines.append("| Discipline | " + " | ".join(TIER1) + " |")
     lines.append("|---|" + "---|" * len(TIER1))
     for disc in PILOT_TITLES:
         row = []

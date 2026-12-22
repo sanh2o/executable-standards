@@ -1,0 +1,30 @@
+id: ES-ISSUE-0007
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: bedroom_ceiling
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - AU
+  - CA
+  - JP
+  - US
+  fails_in:
+  - IN
+quantitative_delta: 'Minimum bedroom ceiling: Canada and Japan 2100 mm, US manufactured homes 2133.6 mm, Australia
+  2400 mm, India 2750 mm. A 2400 mm ceiling is 350 mm below the Indian value.'
+cards:
+- AU-NCC-2022-H10.3.1
+- CA-NBC-2020-9.5.3.1
+- JP-BSLO-21
+- US-24CFR3280-104
+- IN-MBBL-2016-4.3.1
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- 'Whether climate is the reason: the clause does not say, though it allows 2.4 m with air-conditioning'
+neutral_summary: A bedroom with a 2400 mm ceiling meets the Australian, Canadian, Japanese and US texts. The Indian
+  model bye-laws ask for 2750 mm unless the room is air-conditioned.
+state: agent_verified

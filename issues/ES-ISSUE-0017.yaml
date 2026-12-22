@@ -1,0 +1,30 @@
+id: ES-ISSUE-0017
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_pfos
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - CA
+  - EU
+  - JP
+  fails_in:
+  - US
+quantitative_delta: 'For a sample whose only PFAS is PFOS: US 4 ng/L, Canada 30 ng/L, Japan 50 ng/L, EU 100 ng/L,
+  a factor of 25.'
+cards:
+- US-40CFR141-141.61
+- CA-GCDWQ-PFAS
+- JP-WQS-2003-T20-PFOS
+- EU-DWD-2020-AI-B-PFAS
+verifiable_claims:
+- Each limit is read from the cited clause
+- Sums reduce to the PFOS concentration when no other PFAS is present
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Samples with several PFAS (the texts add up different lists)
+neutral_summary: Tap water with 20 ng/L of PFOS and no other PFAS exceeds the US limit of 4 ng/L and meets the values
+  used in Canada, Japan and the EU.
+state: agent_verified

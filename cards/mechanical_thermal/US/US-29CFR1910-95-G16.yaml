@@ -1,0 +1,45 @@
+id: US-29CFR1910-95-G16
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+jurisdiction: US
+archetypes:
+- workplace_noise
+source:
+  source_id: US-29CFR1910-95
+  clause: 29 CFR 1910.95(b)(1), Table G-16
+  pinpoint_quote: 8 | 90 | 6 | 92 | 4 | 95 | 3 | 97 | 2 | 100
+kind: limit
+summary: 90 dBA over 8 hours. Each 5 dB more halves the permitted time.
+applicability: United States; general industry
+inputs:
+- name: level
+  unit: dBA
+- name: duration
+  unit: hour
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: twa_8h_5db
+  op: <=
+  value: 90
+  unit: dBA
+  label: 8 h average, 5 dB rule
+implementation: disciplines/mechanical_thermal/workplace_noise.py::run
+tests:
+- tests/mechanical_thermal/test_workplace_noise.py
+verifiable_claims:
+- 'Table G-16: 8 h at 90, 4 h at 95, 2 h at 100, 1 h at 105 dBA'
+- The 5 dB halving rule reproduces every row of the table
+non_verifiable_boundaries:
+- A hearing conservation programme starts at an 85 dBA average
+- Levels above 115 dBA are outside the table
+- Hearing risk at any exposure
+- Reasons the value was chosen (not stated in the clause)
+- Conditions in any real workplace
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: eCFR section 1910.95 fetched 2026-12-22 (hashed), Table G-16 read directly
+status: tested

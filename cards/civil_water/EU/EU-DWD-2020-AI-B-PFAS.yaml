@@ -1,0 +1,42 @@
+id: EU-DWD-2020-AI-B-PFAS
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: EU
+archetypes:
+- drinking_water_pfos
+source:
+  source_id: EU-DWD-2020-2184
+  clause: Annex I, Part B, Sum of PFAS
+  pinpoint_quote: Sum of PFAS | 0,10 | μg/l
+kind: limit
+summary: Sum of listed PFAS at most 0.10 µg/L (100 ng/L).
+applicability: European Union; water intended for human consumption
+inputs:
+- name: pfos
+  unit: ng/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: pfos
+  op: <=
+  value: 100
+  unit: ng/L
+  label: sum of listed PFAS
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 0.10 µg/L for the sum of the PFAS listed in Annex III
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Member states may apply PFAS Total (0.50 µg/L) instead or as well
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Official Journal text from the EU Publications Office (hashed), Annex I Part B row read directly
+status: tested

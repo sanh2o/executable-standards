@@ -1,0 +1,42 @@
+id: CA-NBC-2020-9.8.8.3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: CA
+archetypes:
+- balcony_guard
+source:
+  source_id: CA-NRC-NBC-2020
+  clause: Division B, 9.8.8.3.(1)
+  pinpoint_quote: all guards shall be not less than 1 070 mm high
+kind: limit
+summary: Guards at least 1070 mm high. Exceptions down to 900 mm cover guards inside dwellings and low exterior guards
+  serving one dwelling.
+applicability: Canada; housing and small buildings, shared or upper-floor exterior guards
+inputs:
+- name: guard_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: guard_height
+  op: '>='
+  value: 1070
+  unit: mm
+  label: guard height
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '9.8.8.3.(1): 1 070 mm'
+- '9.8.8.3.(3): 900 mm where the drop is at most 1 800 mm'
+non_verifiable_boundaries:
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: National Building Code of Canada 2020 (private hashed copy), article read directly
+status: tested

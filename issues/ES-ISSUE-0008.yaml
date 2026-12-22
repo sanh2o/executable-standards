@@ -1,0 +1,31 @@
+id: ES-ISSUE-0008
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: accessible_door
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - JP
+  - UK
+  fails_in:
+  - CA
+  - IN
+  - US
+quantitative_delta: 'Minimum clear door width: Japan and UK 800 mm, US 812.8 mm (32 in), Canada 850 mm, India 900
+  mm. The spread is 100 mm.'
+cards:
+- JP-BFO-19-DOOR
+- UK-ADM2-2024-T2
+- US-ADA-2010-404.2.3
+- CA-NBC-2020-3.8.3.6
+- IN-MBBL-2016-8.4.1c
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Approach direction and door position change some values
+neutral_summary: A door with 800 mm of clear width meets the Japanese and English texts and is narrower than the US,
+  Canadian and Indian minimums.
+state: agent_verified

@@ -1,0 +1,41 @@
+id: US-ADA-2010-404.2.3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: US
+archetypes:
+- accessible_door
+source:
+  source_id: US-DOJ-ADA-2010
+  clause: 2010 ADA Standards, 404.2.3 Clear Width
+  pinpoint_quote: Door openings shall provide a clear width of 32 inches (815 mm) minimum.
+kind: limit
+summary: Accessible door openings at least 32 in clear, measured with the door open 90 degrees.
+applicability: United States; ADA accessible routes
+inputs:
+- name: clear_width
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: clear_width
+  op: '>='
+  value: 32
+  unit: inch
+  label: clear width
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '404.2.3: 32 inches'
+non_verifiable_boundaries:
+- The text prints 815 mm beside 32 in, which is 812.8 mm; the inch value is used
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: ada.gov HTML fetched 2026-12-22 (hashed), section read directly
+status: tested

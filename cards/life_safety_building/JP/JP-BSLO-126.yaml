@@ -1,0 +1,41 @@
+id: JP-BSLO-126
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: JP
+archetypes:
+- balcony_guard
+source:
+  source_id: JP-BSL-ORDER-1950
+  clause: Building Standards Act Enforcement Order, art. 126(1)
+  pinpoint_quote: 安全上必要な高さが一・一メートル以上の手すり壁、さく又は金網を設けなければならない。
+kind: limit
+summary: Guards around roof terraces and balconies on the second storey or above at least 1.1 m high.
+applicability: Japan; buildings within the scope of the evacuation chapter
+inputs:
+- name: guard_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: guard_height
+  op: '>='
+  value: 1100
+  unit: mm
+  label: guard height
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- 'Art. 126(1): 1.1 m or more'
+non_verifiable_boundaries:
+- Scope of the chapter is set by art. 117 and does not cover every detached house
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: e-Gov law text of the Enforcement Order (hashed), article read directly in Japanese
+status: tested

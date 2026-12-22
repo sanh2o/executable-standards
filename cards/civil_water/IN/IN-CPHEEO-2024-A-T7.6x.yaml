@@ -1,0 +1,42 @@
+id: IN-CPHEEO-2024-A-T7.6x
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: IN
+archetypes:
+- drinking_water_arsenic
+source:
+  source_id: IN-CPHEEO-WS-2024-A
+  clause: Part A, Table 7.6 row (x) with remark
+  pinpoint_quote: Total arsenic (as As), mg/L, Max 0.01 No relaxation** Permissible value changed from 0.05 to no
+    relaxation
+kind: limit
+summary: Total arsenic at most 0.01 mg/L. The remark records that the earlier 0.05 mg/L relaxation was withdrawn.
+applicability: India; drinking water
+inputs:
+- name: arsenic
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: arsenic
+  op: <=
+  value: 10
+  unit: µg/L
+  label: arsenic, no relaxation
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Table 7.6 row (x): 0.01 mg/L, no relaxation'
+- 'Remark: permissible value changed from 0.05 to no relaxation'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: exc-india's private text of CPHEEO 2024 Part A (hash in the register), table row read directly, read-only
+status: tested

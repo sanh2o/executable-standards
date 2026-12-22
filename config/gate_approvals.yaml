@@ -48,3 +48,13 @@ g3_public_release:
       project will be shared by a few others with similar prompt and logic should follow
   note: MIT code, CC BY 4.0 cards/docs; public repo sanh2o/executable-standards with Pages and a public FrontDoor tile. IS
     10500 private copy kept (no instruction to delete).
+g4_scale_out:
+  approved: true
+  method: chat
+  approved_by: owner (chat)
+  approved_on: '2026-12-22'
+  evidence:
+  - question: 'Gate G4 (scale-out) for ExecutableStandards: do you approve G4, which unlocks two new disciplines, mechanical/thermal
+      and structural loads, plus edition-drift branches? Nothing gets pushed to GitHub or the public site under this approval.'
+    reply: Yes, approve G4 (Recommended)
+  note: Scale-out work only. Pushing the result to GitHub or Pages was excluded in the question and needs its own yes.

@@ -2,13 +2,14 @@
 
 Owner-only dashboard (Gate G2). Served on 127.0.0.1:8785 and reached through FrontDoor at ``:8770/exec-standards/``.
 
-Five views: Executive Summary (``/``), Comparator (``/compare``), Issue Ledger L0–L3 (``/issues`` →
-``/issues/<id>`` → ``/cards/<id>`` → ``/sources/<id>``), Jurisdictions & India CPHEEO Deep-Dive
-(``/jurisdictions``), and Progress & Ops (``/ops``).
+Views: Explore (``/``: live example, picture gallery of topics, limits table), a topic page per archetype
+(``/compare``), findings L0–L3 (``/issues`` → ``/issues/<id>`` → ``/cards/<id>`` → ``/sources/<id>``), country
+profiles (``/jurisdictions``, ``/countries/<code>``), the idea board (``/ideas``) and Progress & ops (``/ops``).
 
-Server-rendered HTML, GET only, no JavaScript, strict CSP. Links are relative to a ``<base>`` computed from the
-request path, so the same pages work at the root and under the FrontDoor prefix. The dashboard reads the
-repository; it never writes to it and never assigns a bucket.
+Server-rendered HTML, GET only, strict CSP. One self-hosted script (``static/live.js``) moves the sliders and
+pictures; every page reads correctly without it. Links are relative to a ``<base>`` computed from the request
+path, so the same pages work at the root and under the FrontDoor prefix. The dashboard reads the repository; it
+never writes to it and never assigns a bucket.
 """
 
 from __future__ import annotations
@@ -25,71 +26,28 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from disciplines.registry import PILOTS, scenario_for_issue
-from es_core import DISCLAIMER, PILOT_DISCIPLINES
+from es_core import ACTIVE_DISCIPLINES, DISCLAIMER
 from es_core._units import DIMENSIONS, Q_, check_dim
 from es_core.cards import is_verified
 from es_core.comparator import UNCLASSIFIED
 from es_core.schema import BUCKETS, CARD_ID_RE, ISSUE_ID_RE, SOURCE_ID_RE, TIER1_CODES
-from explorer import charts, data
+from explorer import charts, data, views
+from explorer import topics as T
 
 STATIC = Path(__file__).resolve().parent / "static"
 REPO_URL = "https://github.com/sanh2o/executable-standards"
 BEGAN = Path(__file__).resolve().parents[1] / "docs" / "how_this_began.yaml"
-CSP = ("default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'; "
-       "frame-ancestors 'none'")
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
+       "form-action 'self'; base-uri 'self'; frame-ancestors 'none'")
 SEC_HEADERS = {"content-security-policy": CSP, "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
                "cache-control": "no-store", "x-frame-options": "DENY"}
 NUM_RE = re.compile(r"^\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d{1,3})?)\s*([A-Za-zµ°/ ]{0,20})\s*$")
 MAX_INPUT = 40
-NAV = [("", "Summary"), ("compare", "Comparator"), ("issues", "Issue ledger"),
-       ("jurisdictions", "Jurisdictions"), ("ops", "Progress & ops")]
-MATRIX_JURISDICTIONS = ("US", "CA", "EU", "UK", "IN", "AU", "JP")
-HEADLINE_SPECS: tuple[dict[str, Any], ...] = (
-    {
-        "issue_id": "ES-ISSUE-0010",
-        "pilot_id": "drinking_water_nitrate",
-        "scenario_key": "default",
-        "title": "Drinking Water Nitrate at 47 mg/L",
-        "tag": "Civil & Water",
-        "focus_param": "nitrate",
-        "primary_card": "UK-WSWQR-2016-S1",
-        "why": ("Safety-margin and chemical-basis choice: the UK sets 50 mg/L as nitrate, India sets 45 mg/L, "
-                "and the US and Japan set 10 mg/L as nitrogen (44.27 mg/L as nitrate)."),
-    },
-    {
-        "issue_id": "ES-ISSUE-0002",
-        "pilot_id": "residential_private_stair",
-        "scenario_key": "default",
-        "title": "Residential Stair Tread at 254 mm (10 in)",
-        "tag": "Life Safety & Building",
-        "focus_param": "going",
-        "primary_card": "CA-NBC-2020-9.8.4.2",
-        "why": ("Policy tradeoff and metric rounding: a 178 / 254 mm stair passes in Australia, India, Japan, "
-                "and the UK, while sitting 1 mm below Canada's 255 mm minimum run."),
-    },
-    {
-        "issue_id": "ES-ISSUE-0022",
-        "pilot_id": "lv_supply_voltage",
-        "scenario_key": "low",
-        "title": "230 V Mains Supply Floor at 216.1 V",
-        "tag": "Electrical Grid",
-        "focus_param": "voltage_at_230v",
-        "primary_card": "UK-ESQCR-2002-27",
-        "why": ("0.2 V rounding discrepancy: Victoria rounds −6% of 230 V down to 216 V while Great Britain "
-                "keeps 216.2 V, leaving a 0.2 V pass/fail sliver."),
-    },
-    {
-        "issue_id": "ES-ISSUE-0023",
-        "pilot_id": "lv_supply_voltage",
-        "scenario_key": "high",
-        "title": "Low-Voltage Upper Limit at +8% (1.08 pu)",
-        "tag": "Electrical Grid",
-        "focus_param": "voltage_pu",
-        "primary_card": "JP-EBA-ORD-38",
-        "why": ("Upper tolerance margin choice: Great Britain and Victoria allow +10% on 230 V supplies, "
-                "whereas Japan caps 100 V mains at 107 V (+7%)."),
-    },
-)
+NAV = [("", "Explore"), ("compare", "Try a design"), ("issues", "Findings"), ("jurisdictions", "Countries"),
+       ("ideas", "Ideas"), ("ops", "Progress & ops")]
+STATIC_FILES = {"styles.css": "text/css", "live.js": "text/javascript", "fonts/Newsreader.woff2": "font/woff2",
+                "fonts/JetBrainsMono.woff2": "font/woff2", "fonts/OFL.txt": "text/plain"}
+FEATURED = "truck_weight"
 BUCKET_TONE = {"GOOD": "sage", "BAD": "ochre", "UGLY": "terra", "POLICY_CHOICE": "indigo", UNCLASSIFIED: "muted"}
 GATES = [("g0_scaffold", "G0", "Scaffold, guards, source audit"), ("g1_pilot", "G1", "Three-discipline pilot"),
          ("g2_dashboard", "G2", "Owner-only dashboard"), ("g3_public_release", "G3", "GitHub & Pages release"),
@@ -195,16 +153,17 @@ def page(request: Request, title: str, active: str, body: str, status: int = 200
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     if pub:
         footer_note = (f"Static edition generated {stamp} from revision {h(head['sha'])}. Source code, clause cards and "
-                       "tests are in the repository; run <code>scripts/esctl.sh start</code> for the interactive comparator.")
+                       "tests are in the repository.")
     else:
         footer_note = (f"{h(head['branch'])} @ {h(head['sha'])}{' (uncommitted changes)' if head['dirty'] == 'yes' else ''}"
                        f" · rendered {stamp} · read-only view of the repository")
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>{h(title)} · ExecutableStandards</title>
-<base href="{base_href(request.url.path)}"><link rel="stylesheet" href="static/styles.css"></head>
+<base href="{base_href(request.url.path)}"><link rel="stylesheet" href="static/styles.css">
+<script src="static/live.js" defer></script></head>
 <body><header class="mast"><div class="brand"><a class="wordmark" href="./">ExecutableStandards</a>
-<span class="mast-tag">Works in X, fails in Y · {"public edition" if pub else "owner-only"}</span></div><nav class="tabs">{nav}</nav></header>
+<span class="mast-tag">Same design, seven rulebooks · {"public edition" if pub else "owner-only"}</span></div><nav class="tabs">{nav}</nav></header>
 <p class="disclaimer-band">{h(DISCLAIMER)}</p>
 <main>{body}</main>
 <footer><p>{h(DISCLAIMER)}</p><p class="mono">{footer_note}</p></footer>
@@ -219,210 +178,6 @@ def not_found(request: Request, what: str) -> HTMLResponse:
 
 
 # -------------------------------------------------------------------------------------- view 1: summary & ops
-
-def _fmt_num(val: Any) -> str:
-    try:
-        return f"{float(val):g}"
-    except (TypeError, ValueError):
-        return str(val)
-
-
-def _fmt_unit(unit: str) -> str:
-    return {"degree": "°", "dimensionless": "pu", "inch": "in"}.get(unit, unit)
-
-
-def _bound_summary_for_jur(cards_for_j: list[dict[str, Any]], pilot_id: str) -> str:
-    """Concise, data-driven threshold summary extracted directly from card bounds."""
-    bounds = [b for c in cards_for_j for b in (c.get("bounds") or [])]
-    if not bounds:
-        return "—"
-    by_p: dict[str, list[dict[str, Any]]] = {}
-    for b in bounds:
-        by_p.setdefault(str(b["param"]), []).append(b)
-    if pilot_id == "drinking_water_nitrate":
-        parts = []
-        if "nitrate" in by_p:
-            b = by_p["nitrate"][0]
-            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']}")
-        elif "nitrate_as_n" in by_p:
-            b = by_p["nitrate_as_n"][0]
-            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']} as N")
-        elif "nitrate_plus_nitrite_as_n" in by_p:
-            b = by_p["nitrate_plus_nitrite_as_n"][0]
-            parts.append(f"≤ {_fmt_num(b['value'])} {b['unit']} as N")
-        if "ratio_sum_50_3" in by_p:
-            parts.append("ratio ≤ 1")
-        elif "nitrite_as_n" in by_p:
-            b = by_p["nitrite_as_n"][0]
-            parts.append(f"NO₂⁻ ≤ {_fmt_num(b['value'])} N")
-        elif "nitrite" in by_p:
-            b = by_p["nitrite"][0]
-            parts.append(f"NO₂⁻ ≤ {_fmt_num(b['value'])}")
-        return " · ".join(parts) or "—"
-    if pilot_id == "residential_private_stair":
-        parts = []
-        r_hi = [b for b in by_p.get("riser", []) if b["op"] in ("<=", "<")]
-        g_lo = [b for b in by_p.get("going", []) if b["op"] in (">=", ">")]
-        if r_hi:
-            parts.append(f"R ≤ {_fmt_num(r_hi[0]['value'])} {_fmt_unit(r_hi[0]['unit'])}")
-        if g_lo:
-            parts.append(f"G ≥ {_fmt_num(g_lo[0]['value'])} {_fmt_unit(g_lo[0]['unit'])}")
-        if "pitch" in by_p:
-            parts.append(f"≤ {_fmt_num(by_p['pitch'][0]['value'])}°")
-        return " · ".join(parts) or "—"
-    if pilot_id == "lv_supply_voltage":
-        parts = []
-        for p_name, u_lbl in (("voltage_at_230v", "V"), ("voltage_at_120v", "V"), ("voltage_at_100v", "V"),
-                              ("voltage_pu", "pu")):
-            if p_name in by_p:
-                lo = [b["value"] for b in by_p[p_name] if b["op"] in (">=", ">")]
-                hi = [b["value"] for b in by_p[p_name] if b["op"] in ("<=", "<")]
-                if lo and hi:
-                    parts.append(f"{_fmt_num(lo[0])}–{_fmt_num(hi[0])} {u_lbl}")
-                break
-        if "system_frequency" in by_p:
-            parts.append(f"{_fmt_num(by_p['system_frequency'][0]['value'])} Hz")
-        return " · ".join(parts) or "—"
-    b0 = bounds[0]
-    return f"{b0['op']} {_fmt_num(b0['value'])} {_fmt_unit(b0['unit'])}"
-
-
-def _badge_threshold(cards_for_j: list[dict[str, Any]], pilot_id: str, focus_param: str) -> str:
-    """Short numeric threshold label for a country badge on a headline divergence card."""
-    bounds = [b for c in cards_for_j for b in (c.get("bounds") or [])]
-    if pilot_id == "drinking_water_nitrate":
-        for b in bounds:
-            if b["param"] == "nitrate":
-                return f"≤ {_fmt_num(b['value'])} {b['unit']}"
-        for b in bounds:
-            if b["param"] in ("nitrate_as_n", "nitrate_plus_nitrite_as_n"):
-                return f"≤ {_fmt_num(b['value'])} mg/L N (44.27 NO₃⁻)"
-    if pilot_id == "residential_private_stair":
-        for b in bounds:
-            if b["param"] == "going" and b["op"] in (">=", ">"):
-                return f"≥ {_fmt_num(b['value'])} {_fmt_unit(b['unit'])}"
-    if pilot_id == "lv_supply_voltage":
-        if focus_param == "voltage_at_230v":
-            for b in bounds:
-                if b["param"] == "voltage_at_230v" and b["op"] in (">=", ">"):
-                    return f"≥ {_fmt_num(b['value'])} V"
-                if b["param"] == "voltage_pu" and b["op"] in (">=", ">"):
-                    v_floor = float(b["value"]) * 230.0
-                    pct = round((float(b["value"]) - 1.0) * 100)
-                    return f"≥ {v_floor:.1f} V ({pct:+d}%)"
-        if focus_param == "voltage_pu":
-            for b in bounds:
-                if b["param"] == "voltage_pu" and b["op"] in ("<=", "<"):
-                    pct = round((float(b["value"]) - 1.0) * 100)
-                    return f"≤ {_fmt_num(b['value'])} pu ({pct:+d}%)"
-                if b["param"] == "voltage_at_230v" and b["op"] in ("<=", "<"):
-                    return f"≤ {_fmt_num(b['value'])} V (+10%)"
-                if b["param"] == "voltage_at_100v" and b["op"] in ("<=", "<"):
-                    return f"≤ {_fmt_num(b['value'])} V (+7%)"
-    return _bound_summary_for_jur(cards_for_j, pilot_id)
-
-
-def headline_divergence_cards(snap: data.Snapshot) -> str:
-    """Auto-generated plain-English 'Works in X, Fails in Y' cards from verified issues & scenarios."""
-    cards_html: list[str] = []
-    for spec in HEADLINE_SPECS:
-        issue = snap.issues.get(spec["issue_id"])
-        pilot = PILOTS.get(spec["pilot_id"])
-        if not issue or not pilot:
-            continue
-        scen = next((s for s in pilot.scenarios if s.key == spec["scenario_key"]), pilot.scenarios[0])
-        comp = pilot.module.run(scen.overrides, cards=snap.cards)
-        j_map = issue.get("jurisdictions") if isinstance(issue.get("jurisdictions"), Mapping) else {}
-        works_jurs = list(j_map.get("works_in") or [])
-        fails_jurs = list(j_map.get("fails_in") or [])
-
-        def _chips(jurs: list[str], tone: str) -> str:
-            out = []
-            for j in jurs:
-                v = comp.verdicts.get(j)
-                if v and not v.verified:
-                    continue
-                j_cards = [c for c in snap.cards.values()
-                           if c["jurisdiction"] == j and spec["pilot_id"] in (c.get("archetypes") or []) and is_verified(c)]
-                lim = _badge_threshold(j_cards, spec["pilot_id"], spec["focus_param"])
-                out.append(f'<span class="badge {tone}"><strong class="mono">{h(j)}</strong> {h(lim)}</span>')
-            return " ".join(out) or '<span class="muted">—</span>'
-
-        primary_card = spec["primary_card"]
-        if primary_card not in snap.cards:
-            cited = issue.get("cards") or []
-            primary_card = cited[0] if cited else ""
-        clause_link = (f'<a class="btn-ghost" href="cards/{h(primary_card)}">Read primary clause →</a>'
-                       if primary_card else "")
-        cards_html.append(
-            f'<article class="div-card">'
-            f'<header class="div-head"><span class="kicker">{h(spec["tag"])}</span>'
-            f'{bucket_badge(issue["bucket"])}</header>'
-            f'<h3>{h(spec["title"])}</h3>'
-            f'<div class="verdict-split">'
-            f'<div class="verdict-row"><span class="v-lbl v-pass">PASSES in</span><div class="v-badges">{_chips(works_jurs, "teal")}</div></div>'
-            f'<div class="verdict-row"><span class="v-lbl v-fail">FAILS in</span><div class="v-badges">{_chips(fails_jurs, "terra")}</div></div>'
-            f'</div>'
-            f'<p class="div-why">{h(spec["why"])}</p>'
-            f'<div class="div-actions">'
-            f'<a class="btn-primary" href="{h(cmp_href(pilot.id, scen.key))}">Test this scenario in Comparator →</a>'
-            f'{clause_link}'
-            f'<a class="div-id mono" href="issues/{h(issue["id"])}">{h(issue["id"])}</a>'
-            f'</div></article>'
-        )
-    return '<div class="div-grid">' + "".join(cards_html) + "</div>"
-
-
-def standards_matrix_table(snap: data.Snapshot) -> str:
-    """At-a-glance Standards × Jurisdictions matrix across US · CA · EU · UK · IN · AU · JP."""
-    tier1 = snap.registry.get("tier_1_active") or {}
-    head_cells = "".join(f'<th><a href="jurisdictions#{h(j)}">{h(j)}</a></th>' for j in MATRIX_JURISDICTIONS)
-    topic_labels = {
-        "drinking_water_nitrate": ("Drinking-water nitrate", "Civil & water"),
-        "residential_private_stair": ("Residential private stair", "Life safety"),
-        "lv_supply_voltage": ("Low-voltage mains supply", "Electrical grid"),
-    }
-    rows = []
-    for pid, pilot in PILOTS.items():
-        title, sub = topic_labels.get(pid, (pilot.archetype.title, pilot.discipline))
-        cells = []
-        for j in MATRIX_JURISDICTIONS:
-            j_cards = sorted(
-                [c for c in snap.cards.values() if c["jurisdiction"] == j and pid in (c.get("archetypes") or [])],
-                key=lambda c: c["id"],
-            )
-            if not j_cards:
-                disc_status = ((tier1.get(j) or {}).get("disciplines") or {}).get(pilot.discipline, "")
-                if disc_status == "member_state_only":
-                    cells.append('<td class="mx-cell mx-na"><span class="dot dot-none"></span>'
-                                 '<span class="mx-txt muted">Member-state</span></td>')
-                else:
-                    cells.append('<td class="mx-cell mx-na"><span class="dot dot-none"></span>'
-                                 '<span class="mx-txt muted">—</span></td>')
-                continue
-            all_ver = all(is_verified(c) for c in j_cards)
-            txt = _bound_summary_for_jur(j_cards, pid)
-            primary = j_cards[-1]["id"]
-            dot_cls = "dot-v" if all_ver else "dot-u"
-            cell_cls = "mx-v" if all_ver else "mx-u"
-            state_lbl = "verified" if all_ver else "unverified"
-            cells.append(
-                f'<td class="mx-cell {cell_cls}"><a href="cards/{h(primary)}" title="{h(primary)} ({state_lbl})">'
-                f'<span class="dot {dot_cls}" aria-label="{state_lbl}"></span>'
-                f'<span class="mx-txt mono">{h(txt)}</span></a></td>'
-            )
-        rows.append(
-            f'<tr><th class="mx-topic"><a href="{h(cmp_href(pid))}">{h(title)}</a>'
-            f'<span class="mx-sub">{h(sub)}</span></th>{"".join(cells)}</tr>'
-        )
-    return (
-        f'<table class="data matrix"><thead><tr><th>Standard / topic</th>{head_cells}</tr></thead>'
-        f'<tbody>{"".join(rows)}</tbody></table>'
-        '<p class="legend"><span class="dot dot-v"></span> verified in primary text · '
-        '<span class="dot dot-u"></span> unverified card (shown for orientation, excluded from findings) · '
-        '<span class="dot dot-none"></span> not covered / member-state only · click any cell to open its clause card.</p>'
-    )
-
 
 def india_cpheeo_callout(snap: data.Snapshot) -> str:
     """Summary callout for the absorbed India CPHEEO 2024 Water Supply pack."""
@@ -468,58 +223,67 @@ def india_cpheeo_callout(snap: data.Snapshot) -> str:
 
 
 @app.get("/", response_class=HTMLResponse)
-def executive_summary(request: Request):
+def explore(request: Request):
     snap = data.load()
     f = data.funnel(snap)
     st = data.check_status() or {}
     tests = st.get("pytest", {}).get("passed")
-    first = next(iter(PILOTS))
-    ug = snap.issues.get("ES-ISSUE-0001")
-    ugly_note = ""
-    if ug:
-        ugly_note = (
-            f'<p class="callout"><strong>Inside one code ({bucket_badge("UGLY")}):</strong> '
-            f'India MBBL 2016 states <code>≤ 12</code> risers per residential flight in clause 4.17.4.1 and '
-            f'<code>≤ 15</code> risers in clause 5.4.3(d), shipped with a runnable pytest reproducer · '
-            f'<a href="issues/ES-ISSUE-0001">inspect ES-ISSUE-0001 →</a></p>'
-        )
-    gate_done = sum(1 for k, _, _ in GATES if (snap.gates.get(k) or {}).get("approved") is True)
-    test_str = f"{tests} tests passing" if tests is not None else "pytest + guards verified"
-    ops_summary = (
-        f"{f['cards']} executable clause cards ({f['cards_verified']} verified) · "
-        f"{f['issues']} cross-code findings · {len(snap.india_pack.clauses)} India CPHEEO clauses · "
-        f"{test_str} · G0–G{max(gate_done - 1, 0)} gates"
-    )
-    hero_actions = (
-        f'<div class="hero-actions">'
-        f'<a class="btn-primary" href="{h(cmp_href(first))}">Open interactive Comparator →</a>'
-        f'<a class="btn-ghost" href="issues">Browse all {f["issues"]} findings →</a>'
-        f'</div>'
-    )
-    body = (
-        '<section class="hero">'
-        '<p class="kicker">Executable engineering standards · 7 jurisdictions</p>'
-        '<h1>Works in Country X, fails in Country Y</h1>'
-        '<p class="thesis">Official engineering standards from 7 jurisdictions turned into unit-checked executable code. '
-        'Enter one real-world design — see immediately where it passes in Country X, fails in Country Y, and whether '
-        'the difference is a policy choice or a code error.</p>'
-        f'{hero_actions}</section>'
-    )
-    body += (
-        '<section><h2>Headline divergences: same design, different verdicts</h2>'
-        '<p class="muted">Evaluated live against verified primary-text clause cards. Green badges pass; terracotta badges fail.</p>'
-        f'{headline_divergence_cards(snap)}{ugly_note}</section>'
-    )
-    body += (
-        '<section><h2>At-a-glance standards × jurisdictions matrix</h2>'
-        f'{standards_matrix_table(snap)}</section>'
-    )
+    t = T.TOPICS[FEATURED]
+    comp = PILOTS[FEATURED].module.run(cards=snap.cards)
+    n_ideas = len(views.load_ideas())
+    ops = (f"{f['cards']} clause cards ({f['cards_verified']} read in the official text) · {f['issues']} findings · "
+           f"{len(snap.india_pack.clauses)} India CPHEEO clauses" + (f" · {tests} tests passing" if tests is not None else ""))
+    body = f"""<section class="intro"><h1>Same design, seven rulebooks</h1>
+<p class="thesis">Take one stair, one glass of water or one truck and check it against the official rules of seven places.
+Drag a slider and watch who allows it.</p></section>
+<section class="featured"><div class="sec-head"><h2>{h(t.question)}</h2><p>{h(t.note)}
+<a href="{h(cmp_href(t.id))}">Open this topic</a></p></div>{views.bench(t, comp, snap.issues, main=False)}</section>
+<section id="topics"><div class="sec-head"><h2>Pick a question</h2><p>{len(T.TOPICS)} topics. ✓ and ✗ show the example
+written under each question.</p></div>{views.gallery(snap, cmp_href)}</section>
+<section id="limits"><div class="sec-head"><h2>Every limit side by side</h2><p>Darker means stricter within that row.
+Each figure links to the clause it comes from.</p></div>{views.limits_table(snap, cmp_href)}</section>
+<section id="everywhere"><div class="sec-head"><h2>Designs that pass everywhere</h2><p>One design per topic that every
+official text read here accepts.</p></div>{views.everywhere_table(cmp_href)}</section>
+<section id="kinds"><div class="sec-head"><h2>Why rules differ</h2><p>Each of the {f['issues']} findings gets one label.
+<a href="issues">Browse the findings</a></p></div>{views.kinds_strip(snap)}</section>
+<section class="next"><div class="sec-head"><h2>What could come next</h2><p>{n_ideas} more questions are on the
+<a href="ideas">idea board</a>.</p></div></section>"""
     body += india_cpheeo_callout(snap)
-    body += (
-        f'<div class="ops-bar"><span class="mono">{h(ops_summary)}</span>'
-        '<a href="ops">Progress, gates &amp; ops →</a></div>'
-    )
-    return page(request, "Summary", "", body)
+    body += (f'<div class="ops-bar"><span class="mono">{h(ops)}</span><a href="ops">Progress, gates &amp; ops</a></div>')
+    return page(request, "Explore", "", body)
+
+
+@app.get("/ideas", response_class=HTMLResponse)
+def ideas(request: Request):
+    snap = data.load()
+    n = len(views.load_ideas())
+    body = f"""<section class="intro"><h1>{n} questions to build next</h1>
+<p class="thesis">None of these has been checked yet: each is a question, what would be compared, and where the answer
+might be. A topic is built only from official texts that anyone can open.</p></section>{views.ideas_board(snap)}"""
+    return page(request, "Ideas", "ideas", body)
+
+
+@app.get("/countries/{code}", response_class=HTMLResponse)
+def country(request: Request, code: str):
+    if code not in T.COUNTRIES:
+        return not_found(request, code)
+    snap = data.load()
+    ctx = ((snap.registry.get("tier_1_active") or {}).get(code) or {}).get("context") or {}
+    tabs = "".join(f'<a href="countries/{j}"{" class=active" if j == code else ""}>{h(T.COUNTRIES[j])}</a>' for j in T.ORDER)
+    found = [i for i in snap.issues.values() if code in _jurs(i)]
+    cards = "".join(views.finding_card(i) for i in found)
+    binds = str(ctx.get("how_rules_bind", ""))
+    body = f"""<nav class="arch-tabs" aria-label="Countries">{tabs}</nav>
+<section class="intro"><h1>{h(T.COUNTRIES[code])}</h1><p class="thesis">{h(binds)}</p></section>
+<section><div class="sec-head"><h2>Where its limits sit</h2><p>Filled dot: {h(T.COUNTRIES[code])}. Open dots: the others.
+Lower is stricter for a maximum; higher is stricter for a minimum.</p></div>{views.country_strips(snap, code, cmp_href)}</section>
+<section><h2>{len(found)} findings</h2><div class="findings">{cards or '<p class="muted">none yet</p>'}</div></section>"""
+    return page(request, T.COUNTRIES[code], "jurisdictions", body)
+
+
+def _jurs(i: Mapping[str, Any]) -> list[str]:
+    j = i.get("jurisdictions")
+    return [*(j.get("works_in") or []), *(j.get("fails_in") or [])] if isinstance(j, Mapping) else list(j or [])
 
 
 def gate_strip(gates: Mapping[str, Any]) -> str:
@@ -551,7 +315,7 @@ def coverage_table(snap: data.Snapshot) -> str:
     cov = data.coverage(snap)
     head = "".join(f"<th>{j}</th>" for j in TIER1_CODES)
     rows = []
-    for disc in PILOT_DISCIPLINES:
+    for disc in ACTIVE_DISCIPLINES:
         cells = []
         for j in TIER1_CODES:
             c = cov[disc][j]
@@ -721,18 +485,20 @@ def _comparator(request: Request, a: str, s_key: str | None, uv: bool):
     snap = data.load()
     comp = pilot.module.run(overrides, cards=snap.cards)
 
-    tabs = "".join(f'<a href="{h(cmp_href(p.id))}"{" class=active" if p.id == pilot.id else ""}>'
-                   f'{h(p.discipline.replace("_", " "))}<span class="mono">{h(p.id)}</span></a>'
-                   for p in PILOTS.values())
+    topic = T.TOPICS[pilot.id]
+    tabs = "".join(
+        f'<span class="tab-group"><i>{h(g)}</i>' + "".join(
+            f'<a href="{h(cmp_href(t.id))}"{" class=active" if t.id == pilot.id else ""}>{h(t.short)}</a>'
+            for t in T.TOPICS.values() if t.group == g) + "</span>" for g in T.GROUPS)
     presets = "".join(
         f'<a class="preset{" active" if scen and s.key == scen.key else ""}" href="{h(cmp_href(pilot.id, s.key))}">'
         f'{h(s.label)}<span class="mono">{h(", ".join(s.issues))}</span></a>' for s in pilot.scenarios)
     fields = "".join(
-        f'<label class="field{" err" if n in errors else ""}"><span class="mono">{h(n)}</span>'
+        f'<label class="field{" err" if n in errors else ""}"><span>{h(T.plain(topic, n))}</span>'
         f'<input name="p_{h(n)}" value="{h(values[n])}" maxlength="{MAX_INPUT}" autocomplete="off">'
         f'<span class="hint">{h(errors.get(n) or arch.dims[n])}</span></label>' for n in arch.dims)
     param_rows = "".join(
-        f"<tr><td class=mono>{h(n)}</td><td class=mono>{charts.fmt(float(q.magnitude))} {h(charts.unit_label(q, n))}"
+        f"<tr><td>{h(T.plain(topic, n))}</td><td class=mono>{charts.fmt(float(q.magnitude))} {h(charts.unit_label(q, n))}"
         f"</td><td>{'input' if n in arch.dims else 'derived'}</td></tr>" for n, q in comp.params.items())
     verdict_rows = []
     for j, v in sorted(comp.verdicts.items()):
@@ -774,33 +540,35 @@ def _comparator(request: Request, a: str, s_key: str | None, uv: bool):
     else:
         inputs_html = None
     chart_html = "".join(
-        f'<figure class="chart"><figcaption><span class="mono">{h(p)}</span> '
+        f'<figure class="chart"><figcaption>{h(T.plain(topic, p))} '
         f'{"(derived)" if p not in arch.dims else ""}</figcaption>{charts.band_chart(comp, p, i)}</figure>'
         for i, p in enumerate(charts.bounded_params(comp)))
-    body = hero(
-        f"Comparator · {pilot.discipline}", arch.title,
-        "The same physical inputs are checked against every jurisdiction's clause cards. Bands come from card "
-        "<code>bounds</code> only. The comparator lists where a design works and where it fails; a bucket "
-        "(GOOD, BAD, UGLY, POLICY_CHOICE) appears only when an issue record's whole works/fails pattern holds "
-        "for these inputs.",
-        "Rows marked ? come from unverified cards: shown for orientation, left out of divergences by default.")
-    body += f"""<nav class="arch-tabs">{tabs}</nav>
-<section><h2>Scenarios</h2><div class="presets">{presets}</div></section>
-<section><h2>Inputs</h2>{inputs_html or f"""<form method="get" action="compare" class="inputs"><input type="hidden" name="a" value="{h(pilot.id)}">
-{fields}<button type="submit">Compare</button> <a href="compare?a={h(pilot.id)}" class="reset">reset to archetype</a></form>"""}
-{'<p class="warn-text">Fix the marked fields; the defaults are used for them meanwhile.</p>' if errors else ''}</section>
-<section class="cols"><div><h2>Quantities</h2><table class="data"><thead><tr><th>Quantity</th><th>Value</th><th></th></tr></thead>
+    mine = [i for i in snap.issues.values() if i.get("archetype") == pilot.id]
+    findings = "".join(views.finding_card(i, live=True) for i in mine)
+    inputs = inputs_html or f"""<form method="get" action="compare" class="inputs"><input type="hidden" name="a" value="{h(pilot.id)}">
+{fields}<button type="submit">Compare</button> <a href="compare?a={h(pilot.id)}" class="reset">reset</a></form>"""
+    body = f"""<nav class="arch-tabs topics" aria-label="Topics">{tabs}</nav>
+<section class="intro"><h1>{h(topic.question)}</h1><p class="thesis">{h(topic.note)}</p>
+{'<p class="warn-text">Fix the marked fields under “Exact numbers”; the defaults are used for them meanwhile.</p>' if errors else ''}</section>
+{views.bench(topic, comp, snap.issues, main=True)}
+<section><div class="sec-head"><h2>What was found</h2><p>{"A finding lights up when your design shows it." if mine else ""}</p></div>
+<div class="findings">{findings or '<p class="muted">No difference between the texts read.</p>'}</div></section>
+<section><details class="exact"{" open" if errors or overrides else ""}><summary>Exact numbers, clauses and margins</summary>
+<p class="stale-note" hidden>The tables below still show the starting design. {"" if SITE["public"] else "Press Compare to recalculate them for the sliders."}</p>
+<h3>Inputs</h3>{inputs}
+<h3>Named examples</h3><div class="presets">{presets}</div>
+<div class="cols"><div><h3>Quantities</h3><table class="data"><thead><tr><th>Quantity</th><th>Value</th><th></th></tr></thead>
 <tbody>{param_rows}</tbody></table></div>
-<div><h2>Verdicts</h2><table class="data"><thead><tr><th>Jur.</th><th>Verdict</th><th></th><th>Failing bounds (margin) · card</th></tr></thead>
-<tbody>{''.join(verdict_rows)}</tbody></table></div></section>
-<section><h2>Tolerance horizons</h2><p class="muted">Band = permitted range; line = evaluated value; teal = this
-quantity passes, terracotta = fails, dashed = unverified card. Hover a band for the clause; click it for the card.</p>
-{chart_html}</section>
-<section><h2>Works in X, fails in Y</h2><p class="muted">{'Including' if uv else 'Excluding'} rule sets built from unverified cards ·
+<div><h3>Verdicts</h3><table class="data"><thead><tr><th>Country</th><th>Verdict</th><th></th><th>Failing bounds (margin) · card</th></tr></thead>
+<tbody>{''.join(verdict_rows)}</tbody></table></div></div>
+<h3>Permitted ranges</h3><p class="muted">Band = permitted range; line = evaluated value; dashed = clause not read yet.
+Click a band for its clause.</p>{chart_html}
+<h3>Allowed in one, not in the other</h3><p class="muted">{'Including' if uv else 'Excluding'} rule sets built from unverified cards ·
 <a href="{h(uv_href)}">{'exclude' if uv else 'include'} them</a></p>
-<table class="data"><thead><tr><th>Works → fails</th><th>Bucket</th><th>Issue</th><th>Failing bound(s)</th></tr></thead>
-<tbody>{div_rows or '<tr><td colspan=4 class=muted>No divergence: every rule set gives the same verdict.</td></tr>'}</tbody></table></section>"""
-    return page(request, "Comparator", "compare", body)
+<table class="data"><thead><tr><th>Works → fails</th><th>Kind</th><th>Finding</th><th>Failing bound(s)</th></tr></thead>
+<tbody>{div_rows or '<tr><td colspan=4 class=muted>No divergence: every rule set gives the same verdict.</td></tr>'}</tbody></table>
+</details></section>"""
+    return page(request, topic.short, "compare", body)
 
 
 # ------------------------------------------------------------------------------------ view 3: issue ledger
@@ -821,29 +589,34 @@ def ledger(request: Request):
     flt = {k: qp.get(k) for k in ("bucket", "discipline", "state")}
     rows = [i for i in snap.issues.values() if all(not v or i.get(k) == v for k, v in flt.items())]
     facets = []
-    for key, options in (("bucket", list(BUCKETS)), ("discipline", list(PILOT_DISCIPLINES)),
+    for key, options in (("bucket", list(BUCKETS)), ("discipline", list(ACTIVE_DISCIPLINES)),
                          ("state", sorted({i["state"] for i in snap.issues.values()}))):
         pills = [f'<a class="pill{" active" if not flt[key] else ""}" href="{h(_ledger_link(qp, key, None))}">all</a>']
         for o in options:
             n = sum(1 for i in snap.issues.values() if i.get(key) == o)
             pills.append(f'<a class="pill{" active" if flt[key] == o else ""}" href="{h(_ledger_link(qp, key, o))}">'
-                         f'{h(o)} <span class="mono">{n}</span></a>')
+                         f'{h(T.KINDS[o][0] if key == "bucket" else o.replace("_", " "))} <span class="mono">{n}</span></a>')
         facets.append(f'<div class="facet"><span class="facet-name">{key}</span>{"".join(pills)}</div>')
-    trs = "".join(
-        f'<tr><td><a class="mono" href="issues/{h(i["id"])}">{h(i["id"])}</a></td><td>{bucket_badge(i["bucket"])}</td>'
-        f'<td class="mono">{h(pair_text(i))}</td><td>{h(i["discipline"])}</td><td>{state_badge(i["state"])}</td>'
-        f'<td class="delta">{h(str(i["quantitative_delta"]))}</td></tr>' for i in rows)
-    body = hero(
-        "Issue ledger · L0", f"{len(rows)} of {len(snap.issues)} findings",
-        "Every finding has exactly one bucket. GOOD cites a physical parameter; BAD states its evidence status and "
-        "never a motive; UGLY ships a reproducer test; POLICY_CHOICE states the delta and stops.",
-        "L0 table → L1 finding → L2 clause card → L3 source: three clicks from here to the primary text.")
-    facet_html = ("" if SITE["public"] else f'<section class="facets">{"".join(facets)}</section>')
-    body += f"""{facet_html}
-<section><table class="data ledger"><thead><tr><th>ID</th><th>Bucket</th><th>Works → fails</th><th>Discipline</th>
-<th>State</th><th>Quantitative delta</th></tr></thead><tbody>{trs or '<tr><td colspan=6 class=muted>No finding matches.</td></tr>'}
-</tbody></table></section>"""
-    return page(request, "Issue ledger", "issues", body)
+    groups = []
+    for g in T.GROUPS:
+        cards = "".join(views.finding_card(i) for i in rows if T.TOPICS[i["archetype"]].group == g)
+        if cards:
+            groups.append(f'<h3 class="group">{h(g)}</h3><div class="findings">{cards}</div>')
+    n_txt = f"{len(rows)} findings" if len(rows) == len(snap.issues) else f"{len(rows)} of {len(snap.issues)} findings"
+    body = f"""<section class="intro"><h1>{n_txt}</h1><p class="thesis">Each finding is one design that some official texts
+allow and others do not, or one text that contradicts itself. Open one to see the clauses and the sources behind it.</p></section>
+<section>{views.kinds_strip(snap)}</section>"""
+    facet_html = "" if SITE["public"] else (
+        f'<details class="exact"{" open" if any(flt.values()) else ""}><summary>Filter</summary>'
+        f'<section class="facets">{"".join(facets)}</section></details>')
+    body += f"""{facet_html}<section>{''.join(groups) or '<p class="muted">No finding matches.</p>'}</section>"""
+    return page(request, "Findings", "issues", body)
+
+
+def _issue_link(i: Mapping[str, Any], snap: data.Snapshot) -> tuple[str, str | None, bool]:
+    sc = scenario_for_issue(i["id"])
+    uv = any(not is_verified(snap.cards[c]) for c in i.get("cards") or [] if c in snap.cards)
+    return (sc[0].id, sc[1].key, uv) if sc else (i["archetype"], None, False)
 
 
 def card_mini(card: Mapping[str, Any], from_issue: str) -> str:
@@ -866,7 +639,7 @@ def issue_page(request: Request, issue_id: str):
         return not_found(request, issue_id)
     i = snap.issues[issue_id]
     b = i["bucket"]
-    facts = [("Bucket", f"{bucket_badge(b)} <span class=mono>{h(i.get('bucket_code', ''))}</span>"),
+    facts = [("Kind", f"{views.kind_badge(b)} <span class=mono>{h(b)} · {h(i.get('bucket_code', ''))}</span>"),
              ("State", state_badge(i["state"])), ("Works → fails", f"<span class=mono>{h(pair_text(i))}</span>"),
              ("Quantitative delta", h(str(i["quantitative_delta"])))]
     if b == "GOOD":
@@ -888,13 +661,17 @@ def issue_page(request: Request, issue_id: str):
                       + (" (with unverified cards shown)" if uv else "")))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     cited = [snap.cards[c] for c in i.get("cards") or [] if c in snap.cards]
-    body = crumbs(("L0 ledger", "issues"), (f"L1 {issue_id}", None))
-    body += hero(f"{issue_id} · {b.replace('_', ' ').lower()} · {i['discipline']}", pair_text(i),
-                 h(i["neutral_summary"]))
+    body = crumbs(("Findings", "issues"), (issue_id, None))
+    jj = i.get("jurisdictions")
+    head = (f"Allowed in {views.names(jj['works_in'])}; not in {views.names(jj['fails_in'])}" if isinstance(jj, Mapping)
+            else f"{views.names(list(jj or []))}: one text, two answers")
+    body += hero(f"{views.topic_name(i['archetype'])} · {T.KINDS[b][0]}", head, h(i["neutral_summary"]))
+    body += (f'<p class="open-topic"><a class="btn-primary" href="{h(cmp_href(*_issue_link(i, snap)))}">See it drawn, and move '
+             'the sliders</a></p>')
     body += f"""<section class="cols"><div><h2>Finding</h2><dl class="facts">{dl}</dl></div>
 <div><h2>What can and cannot be checked</h2><h3>Verifiable claims</h3>{ul(i.get('verifiable_claims') or [], 'claims')}
 <h3>Outside what this tool can verify</h3>{ul(i.get('non_verifiable_boundaries') or [], 'boundaries')}</div></section>
-<section><h2>L2 evidence: cited clause cards</h2><div class="card-grid">{''.join(card_mini(c, issue_id) for c in cited)}</div></section>"""
+<section><h2>The clauses behind it</h2><div class="card-grid">{''.join(card_mini(c, issue_id) for c in cited)}</div></section>"""
     return page(request, issue_id, "issues", body)
 
 
@@ -962,7 +739,7 @@ def source_page(request: Request, source_id: str):
         f'<li><a class="mono" href="cards/{h(c["id"])}">{h(c["id"])}</a> · {h(c["source"]["clause"])}'
         + (f'<blockquote>{h(c["source"]["pinpoint_quote"])}</blockquote>' if c["source"].get("pinpoint_quote") else "")
         + "</li>" for c in cards)
-    body = crumbs(("L0 ledger", "issues"), (f"L3 {source_id}", None))
+    body = crumbs(("Findings", "issues"), (f"Source {source_id}", None))
     body += hero("Source · L3", str(s.get("title", source_id)),
                  "The official text is linked, never copied: this repository keeps the canonical URL, the SHA-256 of "
                  "the copy that was read, and pinpoint quotes of 25 words or fewer.")
@@ -1021,9 +798,9 @@ def india_cpheeo_section(snap: data.Snapshot) -> str:
             f'{h(str(sm.get("discrepancy", 0)))} discrepancy, {h(str(sm.get("error", 0)))} error) · '
             f'{h(str(sm.get("remaining_ch2_queue", 0)))} Ch. 2 + '
             f'{h(str(sm.get("discovered_queue_remaining", 0)))} discovered Part A remaining</span>.</p>'
-            f'<table class="data"><thead><tr><th>Candidate ID</th><th>Label</th><th>Page</th><th>Test status</th>'
+            f'<div class="scroll"><table class="data"><thead><tr><th>Candidate ID</th><th>Label</th><th>Page</th><th>Test status</th>'
             f'<th>Drafted (UTC)</th></tr></thead><tbody>'
-            f'{cand_rows or "<tr><td colspan=5 class=muted>No staged candidates yet.</td></tr>"}</tbody></table>'
+            f'{cand_rows or "<tr><td colspan=5 class=muted>No staged candidates yet.</td></tr>"}</tbody></table></div>'
         )
     queue_note = (
         f'<p class="muted">Chapter 2 active pilot tracks <span class="mono">{len(promoted_ids)}</span> promoted '
@@ -1035,8 +812,8 @@ def india_cpheeo_section(snap: data.Snapshot) -> str:
         '<section id="IN-CPHEEO"><h2>India deep-dive: CPHEEO 2024 Water Supply pack</h2>'
         f'{queue_note}'
         '<h3>Promoted Chapter 2 executable clauses</h3>'
-        '<table class="data"><thead><tr><th>Clause ID</th><th>Reference</th><th>Kind</th><th>Status</th>'
-        f'<th>Summary</th></tr></thead><tbody>{clause_rows}</tbody></table>'
+        '<div class="scroll"><table class="data"><thead><tr><th>Clause ID</th><th>Reference</th><th>Kind</th><th>Status</th>'
+        f'<th>Summary</th></tr></thead><tbody>{clause_rows}</tbody></table></div>'
         '<h3>Candidate code discrepancies</h3>'
         f'<div class="card-grid">{issue_cards}</div>'
         f'{staged_html}</section>'
@@ -1056,8 +833,8 @@ def jurisdictions(request: Request):
         for d, status in (j.get("disciplines") or {}).items():
             c = cov.get(d, {}).get(code)
             n = f" · {c['verified']} V {c['unverified']} u" if c and (c["verified"] or c["unverified"]) else ""
-            tone = "teal" if status == "pilot" and c and c["verified"] else "muted"
-            chips.append(badge(f"{d}: {status}{n}", tone))
+            tone = "teal" if status in ("pilot", "active") and c and c["verified"] else "muted"
+            chips.append(badge(f"{d.replace('_', ' ')}: {status.replace('_', ' ')}{n}", tone))
         if code == "IN" and snap.india_pack.clauses:
             chips.append(f'<a href="jurisdictions#IN-CPHEEO">{badge(f"CPHEEO 2024: {len(snap.india_pack.clauses)} clauses", "indigo")}</a>')
         rows.append(f'<tr id="{h(code)}"><th class="mono">{h(code)}</th><td><strong>{h(str(j.get("name", "")))}</strong>'
@@ -1068,16 +845,21 @@ def jurisdictions(request: Request):
         f'</header><p>{badge(str(p.get("status", "")).replace("_", " "), "muted")} maintainer: '
         f'{h(str(p.get("maintainer") or "open"))}</p><p class="muted">wanted: '
         f'{h(", ".join(p.get("pilot_archetypes_wanted") or []))}</p></article>' for p in snap.placeholders)
+    links = "".join(
+        f'<a class="country" href="countries/{j}"><strong>{h(T.COUNTRIES[j])}</strong><span>'
+        f'{sum(1 for i in snap.issues.values() if j in _jurs(i))} findings, '
+        f'{sum(1 for c in snap.cards.values() if c["jurisdiction"] == j and is_verified(c))} clauses read</span></a>' for j in T.ORDER)
     body = hero(
-        "Jurisdictions & placeholders", f"{len(TIER1_CODES)} Tier-1 jurisdictions, {len(snap.placeholders)} community placeholders",
+        "Countries", f"{len(TIER1_CODES)} places covered, {len(snap.placeholders)} waiting for a contributor",
         "Tier-1 jurisdictions are worked on now. Every other country is a placeholder: a stub an outside contributor "
         "can fill through a pull request, using only openly readable official texts (see <code>CONTRIBUTING.md</code>).",
         "Context values on this page are orientation only; any number used in a finding is cited from a clause card.")
-    body += f"""<section><h2>Tier-1</h2><table class="data juris"><thead><tr><th>Code</th><th>Jurisdiction</th><th>Grid</th>
-<th>Disciplines (V = verified cards, u = unverified)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></section>
+    body += f"""<section><h2>Open a country</h2><div class="countries">{links}</div></section>
+<section><h2>Coverage by discipline</h2><div class="scroll"><table class="data juris"><thead><tr><th>Code</th><th>Jurisdiction</th><th>Grid</th>
+<th>Disciplines (V = verified cards, u = unverified)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
 {india_cpheeo_section(snap)}
 <section><h2>Community placeholders</h2><div class="ph-grid">{ph}</div></section>"""
-    return page(request, "Jurisdictions", "jurisdictions", body)
+    return page(request, "Countries", "jurisdictions", body)
 
 
 # ------------------------------------------------------------------------------------------------ API, static
@@ -1101,9 +883,11 @@ def status():
                          "branches": data.branches()})
 
 
-@app.get("/static/styles.css")
-def styles():
-    return FileResponse(STATIC / "styles.css", media_type="text/css")
+@app.get("/static/{name:path}")
+def static_file(name: str):
+    if name not in STATIC_FILES:  # fixed list, so no path from the request reaches the file system
+        return JSONResponse({"error": "not found"}, status_code=404)
+    return FileResponse(STATIC / name, media_type=STATIC_FILES[name])
 
 
 __all__ = ["app", "base_href", "parse_input"]

@@ -1,0 +1,34 @@
+id: ES-ISSUE-0030
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+archetype: workplace_noise
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - US
+  fails_in:
+  - AU
+  - CA
+  - EU
+  - UK
+quantitative_delta: 100 dBA for 2 hours averages 90.0 dBA under the US 5 dB rule and 94.0 dBA under the 3 dB rule.
+  The limits are 90 (US), 87 (Canada, EU, UK) and 85 dBA (Australia).
+cards:
+- US-29CFR1910-95-G16
+- CA-COHSR-7.4
+- EU-DIR-2003-10-3
+- UK-CNWR-2005-4
+- AU-QLD-WHSR-2011-56
+verifiable_claims:
+- Each limit is read from the cited clause
+- The 5 dB rule reproduces every row of Table G-16
+- The 3 dB rule reproduces the Canadian schedule to its printed rounding
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Hearing risk at any exposure
+neutral_summary: Two hours beside a 100 dBA machine without protection is exactly at the US limit. The same exposure
+  is 7 dB over the limit in Canada, the EU and the UK and 9 dB over in Australia, because time and level are traded
+  differently.
+state: agent_verified

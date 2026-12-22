@@ -1,0 +1,33 @@
+id: ES-ISSUE-0016
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_fluoride
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - CA
+  - EU
+  - IN
+  - UK
+  - US
+  fails_in:
+  - JP
+quantitative_delta: Japan limits fluoride to 0.8 mg/L; the next value is 1.5 mg/L. A 1.2 mg/L sample is 0.4 mg/L over
+  the first and 0.3 mg/L under the second.
+cards:
+- CA-GCDWQ-FLUORIDE
+- EU-DWD-2020-AI-B-FLUORIDE
+- IN-CPHEEO-2024-A-T7.5x
+- JP-WQS-2003-T12-FLUORIDE
+- UK-WSWQR-2016-S1-FLUORIDE
+- US-40CFR141-141.62b1
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- In India 1.0 to 1.5 mg/L is tolerated only where no alternative source exists
+neutral_summary: Tap water with 1.2 mg/L of fluoride exceeds the 0.8 mg/L limit of Japan and meets the limits of the
+  other five jurisdictions.
+state: agent_verified

@@ -1,0 +1,41 @@
+id: EU-DWD-2020-AI-B-ARSENIC
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: EU
+archetypes:
+- drinking_water_arsenic
+source:
+  source_id: EU-DWD-2020-2184
+  clause: Annex I, Part B, Arsenic
+  pinpoint_quote: Arsenic | 10 | μg/l
+kind: limit
+summary: Arsenic at most 10 µg/L.
+applicability: European Union; water intended for human consumption
+inputs:
+- name: arsenic
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: arsenic
+  op: <=
+  value: 10
+  unit: µg/L
+  label: arsenic
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 10 µg/L
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Official Journal text from the EU Publications Office (hashed), Annex I Part B row read directly
+status: tested

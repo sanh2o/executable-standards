@@ -1,0 +1,50 @@
+id: UK-ADK-2013-D2.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: UK
+archetypes:
+- access_ramp
+source:
+  source_id: UK-ADK-2013
+  clause: Approved Document K, 2.3 and Diagram 2.1
+  pinpoint_quote: it is acceptable to interpolate between the maximum gradients i.e. 1:14 for 4m going or 1:19 for
+    9m going
+kind: limit
+summary: 'The steepest gradient depends on the going: 1:12 up to 2 m, 1:15 at 5 m, 1:20 at 10 m, interpolated between.'
+applicability: England; statutory guidance for ramps that are part of a building
+inputs:
+- name: rise
+  unit: mm
+- name: going
+  unit: m
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: adk_run_ratio
+  op: '>='
+  value: 1
+  unit: dimensionless
+  label: gentle enough for its length
+- param: going
+  op: <=
+  value: 10
+  unit: m
+  label: longest going shown
+implementation: disciplines/life_safety_building/access_ramp.py::RAMP
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- 'Diagram 2.1: 1:12 at 2 m, 1:15 at 5 m, 1:20 at 10 m'
+- 'Interpolation note: 1:14 for 4 m, 1:19 for 9 m'
+non_verifiable_boundaries:
+- External approach ramps are in Approved Document M
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Approved Document K PDF (hashed), Diagram 2.1 and note read directly
+status: tested

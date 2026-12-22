@@ -1,0 +1,50 @@
+id: JP-BFO-19-RAMP
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: JP
+archetypes:
+- access_ramp
+source:
+  source_id: JP-BARRIERFREE-2006
+  clause: Art. 19(2)(iv) ramps on the accessible route
+  pinpoint_quote: 勾配は、十二分の一を超えないこと。
+kind: limit
+summary: Accessible-route ramps no steeper than 1/12 (1/8 for a rise of 160 mm or less), with a landing for every
+  750 mm of rise.
+applicability: Japan; accessible routes in special specified buildings, rise above 160 mm
+inputs:
+- name: rise
+  unit: mm
+- name: going
+  unit: m
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: run_per_rise
+  op: '>='
+  value: 12
+  unit: dimensionless
+  label: no steeper than 1:12
+- param: rise
+  op: <=
+  value: 750
+  unit: mm
+  label: rise between landings
+implementation: disciplines/life_safety_building/access_ramp.py::RAMP
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- Gradient at most 1/12
+- At most 1/8 where the height is 16 cm or less (outside this card)
+- Landing within every 75 cm of rise
+non_verifiable_boundaries:
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: e-Gov law data for Cabinet Order 379 of 2006 (hashed), item read directly in Japanese
+status: tested

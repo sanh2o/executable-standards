@@ -1,0 +1,41 @@
+id: AU-NCC-2022-H10.3.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: AU
+archetypes:
+- bedroom_ceiling
+source:
+  source_id: AU-NCC-2022-HP-10-3
+  clause: Housing Provisions 10.3.1
+  pinpoint_quote: in a habitable room excluding a kitchen — 2.4 m
+kind: limit
+summary: Habitable rooms other than kitchens at least 2.4 m high.
+applicability: Australia; NCC Housing Provisions (houses)
+inputs:
+- name: ceiling_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: ceiling_height
+  op: '>='
+  value: 2400
+  unit: mm
+  label: habitable room
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '10.3.1: 2.4 m'
+non_verifiable_boundaries:
+- Attic rooms and sloping ceilings have other values
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: ncc.abcb.gov.au page fetched 2026-12-22 (hashed), clause read directly
+status: tested

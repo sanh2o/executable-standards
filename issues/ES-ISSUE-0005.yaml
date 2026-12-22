@@ -1,0 +1,32 @@
+id: ES-ISSUE-0005
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: access_ramp
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - CA
+  - IN
+  - JP
+  - US
+  fails_in:
+  - UK
+quantitative_delta: For a 500 mm rise, a 1 in 12 ramp is 6 m long. Diagram 2.1 of Approved Document K asks for 1 in
+  16 at that length, and for a 10 m going at this rise. The difference is 4 m of ramp.
+cards:
+- US-ADA-2010-405
+- CA-NBC-2020-3.8.3.5
+- IN-MBBL-2016-8.4.1
+- JP-BFO-19-RAMP
+- UK-ADK-2013-D2.1
+verifiable_claims:
+- Each limit is read from the cited clause
+- Interpolation reproduces the two values printed in the Diagram 2.1 note
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Effort needed by any particular wheelchair user
+neutral_summary: A single 6 m ramp rising 500 mm at 1 in 12 meets the US, Canadian, Indian and Japanese texts. English
+  guidance asks for a gentler gradient as a ramp gets longer, so the same rise needs a 10 m going.
+state: agent_verified

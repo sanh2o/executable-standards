@@ -1,0 +1,41 @@
+id: AU-NCC-2022-H11.3.4
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: AU
+archetypes:
+- balcony_guard
+source:
+  source_id: AU-NCC-2022-HP-11-3
+  clause: Housing Provisions 11.3.4(2)
+  pinpoint_quote: 1 m above the floor of any landing, corridor, hallway, balcony, deck, verandah
+kind: limit
+summary: Barriers at balconies, decks and similar floors at least 1 m high.
+applicability: Australia; NCC Housing Provisions (houses)
+inputs:
+- name: guard_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: guard_height
+  op: '>='
+  value: 1000
+  unit: mm
+  label: barrier height
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '11.3.4(2): 1 m at balconies'
+non_verifiable_boundaries:
+- Apartment buildings are covered by NCC Volume One, not read here
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: ncc.abcb.gov.au page fetched 2026-12-22 (hashed), clause read directly
+status: tested

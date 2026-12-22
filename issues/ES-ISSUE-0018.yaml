@@ -1,0 +1,25 @@
+id: ES-ISSUE-0018
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_arsenic
+bucket: UGLY
+bucket_code: deterministic_defect
+jurisdictions:
+- IN
+quantitative_delta: 'The same manual prints two permissible arsenic values where no alternative source exists: Table
+  7.6 gives no relaxation above 0.01 mg/L, and the annexed copy of IS 10500:2012 Table 3 gives 0.05 mg/L, five times
+  higher.'
+cards:
+- IN-CPHEEO-2024-A-T7.6x
+- IN-CPHEEO-2024-A-ANN-IS10500-T3-ARSENIC
+verifiable_claims:
+- Both rows are read in CPHEEO 2024 Part A
+- Table 7.6 itself records the change from 0.05 to no relaxation
+non_verifiable_boundaries:
+- Which page a given user of the manual consults
+neutral_summary: Table 7.6 of the CPHEEO 2024 manual sets arsenic at 0.01 mg/L with no relaxation and notes that 0.05
+  mg/L was withdrawn. The annexed copy of IS 10500:2012 in the same manual still prints 0.05 mg/L.
+state: agent_verified
+defect_type: superseded_reference
+reproducer: tests/issues/test_es_issue_0018.py

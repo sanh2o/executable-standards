@@ -1,0 +1,50 @@
+id: US-23CFR658-17bc
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: US
+archetypes:
+- truck_weight
+source:
+  source_id: US-23CFR658-17
+  clause: 23 CFR 658.17(b) and (c)
+  pinpoint_quote: The maximum gross vehicle weight shall be 80,000 pounds
+kind: limit
+summary: 'Interstate limits: 80,000 lb gross and 20,000 lb on any one axle, or less where the bridge formula says
+  so.'
+applicability: United States; Interstate System
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: gross_weight
+  op: <=
+  value: 80000
+  unit: pound
+  label: gross vehicle weight
+- param: drive_axle
+  op: <=
+  value: 20000
+  unit: pound
+  label: single axle
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- '658.17(b): 80,000 lb'
+- '658.17(c): 20,000 lb'
+non_verifiable_boundaries:
+- The bridge formula can set a lower gross limit for a short truck
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: eCFR section 658.17 fetched 2026-12-22 (hashed), read directly
+status: tested

@@ -1,0 +1,42 @@
+id: IN-MBBL-2016-4.3.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- bedroom_ceiling
+source:
+  source_id: IN-MBBL-2016
+  clause: '4.3.1 Habitable rooms: height'
+  pinpoint_quote: The height of all rooms for human habitation shall not be less than 2.75 m
+kind: limit
+summary: Habitable rooms at least 2.75 m from floor to ceiling. Air-conditioned rooms may be 2.4 m.
+applicability: India; model bye-laws, rooms without air-conditioning
+inputs:
+- name: ceiling_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: ceiling_height
+  op: '>='
+  value: 2750
+  unit: mm
+  label: habitable room, not air-conditioned
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '4.3.1: 2.75 m'
+- '4.3.1: 2.4 m where the room is air-conditioned'
+non_verifiable_boundaries:
+- Model text; binds where a state or city adopts it
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Model Building Bye-Laws 2016 (private hashed copy), clause read directly
+status: tested

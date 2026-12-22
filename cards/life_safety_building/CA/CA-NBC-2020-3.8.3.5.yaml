@@ -1,0 +1,49 @@
+id: CA-NBC-2020-3.8.3.5
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: CA
+archetypes:
+- access_ramp
+source:
+  source_id: CA-NRC-NBC-2020
+  clause: Division B, 3.8.3.5.(1)(b) and (d)
+  pinpoint_quote: have a uniform slope along its length not more than 1 in 12
+kind: limit
+summary: Barrier-free ramps no steeper than 1 in 12, with a level area at intervals of at most 9 m.
+applicability: Canada; barrier-free path of travel, where the code is adopted
+inputs:
+- name: rise
+  unit: mm
+- name: going
+  unit: m
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: run_per_rise
+  op: '>='
+  value: 12
+  unit: dimensionless
+  label: no steeper than 1:12
+- param: going
+  op: <=
+  value: 9
+  unit: m
+  label: length between level areas
+implementation: disciplines/life_safety_building/access_ramp.py::RAMP
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '3.8.3.5.(1)(b): 1 in 12'
+- '3.8.3.5.(1)(d): level area at intervals not more than 9 m'
+non_verifiable_boundaries:
+- Length along the slope is treated as equal to the going (under 0.4 % apart at 1 in 12)
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: National Building Code of Canada 2020 (private hashed copy), article read directly
+status: tested

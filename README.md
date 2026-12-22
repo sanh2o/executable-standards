@@ -6,7 +6,7 @@
 official manuals into `pint` unit-checked Python, YAML clause cards and deterministic `pytest`/`hypothesis`
 tests, then evaluates **the same physical design** against every jurisdiction's rules.
 
-- **Public edition (static, no JavaScript):** https://sanh2o.github.io/executable-standards/
+- **Public edition (static):** https://sanh2o.github.io/executable-standards/
 - **Findings report:** [`docs/G1_FINDINGS.md`](docs/G1_FINDINGS.md) (generated from the cards and issue records)
 - **Sources:** [`SOURCES.md`](SOURCES.md) (official URLs, access results, SHA-256 of each copy read)
 
@@ -25,11 +25,17 @@ evaluated. Anything else shows as `UNCLASSIFIED`.
 
 ## Status
 
-Pilot of three archetypes in three disciplines across the Tier-1 jurisdictions US, CA, IN, UK, EU, JP and AU:
-a residential private stair (`life_safety_building`), nitrate in drinking water (`civil_water`) and the
-low-voltage supply band (`electrical_grid`). 23 clause cards (17 read in the
-primary text; the rest are marked unverified, shown for orientation and never used in a finding) and
-12 findings: 2 GOOD, 3 BAD, 1 UGLY, 6 POLICY_CHOICE. Other countries are
+Thirteen topics in five disciplines across the Tier-1 jurisdictions US, CA, IN, UK, EU, JP and AU:
+
+- `life_safety_building`: private stair, wheelchair ramp, accessible door, balcony guard, bedroom ceiling
+- `civil_water`: lead, arsenic, fluoride, nitrate and PFOS in drinking water
+- `mechanical_thermal`: noise at work
+- `structural_loads`: truck weight
+- `electrical_grid`: low-voltage supply band
+
+78 clause cards (74 read in the primary text; the other 4 are marked unverified and shown for orientation) and
+28 findings: 2 GOOD, 5 BAD, 2 UGLY, 19 POLICY_CHOICE. [`docs/ideas.yaml`](docs/ideas.yaml) lists 57 questions
+that could come next; none of them has been checked yet. Other countries are
 community placeholders in `jurisdictions/placeholders/`, open for pull requests (see `CONTRIBUTING.md`).
 
 ## First working version

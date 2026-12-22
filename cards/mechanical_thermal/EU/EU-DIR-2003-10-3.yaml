@@ -1,0 +1,46 @@
+id: EU-DIR-2003-10-3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+jurisdiction: EU
+archetypes:
+- workplace_noise
+source:
+  source_id: EU-DIR-2003-10
+  clause: Article 3(1)
+  pinpoint_quote: 'exposure limit values: LEX,8h = 87 dB(A)'
+kind: limit
+summary: Exposure limit value 87 dBA averaged over 8 hours, after allowing for hearing protection. Action starts at
+  80 and 85 dBA.
+applicability: European Union; workplaces
+inputs:
+- name: level
+  unit: dBA
+- name: duration
+  unit: hour
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lex_8h_3db
+  op: <=
+  value: 87
+  unit: dBA
+  label: exposure limit value, no protectors worn
+implementation: disciplines/mechanical_thermal/workplace_noise.py::run
+tests:
+- tests/mechanical_thermal/test_workplace_noise.py
+verifiable_claims:
+- 'Art. 3(1)(a): 87 dB(A)'
+- 'Art. 3(1)(b): upper action value 85 dB(A)'
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Hearing protectors count toward the limit; this comparison assumes none
+- Hearing risk at any exposure
+- Reasons the value was chosen (not stated in the clause)
+- Conditions in any real workplace
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: EU Publications Office text fetched 2026-12-22 (hashed), read directly
+status: tested

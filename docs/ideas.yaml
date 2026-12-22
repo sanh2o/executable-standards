@@ -1,0 +1,384 @@
+# Topics that could be built next. Nothing here has been checked against a primary text: a question, what would be
+# compared, and which registered sources are likely to cover it. ready = three or more likely sources are already in
+# config/sources.yaml; look = texts still to be found; blocked = at least some of the texts are sold.
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+ideas:
+- group: At home
+  question: How high should a stair handrail be?
+  compare: Lowest and highest handrail on the same stair.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+- group: At home
+  question: Could a small child slip through this railing?
+  compare: Largest gap allowed between railing bars.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+- group: At home
+  question: How much headroom does a stair need?
+  compare: Clear height above the steps.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+- group: At home
+  question: How many steps before a landing is needed?
+  compare: Longest flight without a rest.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+  - JP-BSL-ORDER-1950
+- group: At home
+  question: How wide is a home stair?
+  compare: Clear width between walls or rails.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+  - JP-BSL-ORDER-1950
+- group: At home
+  question: Can this bedroom window be a way out in a fire?
+  compare: Smallest opening and highest sill.
+  status: look
+- group: At home
+  question: How big is the smallest legal bedroom?
+  compare: Floor area and shortest side.
+  status: ready
+  sources:
+  - US-24CFR3280
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+- group: At home
+  question: How much window does a room need?
+  compare: Glass area as a share of floor area.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - JP-BSL-ORDER-1950
+- group: At home
+  question: How high must a pool fence be?
+  compare: Fence height and gate latch height around a home pool.
+  status: look
+- group: At home
+  question: How hot can bath water be?
+  compare: Hottest water at the tap, against the hottest storage tank.
+  status: look
+  note: 'Two aims pull apart here: scalds at the tap and bacteria in the tank.'
+- group: At home
+  question: Where does the smoke alarm go?
+  compare: Rooms covered and distance from the ceiling corner.
+  status: look
+- group: At home
+  question: How much weight should a living-room floor carry?
+  compare: Design floor load for the same room.
+  status: look
+  sources:
+  - US-24CFR3280
+  - CA-NRC-NBC-2020
+  - JP-BSL-ORDER-1950
+  note: Three open texts read; a fourth is needed.
+- group: Getting around
+  question: Can a wheelchair turn in this toilet?
+  compare: Turning circle or room size.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADM2-2024
+  - JP-BARRIERFREE-2006
+- group: Getting around
+  question: How wide is an accessible corridor?
+  compare: Clear width of the same hallway.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADM2-2024
+  - JP-BARRIERFREE-2006
+- group: Getting around
+  question: Is this lift car big enough for a wheelchair?
+  compare: Car width and depth.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADM2-2024
+  - JP-BARRIERFREE-2006
+- group: Getting around
+  question: How wide is an accessible parking bay?
+  compare: Bay width with its side aisle.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - IN-MBBL-2016
+  - JP-BARRIERFREE-2006
+- group: Getting around
+  question: How high is a reachable switch?
+  compare: Highest and lowest control from a chair.
+  status: ready
+  sources:
+  - US-DOJ-ADA-2010
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+- group: Getting around
+  question: How big are the bumps on a tactile path?
+  compare: Dome size and spacing on the same paving.
+  status: look
+- group: Getting around
+  question: How long does the green man last?
+  compare: Walking speed assumed when timing a crossing.
+  status: look
+- group: At the tap
+  question: How much copper can a tap give?
+  compare: Copper limit against the taste threshold each text uses.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How much uranium is allowed?
+  compare: A metal some texts list and others leave out.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How much chromium is allowed?
+  compare: Total chromium, against the form some texts single out.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How much of the by-products of chlorine is allowed?
+  compare: Trihalomethanes, summed or listed one by one.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How much manganese is allowed?
+  compare: A staining limit in one text, a health limit in another.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How cloudy can tap water be?
+  compare: Turbidity at the tap and at the plant.
+  status: ready
+  sources:
+  - US-40CFR141
+  - CA-HC-GCDWQ
+  - EU-DWD-2020-2184
+  - UK-WSWQR-2016
+  - JP-MHLW-WQS-2003
+  - IN-CPHEEO-WS-2024-A
+- group: At the tap
+  question: How much chlorine must be left at the tap?
+  compare: Lowest and highest residual.
+  status: look
+- group: At the tap
+  question: Can rainwater be used to flush toilets?
+  compare: Quality asked for reused water indoors.
+  status: look
+- group: At the tap
+  question: Is this beach clean enough to swim at?
+  compare: Bacteria count for bathing water.
+  status: look
+- group: In the air
+  question: Is the air outside unhealthy today?
+  compare: Daily fine-particle limit for the same air.
+  status: look
+- group: In the air
+  question: How much nitrogen dioxide is allowed by a road?
+  compare: Hourly and yearly limits.
+  status: look
+- group: In the air
+  question: How much radon is allowed at home?
+  compare: Level at which a home must act.
+  status: look
+- group: In the air
+  question: How stuffy can a classroom get?
+  compare: Carbon dioxide or fresh air per pupil.
+  status: look
+- group: At work
+  question: When must hearing protection be handed out?
+  compare: First action level, below the limit already built.
+  status: ready
+  sources:
+  - US-29CFR1910-95
+  - UK-CNWR-2005
+  - EU-DIR-2003-10
+  - CA-COHSR-SOR-86-304
+- group: At work
+  question: How hot is too hot to work?
+  compare: Heat index or temperature that triggers rest.
+  status: look
+- group: At work
+  question: How much silica dust is allowed?
+  compare: Eight-hour average for the same dust.
+  status: look
+- group: At work
+  question: How heavy a box can one person lift?
+  compare: Weight guide for the same lift.
+  status: look
+- group: At work
+  question: From what height is fall protection needed?
+  compare: Height at which a guard or harness is required.
+  status: look
+- group: At work
+  question: How bright must a desk be?
+  compare: Light level on the same task.
+  status: blocked
+  note: Several lighting standards are sold.
+- group: On the road
+  question: How long can this truck be?
+  compare: Longest tractor and semi-trailer.
+  status: ready
+  sources:
+  - US-23CFR658-17
+  - CA-COMT-MOU-2026
+  - EU-DIR-96-53
+  - JP-VEHRESTR-1961
+  - AU-HVNL-MDL
+- group: On the road
+  question: How tall can this truck be?
+  compare: Height limit before a permit.
+  status: ready
+  sources:
+  - US-23CFR658-17
+  - CA-COMT-MOU-2026
+  - EU-DIR-96-53
+  - JP-VEHRESTR-1961
+  - AU-HVNL-MDL
+- group: On the road
+  question: How wide can this truck be?
+  compare: Width with and without mirrors.
+  status: ready
+  sources:
+  - US-23CFR658-17
+  - CA-COMT-MOU-2026
+  - EU-DIR-96-53
+  - JP-VEHRESTR-1961
+  - AU-HVNL-MDL
+- group: On the road
+  question: How much can a pair of axles carry?
+  compare: Tandem limit by spacing.
+  status: ready
+  sources:
+  - US-23CFR658-17
+  - CA-COMT-MOU-2026
+  - EU-DIR-96-53
+  - JP-VEHRESTR-1961
+  - AU-HVNL-MDL
+- group: On the road
+  question: How far must drivers see on a bend?
+  compare: Stopping distance at one design speed.
+  status: look
+- group: On the road
+  question: How high is a speed bump?
+  compare: Height and length of the same hump.
+  status: look
+- group: On the road
+  question: How worn can a tyre be?
+  compare: Least tread depth.
+  status: look
+- group: On the road
+  question: How long can a driver go without a break?
+  compare: Hours at the wheel.
+  status: look
+- group: At the socket
+  question: How far may mains frequency drift?
+  compare: Normal band around 50 or 60 Hz.
+  status: blocked
+  note: The texts define “normal” differently, so a like-for-like rule is needed first.
+- group: At the socket
+  question: How fast must a safety switch trip?
+  compare: Leakage current and time for the same shock.
+  status: blocked
+  note: The wiring rules are mostly sold.
+- group: At the socket
+  question: How close can a socket be to a bath?
+  compare: Distance in the same bathroom.
+  status: blocked
+  note: The wiring rules are mostly sold.
+- group: At the socket
+  question: How low may a power line hang over a road?
+  compare: Clearance for the same voltage.
+  status: look
+  sources:
+  - UK-ESQCR-2002
+- group: At the socket
+  question: When must rooftop solar switch itself off?
+  compare: Voltage at which an inverter disconnects.
+  status: look
+- group: When things go wrong
+  question: How far apart are fire exits?
+  compare: Longest walk to a way out of the same office.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+  - JP-BSL-ORDER-1950
+- group: When things go wrong
+  question: How wide are the stairs out of a cinema?
+  compare: Width per person leaving.
+  status: ready
+  sources:
+  - CA-NRC-NBC-2020
+  - IN-MBBL-2016
+  - UK-ADK-2013
+- group: When things go wrong
+  question: How strong a wind should a roof face?
+  compare: Design wind for one site, with different averaging times.
+  status: look
+- group: When things go wrong
+  question: How much rain should a street drain handle?
+  compare: Storm size used for the same street.
+  status: look
+- group: When things go wrong
+  question: How strong an earthquake is designed for?
+  compare: Return period behind the design shaking.
+  status: blocked
+  note: Several national hazard texts are sold.
+- group: When things go wrong
+  question: How far is a propane tank from a house?
+  compare: Separation for the same tank.
+  status: look

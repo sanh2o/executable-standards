@@ -24,6 +24,9 @@ ureg.define("capita = [population]")
 ureg.define("LPCD = liter / capita / day")
 ureg.define("MLD = 1e6 * liter / day")
 ureg.define("cumec = meter ** 3 / second")
+# A-weighted sound level. pint's own decibel is a logarithmic unit with offset arithmetic; levels here are plain
+# numbers on the dBA scale, and disciplines/mechanical_thermal does the logarithms explicitly.
+ureg.define("dBA = [a_weighted_level]")
 
 DIM_DIMENSIONLESS = ureg.dimensionless.dimensionality
 DIM_LENGTH = ureg.meter.dimensionality
@@ -42,6 +45,8 @@ DIM_TEMPERATURE = ureg.kelvin.dimensionality
 DIM_PRESSURE = ureg.pascal.dimensionality
 DIM_U_VALUE = (ureg.watt / ureg.meter**2 / ureg.kelvin).dimensionality
 DIM_PER_CAPITA_DEMAND = ureg.LPCD.dimensionality
+DIM_MASS = ureg.kilogram.dimensionality
+DIM_SOUND_LEVEL = ureg.dBA.dimensionality
 
 DIMENSIONS: dict[str, Any] = {
     "dimensionless": DIM_DIMENSIONLESS,
@@ -60,6 +65,8 @@ DIMENSIONS: dict[str, Any] = {
     "pressure": DIM_PRESSURE,
     "u_value": DIM_U_VALUE,
     "per_capita_demand": DIM_PER_CAPITA_DEMAND,
+    "mass": DIM_MASS,
+    "sound_level": DIM_SOUND_LEVEL,
 }
 
 

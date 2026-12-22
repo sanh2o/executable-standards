@@ -1,6 +1,7 @@
 """Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
 
-Owner-only dashboard (G2): every view renders, carries the disclaimer, has no script, sets a strict CSP,
+Owner-only dashboard (G2): every view renders, carries the disclaimer, loads only the self-hosted script,
+sets a strict CSP,
 works under the FrontDoor prefix, and reaches the primary-text source within three clicks of the ledger.
 """
 
@@ -13,12 +14,15 @@ from fastapi.testclient import TestClient
 
 from disciplines.registry import PILOTS
 from es_core import DISCLAIMER
+from es_core._units import Q_
 from es_core.cards import load_cards, load_issues
-from explorer import charts
+from explorer import charts, data, views
+from explorer import topics as T
 from explorer.app import app, base_href, parse_input
 from explorer.server import is_loopback
 
 client = TestClient(app)
+SCRIPT = '<script src="static/live.js" defer></script>'
 ISSUES = sorted(i["id"] for i in load_issues())
 CARDS = load_cards()
 HREF = re.compile(r'href="([^"#]+)')
@@ -30,19 +34,20 @@ def get(path: str, status: int = 200):
     return r
 
 
-PAGES = ["/", "/ops", "/compare", "/issues", "/jurisdictions"] + [f"/compare?a={a}" for a in PILOTS] + \
+PAGES = ["/", "/ops", "/compare", "/issues", "/jurisdictions", "/ideas"] + [f"/countries/{j}" for j in T.ORDER] + [f"/compare?a={a}" for a in PILOTS] + \
         [f"/compare?a={a}&s={s.key}" for a, p in PILOTS.items() for s in p.scenarios] + \
         [f"/issues/{i}" for i in ISSUES]
 
 
 @pytest.mark.parametrize("path", PAGES)
-def test_page_renders_with_disclaimer_no_script_and_csp(path):
+def test_page_renders_with_disclaimer_one_script_and_csp(path):
     r = get(path)
     assert DISCLAIMER in r.text
-    assert "<script" not in r.text.lower()
+    assert r.text.count(SCRIPT) == 1 and "<script" not in r.text.replace(SCRIPT, "").lower()
+    assert not re.search(r"\son[a-z]+=", r.text)  # no inline event handler
     assert " style=" not in r.text and "<style" not in r.text  # CSP has no 'unsafe-inline'
     csp = r.headers["content-security-policy"]
-    assert "default-src 'none'" in csp and "script-src" not in csp
+    assert "default-src 'none'" in csp and "script-src 'self';" in csp and "unsafe" not in csp
     assert r.headers["x-content-type-options"] == "nosniff"
 
 
@@ -75,18 +80,17 @@ def test_base_href_for_prefix_and_depth():
 
 def test_links_are_relative():
     """No absolute-path link: behind FrontDoor the app lives under /exec-standards/."""
-    for path in ["/", "/ops", "/compare", "/issues", "/jurisdictions", f"/issues/{ISSUES[0]}"]:
+    for path in ["/", "/ops", "/compare", "/issues", "/jurisdictions", "/ideas", "/countries/IN", f"/issues/{ISSUES[0]}"]:
         for href in HREF.findall(get(path).text):
             assert not href.startswith("/"), (path, href)
 
 
 def test_executive_summary_and_ops_and_india_pack():
     home = get("/").text
-    assert "Official engineering standards from 7 jurisdictions" in home
-    assert "PASSES in" in home and "FAILS in" in home
-    assert "Test this scenario in Comparator" in home
-    assert "Read primary clause" in home
-    assert "At-a-glance standards × jurisdictions matrix" in home
+    assert "Same design, seven rulebooks" in home
+    for t in T.TOPICS.values():
+        assert t.question in home and t.short in home
+    assert "Every limit side by side" in home and "Designs that pass everywhere" in home
     assert "CPHEEO 2024 Water Supply" in home
     assert 'href="ops"' in home
 
@@ -193,3 +197,73 @@ def test_default_stair_pairs_link_the_right_record():
     text = get("/compare?a=residential_private_stair&s=jp-steep").text
     row = re.search(r"JP → CA</td>.*?</tr>", text, re.S).group(0)
     assert "ES-ISSUE-0003" in row
+
+
+def test_every_archetype_has_a_topic_and_a_named_reason_for_each_gap():
+    assert set(T.TOPICS) == set(PILOTS)
+    for t in T.TOPICS.values():
+        comp = PILOTS[t.id].module.run(cards=CARDS)
+        assert {s.param for s in t.sliders} == set(comp.archetype.dims)
+        assert set(t.gaps) == set(T.ORDER) - set(comp.verdicts), t.id
+        assert all(n in t.names or n in comp.archetype.dims for n in charts.bounded_params(comp)), t.id
+
+
+def test_plain_number_verdicts_match_the_comparator():
+    snap = data.load()
+    for a, p in PILOTS.items():
+        for s in p.scenarios:
+            comp = p.module.run(s.overrides, cards=snap.cards)
+            sp = T.spec(T.TOPICS[a], comp, snap.issues)
+            got = T.evaluate(sp, T.derive(T.TOPICS[a], sp["values"]))
+            assert {j: v["ok"] for j, v in got.items()} == {j: v.passes for j, v in comp.verdicts.items()}, (a, s.key)
+
+
+def test_designs_listed_as_passing_everywhere_do():
+    for t in T.TOPICS.values():
+        if t.everywhere is None:
+            continue
+        comp = PILOTS[t.id].module.run(t.everywhere, cards=CARDS)
+        assert all(v.passes for v in comp.verdicts.values()), t.id
+    lv = PILOTS["lv_supply_voltage"].module
+    for hz in (50, 60):
+        v = lv.run({"voltage_pu": Q_(1.0, ""), "system_frequency": Q_(hz, "Hz")}, cards=CARDS).verdicts
+        assert not all(x.passes for x in v.values() if x.verified)
+
+
+def test_headline_limits_sit_on_the_comparator_boundary():
+    """Just inside the figure shown the headline bound holds; just outside it does not."""
+    snap = data.load()
+    lim = T.headline_limits(snap)
+    assert T.num(lim[("drinking_water_nitrate", 0)]["US"].value) == "44.27"
+    assert T.num(lim[("access_ramp", 0)]["UK"].value) == "10"
+    for (tid, i), row in lim.items():
+        t = T.TOPICS[tid]
+        hl = t.headlines[i]
+        arch = PILOTS[tid].archetype
+        for j, x in row.items():
+            for factor, inside in ((1 - 1e-5, hl.side == "max"), (1 + 1e-5, hl.side == "min")):
+                q = Q_(x.value * factor, arch.parameters[hl.param].units)
+                v = PILOTS[tid].module.run({**t.ref, hl.param: q}, cards=snap.cards).verdicts[j]
+                bad = [c for c in v.failing if c.bound.card_id == x.card_id
+                       and (c.bound.op == "<=") == (hl.side == "max" and tid != "access_ramp")]
+                assert (not bad) is inside, (tid, hl.param, j, factor)
+
+
+def test_ideas_are_well_formed_and_cite_registered_sources():
+    snap = data.load()
+    ideas = views.load_ideas()
+    built = {t.question for t in T.TOPICS.values()}
+    assert len({i["question"] for i in ideas}) == len(ideas) >= 40
+    for i in ideas:
+        assert i["status"] in views.IDEA_STATUS and i["question"] not in built
+        srcs = i.get("sources") or []
+        assert set(srcs) <= set(snap.sources), i["question"]
+        assert i["status"] != "ready" or len(srcs) >= 3, i["question"]
+
+
+def test_country_pages_and_static_allowlist():
+    assert "strictest" in get("/countries/IN").text
+    get("/countries/XX", 404)
+    get("/static/../app.py", 404)
+    get("/static/fonts/..%2f..%2fapp.py", 404)
+    assert get("/static/live.js").headers["content-type"].startswith("text/javascript")

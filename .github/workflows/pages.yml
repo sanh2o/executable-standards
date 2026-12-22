@@ -1,5 +1,5 @@
 # Research, education, and cross-code comparison tool. Not for engineering design.
-# Builds the static, script-free public edition of the dashboard from source and deploys it to GitHub Pages.
+# Builds the static public edition (one self-hosted script) of the dashboard from source and deploys it to GitHub Pages.
 name: pages
 on:
   push:

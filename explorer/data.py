@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from es_core import PILOT_DISCIPLINES
+from es_core import ACTIVE_DISCIPLINES
 from es_core.cards import ROOT, is_verified, load_cards, load_issues
 from es_core.schema import TIER1_CODES
 
@@ -121,7 +121,7 @@ def _load(root: Path) -> Snapshot:
 def coverage(snap: Snapshot) -> dict[str, dict[str, dict[str, int]]]:
     """discipline -> jurisdiction -> {"verified": n, "unverified": n} over cards used by an archetype."""
     out: dict[str, dict[str, dict[str, int]]] = {d: {j: {"verified": 0, "unverified": 0} for j in TIER1_CODES}
-                                                 for d in PILOT_DISCIPLINES}
+                                                 for d in ACTIVE_DISCIPLINES}
     for c in snap.cards.values():
         if c["discipline"] in out and c["jurisdiction"] in out[c["discipline"]] and c.get("archetypes"):
             out[c["discipline"]][c["jurisdiction"]]["verified" if is_verified(c) else "unverified"] += 1

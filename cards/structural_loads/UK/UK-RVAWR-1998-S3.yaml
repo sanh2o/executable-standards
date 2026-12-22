@@ -1,0 +1,42 @@
+id: UK-RVAWR-1998-S3
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: UK
+archetypes:
+- truck_weight
+source:
+  source_id: UK-RVAWR-1998-S3
+  clause: Schedule 3, Table 5 item 1
+  pinpoint_quote: 1. | Single driving axle | 11500
+kind: limit
+summary: 11,500 kg on a single driving axle.
+applicability: Great Britain; roads
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: drive_axle
+  op: <=
+  value: 11.5
+  unit: tonne
+  label: single driving axle
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- 'Table 5 item 1: 11 500 kg'
+non_verifiable_boundaries:
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: legislation.gov.uk Schedule 3 fetched 2026-12-22 (hashed), read directly
+status: tested

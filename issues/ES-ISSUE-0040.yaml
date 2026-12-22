@@ -1,0 +1,39 @@
+id: ES-ISSUE-0040
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+archetype: truck_weight
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - EU
+  - IN
+  - UK
+  fails_in:
+  - AU
+  - CA
+  - JP
+  - US
+quantitative_delta: 'Gross limit for the same five-axle truck: India 46 t, EU and UK 40 t, US 36.29 t (80,000 lb),
+  Canada 36.1 t, Australia and Japan 36 t. Drive axle: 11.5 t in the EU, UK and India; 10 t in Japan; 9.1 t in Canada;
+  9.07 t in the US; 9 t in Australia.'
+cards:
+- EU-DIR-96-53-AI
+- UK-RVAWR-1998-S2S3
+- UK-RVAWR-1998-S3
+- IN-SO3467E-2018-1
+- US-23CFR658-17bc
+- CA-COMT-MOU-2026-C1
+- JP-VRO-3
+- AU-HVNL-MDL-S1
+verifiable_claims:
+- Each limit is read from the cited clause
+- Pound to kilogram conversion (pint-checked)
+- Axle-limit sums for India, Australia and Canada
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Permits and special routes
+neutral_summary: A five-axle truck at 40 t with 11 t on its drive axle meets the EU, UK and Indian texts. It is over
+  both the gross and the axle limits in the US, Canada, Japan and Australia.
+state: agent_verified

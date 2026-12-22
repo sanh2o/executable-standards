@@ -121,5 +121,5 @@ def test_cards_all_list_the_disclaimer_and_verification():
     for c in CARDS.values():
         if c["discipline"] == "life_safety_building":
             assert c["verification"]["status"] in {"verified_primary_text", "unverified"}
-            if c["jurisdiction"] == "US":
+            if c["jurisdiction"] == "US" and "residential_private_stair" in c["archetypes"]:
                 assert not is_verified(c)

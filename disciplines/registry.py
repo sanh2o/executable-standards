@@ -1,6 +1,6 @@
 """Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
 
-The pilot archetypes and their named scenarios, shared by ``scripts/findings_report.py`` and the dashboard.
+Every archetype and its named scenarios, shared by ``scripts/findings_report.py`` and the dashboard.
 
 A scenario is a set of parameter overrides that reproduces one or more issue records; the dashboard links an
 issue page to its scenario in the comparator.
@@ -14,10 +14,13 @@ from typing import Mapping
 
 import pint
 
-from disciplines.civil_water import nitrate
+from disciplines.civil_water import contaminants, nitrate
 from disciplines.electrical_grid import lv_supply
-from disciplines.life_safety_building import private_stair
+from disciplines.life_safety_building import access_ramp, private_stair, room_dimensions
+from disciplines.mechanical_thermal import workplace_noise
+from disciplines.structural_loads import truck_weight
 from es_core._units import Q_
+from es_core.topic import TopicModule
 
 
 @dataclass(frozen=True)
@@ -30,7 +33,7 @@ class Scenario:
 
 @dataclass(frozen=True)
 class Pilot:
-    module: ModuleType
+    module: ModuleType | TopicModule
     scenarios: tuple[Scenario, ...]
 
     @property
@@ -68,6 +71,49 @@ PILOTS: dict[str, Pilot] = {p.id: p for p in (
         Scenario("high", "1.08 pu (upper tolerance)", {"voltage_pu": Q_(1.08, "")}, ("ES-ISSUE-0023",)),
         Scenario("60hz", "1.00 pu, 60 Hz device", {"voltage_pu": Q_(1.0, ""), "system_frequency": Q_(60, "Hz")},
                  ("ES-ISSUE-0021",)),
+    )),
+    Pilot(contaminants.LEAD, (
+        Scenario("default", "Lead 7 µg/L", {}, ("ES-ISSUE-0014",)),
+    )),
+    Pilot(contaminants.FLUORIDE, (
+        Scenario("default", "Fluoride 1.2 mg/L", {}, ("ES-ISSUE-0016",)),
+        Scenario("us-only", "Fluoride 2 mg/L", {"fluoride": Q_(2, "mg/L")}, ("ES-ISSUE-0015",)),
+    )),
+    Pilot(contaminants.PFOS, (
+        Scenario("default", "PFOS 20 ng/L, no other PFAS", {}, ("ES-ISSUE-0017",)),
+    )),
+    Pilot(contaminants.ARSENIC, (
+        Scenario("default", "Arsenic 8 µg/L"),
+        Scenario("annex", "Arsenic 30 µg/L (between the two Indian values)", {"arsenic": Q_(30, "µg/L")},
+                 ("ES-ISSUE-0018",)),
+    )),
+    Pilot(access_ramp.RAMP, (
+        Scenario("default", "500 mm rise, 6 m run (1 in 12)", {}, ("ES-ISSUE-0005",)),
+        Scenario("ten-metre", "500 mm rise, 10 m run (1 in 20)", {"going": Q_(10, "m")}, ("ES-ISSUE-0050",)),
+        Scenario("low-rise", "400 mm rise, 9 m run", {"rise": Q_(400, "mm"), "going": Q_(9, "m")}),
+    )),
+    Pilot(room_dimensions.DOOR, (
+        Scenario("default", "800 mm clear width", {}, ("ES-ISSUE-0008",)),
+        Scenario("wide", "900 mm clear width", {"clear_width": Q_(900, "mm")}),
+    )),
+    Pilot(room_dimensions.GUARD, (
+        Scenario("default", "1000 mm guard", {}, ("ES-ISSUE-0006",)),
+        Scenario("tall", "1100 mm guard", {"guard_height": Q_(1100, "mm")}),
+    )),
+    Pilot(room_dimensions.CEILING, (
+        Scenario("default", "2400 mm ceiling", {}, ("ES-ISSUE-0007",)),
+        Scenario("seven-feet", "2110 mm ceiling (between 2.1 m and 7 ft)", {"ceiling_height": Q_(2110, "mm")},
+                 ("ES-ISSUE-0009",)),
+    )),
+    Pilot(workplace_noise.NOISE, (
+        Scenario("default", "100 dBA for 2 hours", {}, ("ES-ISSUE-0030",)),
+        Scenario("full-shift", "86 dBA for 8 hours", {"level": Q_(86, "dBA"), "duration": Q_(8, "hour")},
+                 ("ES-ISSUE-0031",)),
+    )),
+    Pilot(truck_weight.TRUCK, (
+        Scenario("default", "40 t gross, 11 t drive axle", {}, ("ES-ISSUE-0040",)),
+        Scenario("axle", "35 t gross, 9.05 t drive axle",
+                 {"gross_weight": Q_(35, "tonne"), "drive_axle": Q_(9.05, "tonne")}, ("ES-ISSUE-0041",)),
     )),
 )}
 

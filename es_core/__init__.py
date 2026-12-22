@@ -20,4 +20,7 @@ DISCIPLINES = (
 
 PILOT_DISCIPLINES = ("civil_water", "electrical_grid", "life_safety_building")
 
-__all__ = ["DISCLAIMER", "DISCIPLINES", "PILOT_DISCIPLINES"]
+# Every discipline with at least one archetype in the registry (mechanical and structural opened at Gate G4).
+ACTIVE_DISCIPLINES = DISCIPLINES
+
+__all__ = ["DISCLAIMER", "DISCIPLINES", "PILOT_DISCIPLINES", "ACTIVE_DISCIPLINES"]

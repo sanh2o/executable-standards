@@ -1,0 +1,42 @@
+id: EU-DWD-2020-AI-B-LEAD
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: EU
+archetypes:
+- drinking_water_lead
+source:
+  source_id: EU-DWD-2020-2184
+  clause: Annex I, Part B, Lead (with note)
+  pinpoint_quote: The parametric value for lead until that date shall be 10 μg/l.
+kind: limit
+summary: Lead 10 µg/L until 12 January 2036, then 5 µg/L. This card carries the value in force today.
+applicability: European Union; water intended for human consumption
+inputs:
+- name: lead
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lead
+  op: <=
+  value: 10
+  unit: µg/L
+  label: lead, until 12 Jan 2036
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 10 µg/L applies until 12 January 2036
+- 5 µg/L applies at the latest from that date
+non_verifiable_boundaries:
+- Directive; binds through national transposition
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Official Journal text from the EU Publications Office (hashed), Annex I Part B row read directly
+status: tested

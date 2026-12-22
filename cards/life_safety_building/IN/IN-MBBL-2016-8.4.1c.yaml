@@ -1,0 +1,41 @@
+id: IN-MBBL-2016-8.4.1c
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- accessible_door
+source:
+  source_id: IN-MBBL-2016
+  clause: 8.4.1(c) Exit/entrance door
+  pinpoint_quote: Minimum & clear opening of the entrance door shall be 900mm
+kind: limit
+summary: Accessible entrance doors at least 900 mm clear.
+applicability: India; model bye-laws, entrance door
+inputs:
+- name: clear_width
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: clear_width
+  op: '>='
+  value: 900
+  unit: mm
+  label: clear opening
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '8.4.1(c): 900 mm'
+non_verifiable_boundaries:
+- Model text; binds where a state or city adopts it
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Model Building Bye-Laws 2016 (private hashed copy), clause read directly
+status: tested

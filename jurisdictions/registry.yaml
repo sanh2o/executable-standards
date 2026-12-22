@@ -9,43 +9,43 @@ tier_1_active:
     context:
       grid_frequency: "60 Hz"
       how_rules_bind: "Federal regulations (eCFR) and federal design standards (ADA) bind directly; building and electrical model codes (IRC/IBC, NEC) bind only where a state or city adopts them."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: active, structural_loads: active}
   "CA":
     name: Canada
     context:
       grid_frequency: "60 Hz"
       how_rules_bind: "National model codes (NBC, NECB, CEC) bind where a province or territory adopts them; drinking-water guidelines are federal-provincial and set in law provincially."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: active, structural_loads: active}
   "IN":
     name: India
     context:
       grid_frequency: "50 Hz"
       how_rules_bind: "Central regulations (CEA, CERC) bind nationally; NBC and BIS standards bind where cited by law or bye-laws; building bye-laws are state/municipal."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: no_open_limit_found, structural_loads: active}
   "UK":
     name: United Kingdom
     context:
       grid_frequency: "50 Hz"
       how_rules_bind: "Statutory instruments bind; Approved Documents give statutory guidance for England (Scotland, Wales and Northern Ireland have their own)."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: active, structural_loads: active}
   "EU":
     name: European Union
     context:
       grid_frequency: "50 Hz"
       how_rules_bind: "Regulations bind directly; directives bind through national transposition. Building geometry is a member-state matter, so EU-level stair rules do not exist."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: member_state_only, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: member_state_only, mechanical_thermal: active, structural_loads: active}
   "JP":
     name: Japan
     context:
       grid_frequency: "50 Hz (east) / 60 Hz (west)"
       how_rules_bind: "Acts, cabinet orders and ministerial ordinances (e-Gov) bind nationally."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: no_open_limit_found, structural_loads: active}
   "AU":
     name: Australia
     context:
       grid_frequency: "50 Hz"
       how_rules_bind: "The NCC is given legal effect by each state and territory; electricity distribution codes are state-level."
-    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: later, structural_loads: later}
+    disciplines: {civil_water: pilot, electrical_grid: pilot, life_safety_building: pilot, mechanical_thermal: active, structural_loads: active}
 community_placeholders:
   "SG": {name: "Singapore", status: community_placeholder, stub: placeholders/SG.yaml}
   "NZ": {name: "New Zealand", status: community_placeholder, stub: placeholders/NZ.yaml}

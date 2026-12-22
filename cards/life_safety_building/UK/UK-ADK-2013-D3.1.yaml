@@ -1,0 +1,40 @@
+id: UK-ADK-2013-D3.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: UK
+archetypes:
+- balcony_guard
+source:
+  source_id: UK-ADK-2013
+  clause: Approved Document K, 3.2 and Diagram 3.1
+  pinpoint_quote: External balconies, including Juliette balconies and edges of roof 1100mm
+kind: limit
+summary: Guarding of external balconies and roof edges of dwellings at least 1100 mm high.
+applicability: England; statutory guidance
+inputs:
+- name: guard_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: guard_height
+  op: '>='
+  value: 1100
+  unit: mm
+  label: guarding height
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- 'Diagram 3.1: external balconies 1100 mm'
+non_verifiable_boundaries:
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Approved Document K PDF (hashed), Diagram 3.1 read directly
+status: tested

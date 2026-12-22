@@ -1,0 +1,41 @@
+id: CA-GCDWQ-ARSENIC
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: CA
+archetypes:
+- drinking_water_arsenic
+source:
+  source_id: CA-HC-GCDWQ
+  clause: 'Summary table, chemical parameters: Arsenic (2006)'
+  pinpoint_quote: Arsenic | (2006) | 0.010 | ALARA
+kind: limit
+summary: Maximum acceptable concentration of arsenic 0.010 mg/L, with levels kept as low as reasonably achievable.
+applicability: Canada; drinking-water guideline adopted by provinces
+inputs:
+- name: arsenic
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: arsenic
+  op: <=
+  value: 10
+  unit: µg/L
+  label: arsenic MAC
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- MAC 0.010 mg/L
+non_verifiable_boundaries:
+- Guidelines bind through provincial law
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Health Canada summary table (snapshot of 2026-12-17, sha256 in the register), row read directly
+status: tested

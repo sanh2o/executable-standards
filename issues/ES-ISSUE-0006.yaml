@@ -1,0 +1,31 @@
+id: ES-ISSUE-0006
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: balcony_guard
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - AU
+  - IN
+  fails_in:
+  - CA
+  - JP
+  - UK
+quantitative_delta: 'Minimum guard height: Australia and India 1000 mm, Canada 1070 mm, Japan and the UK 1100 mm.
+  India also sets a maximum of 1200 mm.'
+cards:
+- AU-NCC-2022-H11.3.4
+- IN-MBBL-2016-4.12
+- CA-NBC-2020-9.8.8.3
+- JP-BSLO-126
+- UK-ADK-2013-D3.1
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- 'Building classes differ: see applicability on each card'
+neutral_summary: A 1000 mm balcony guard meets the Australian and Indian texts and is 70 mm below the Canadian and
+  100 mm below the Japanese and English values.
+state: agent_verified

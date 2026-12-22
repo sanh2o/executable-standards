@@ -1,0 +1,34 @@
+id: ES-ISSUE-0050
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: access_ramp
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - JP
+  - UK
+  - US
+  fails_in:
+  - CA
+  - IN
+quantitative_delta: For a 500 mm rise the English going is 10 m, and Canada and India cap one run at 9 m. A single
+  run can satisfy all five texts only up to a rise of 9 m / 19 = 473.7 mm; above that a landing is needed in Canada
+  and India.
+cards:
+- UK-ADK-2013-D2.1
+- CA-NBC-2020-3.8.3.5
+- IN-MBBL-2016-8.4.1
+- JP-BFO-19-RAMP
+- US-ADA-2010-405
+verifiable_claims:
+- Each limit is read from the cited clause
+- No going between 2 m and 10 m satisfies all five texts at a 500 mm rise (swept by test)
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Ramps with intermediate landings
+neutral_summary: A 10 m ramp rising 500 mm is gentle enough for the English guidance and longer than the 9 m that
+  the Canadian and Indian texts allow without a level area. At this rise no single straight run satisfies all five
+  texts.
+state: agent_verified

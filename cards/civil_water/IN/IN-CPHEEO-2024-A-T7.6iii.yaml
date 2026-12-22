@@ -1,0 +1,40 @@
+id: IN-CPHEEO-2024-A-T7.6iii
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: IN
+archetypes:
+- drinking_water_lead
+source:
+  source_id: IN-CPHEEO-WS-2024-A
+  clause: Part A, Table 7.6 row (iii) (values of IS 10500:2012)
+  pinpoint_quote: Lead (as Pb), mg/L, Max 0.01 No relaxation
+kind: limit
+summary: Lead at most 0.01 mg/L, with no relaxation in the absence of an alternative source.
+applicability: India; drinking water
+inputs:
+- name: lead
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lead
+  op: <=
+  value: 10
+  unit: µg/L
+  label: lead, no relaxation
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Table 7.6 row (iii): 0.01 mg/L, no relaxation'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: exc-india's private text of CPHEEO 2024 Part A (hash in the register), table row read directly, read-only
+status: tested

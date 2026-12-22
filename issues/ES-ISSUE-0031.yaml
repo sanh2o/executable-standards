@@ -1,0 +1,31 @@
+id: ES-ISSUE-0031
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+archetype: workplace_noise
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - CA
+  - EU
+  - UK
+  - US
+  fails_in:
+  - AU
+quantitative_delta: A steady 86 dBA for 8 hours is 1 dB over the Australian 85 dBA standard, 1 dB under 87 dBA and
+  4 dB under the US 90 dBA.
+cards:
+- AU-QLD-WHSR-2011-56
+- CA-COHSR-7.4
+- EU-DIR-2003-10-3
+- UK-CNWR-2005-4
+- US-29CFR1910-95-G16
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- EU and UK texts require action from 80 and 85 dB(A), below their limit
+neutral_summary: An 8-hour shift at 86 dBA is above the Australian exposure standard and below the exposure limits
+  of the other four jurisdictions.
+state: agent_verified

@@ -1,0 +1,50 @@
+id: CA-COMT-MOU-2026-C1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: CA
+archetypes:
+- truck_weight
+source:
+  source_id: CA-COMT-MOU-2026
+  clause: 'Category 1: Tractor Semitrailer, Part 2 weight limits'
+  pinpoint_quote: Single Axle Maximum 9100 kg
+kind: limit
+summary: 9,100 kg on a single axle. The axle limits for this truck add to 36.1 t, below the 40 t five-axle ceiling.
+applicability: Canada; designated highways, interprovincial agreement
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: gross_weight
+  op: <=
+  value: 36.1
+  unit: tonne
+  label: 6.0 + 9.1 + 21.0 t axle limits
+- param: drive_axle
+  op: <=
+  value: 9.1
+  unit: tonne
+  label: single axle
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- Steering 6000 kg, single 9100 kg, tridem 21 000 kg at 2.4 to 3.0 m spread
+- 'Five axles: 40 000 kg'
+non_verifiable_boundaries:
+- Provinces may allow more or set seasonal limits
+- British Columbia requires tandem drive axles above 38,000 kg
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: COMT summary PDF of December 2026 (hashed), Category 1 read directly
+status: tested

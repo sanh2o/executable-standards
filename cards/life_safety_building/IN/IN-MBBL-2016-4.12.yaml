@@ -1,0 +1,46 @@
+id: IN-MBBL-2016-4.12
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- balcony_guard
+source:
+  source_id: IN-MBBL-2016
+  clause: 4.12 Parapet
+  pinpoint_quote: shall not be less than 1.0 m and not more than 1.2 m in height from the finished floor level
+kind: limit
+summary: Parapets and handrails at balconies, terraces and verandahs between 1.0 m and 1.2 m high.
+applicability: India; model bye-laws
+inputs:
+- name: guard_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: guard_height
+  op: '>='
+  value: 1000
+  unit: mm
+  label: minimum height
+- param: guard_height
+  op: <=
+  value: 1200
+  unit: mm
+  label: maximum height
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '4.12: at least 1.0 m and at most 1.2 m'
+non_verifiable_boundaries:
+- Model text; binds where a state or city adopts it
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Model Building Bye-Laws 2016 (private hashed copy), clause read directly
+status: tested

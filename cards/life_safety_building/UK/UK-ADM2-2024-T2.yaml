@@ -1,0 +1,42 @@
+id: UK-ADM2-2024-T2
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: UK
+archetypes:
+- accessible_door
+source:
+  source_id: UK-ADM2-2024
+  clause: Approved Document M Volume 2, Table 2
+  pinpoint_quote: Straight-on (without a turn or oblique approach) | 800
+kind: limit
+summary: Doors approached straight on in new buildings at least 800 mm clear. Public external doors need 1000 mm.
+applicability: England; statutory guidance, internal door, straight approach, new building
+inputs:
+- name: clear_width
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: clear_width
+  op: '>='
+  value: 800
+  unit: mm
+  label: straight-on approach
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- 'Table 2: 800 mm straight on'
+- 'Table 2: 1000 mm for external doors used by the general public'
+non_verifiable_boundaries:
+- Side approaches from a narrow route need 825 mm
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Approved Document M Volume 2 PDF fetched 2026-12-22 (hashed), Table 2 read directly
+status: tested

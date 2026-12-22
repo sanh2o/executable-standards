@@ -1,0 +1,28 @@
+id: ES-ISSUE-0009
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+archetype: bedroom_ceiling
+bucket: BAD
+bucket_code: path_dependent_unharmonized
+jurisdictions:
+  works_in:
+  - CA
+  - JP
+  fails_in:
+  - US
+quantitative_delta: Canada and Japan state 2.1 m; the US text states 7 ft = 2133.6 mm. The gap is 33.6 mm, less than
+  half of a 0.1 m rounding step.
+cards:
+- CA-NBC-2020-9.5.3.1
+- JP-BSLO-21
+- US-24CFR3280-104
+verifiable_claims:
+- Each limit is read from the cited clause
+- 7 ft = 2133.6 mm exactly
+non_verifiable_boundaries:
+- Whether either value was derived from the other
+neutral_summary: A 2110 mm ceiling meets the 2.1 m minimum of Canada and Japan and is 23.6 mm below the 7 ft minimum
+  for US manufactured homes. The gap is the size of a feet-to-metres rounding.
+state: agent_verified
+evidence_status: no_physical_basis_found_in_primary_text

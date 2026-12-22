@@ -1,0 +1,41 @@
+id: US-40CFR141-141.61
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: US
+archetypes:
+- drinking_water_pfos
+source:
+  source_id: US-40CFR141-61
+  clause: 40 CFR 141.61, PFAS table, PFOS
+  pinpoint_quote: PFOS | 0.0000040
+kind: limit
+summary: Maximum contaminant level for PFOS 0.0000040 mg/L (4.0 ng/L), set for PFOS on its own.
+applicability: United States; community and non-transient non-community water systems
+inputs:
+- name: pfos
+  unit: ng/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: pfos
+  op: <=
+  value: 4.0
+  unit: ng/L
+  label: PFOS MCL
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'PFOS row: 0.0000040 mg/L'
+non_verifiable_boundaries:
+- Compliance date is set in another section and was not read
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: eCFR section 141.61 fetched 2026-12-22 (hashed), PFOS row read directly
+status: tested

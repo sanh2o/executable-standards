@@ -8,10 +8,9 @@ archetypes:
 source:
   source_id: CA-HC-GCDWQ
   clause: 'Summary table, chemical parameters: Nitrate (2013), Nitrite (2013)'
-  pinpoint_quote: ''
+  pinpoint_quote: Nitrate (2013) | 45 as nitrate; 10 as nitrate-nitrogen
 kind: limit
 summary: MAC nitrate 45 mg/L as nitrate (10 as nitrate-nitrogen); MAC nitrite 3 mg/L as nitrite (1 as nitrite-nitrogen).
-  NOT yet read verbatim.
 applicability: Canada; drinking water guideline (provincially adopted)
 inputs:
 - name: nitrate
@@ -26,24 +25,25 @@ bounds:
   op: <=
   value: 45
   unit: mg/L
-  label: nitrate MAC (unverified)
+  label: nitrate MAC
 - param: nitrite
   op: <=
   value: 3
   unit: mg/L
-  label: nitrite MAC (unverified)
+  label: nitrite MAC
 implementation: disciplines/civil_water/nitrate.py::run
 tests:
 - tests/civil_water/test_nitrate.py
 verifiable_claims:
-- Values reported by a fetch agent from the summary of the page, not verbatim
+- 'Nitrate row: 45 as nitrate; 10 as nitrate-nitrogen'
+- 'Nitrite row: 3 as nitrite; 1 as nitrite-nitrogen'
 non_verifiable_boundaries:
 - Guidelines bind through provincial law
 - Whether the limit is adequate for health protection
 - Reasons the value was chosen (not stated in the clause)
 - Quality of any real water supply
 verification:
-  status: unverified
-  checked: '2026-12-16'
-  method: canada.ca times out from the server; a fetch agent saw the values only in a model summary of the page
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Health Canada summary table (snapshot of 2026-12-17, sha256 in the register), row read directly
 status: tested

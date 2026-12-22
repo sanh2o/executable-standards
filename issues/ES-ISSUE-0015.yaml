@@ -1,0 +1,33 @@
+id: ES-ISSUE-0015
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_fluoride
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - US
+  fails_in:
+  - CA
+  - EU
+  - IN
+  - JP
+  - UK
+quantitative_delta: 'Fluoride limit: US 4.0 mg/L; Canada, EU, UK and India (permissible) 1.5 mg/L; Japan 0.8 mg/L.
+  The widest spread is a factor of 5.'
+cards:
+- US-40CFR141-141.62b1
+- CA-GCDWQ-FLUORIDE
+- EU-DWD-2020-AI-B-FLUORIDE
+- IN-CPHEEO-2024-A-T7.5x
+- JP-WQS-2003-T12-FLUORIDE
+- UK-WSWQR-2016-S1-FLUORIDE
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- US secondary level not read
+neutral_summary: Tap water with 2 mg/L of fluoride meets the US limit of 4.0 mg/L and exceeds the limit in the other
+  five jurisdictions.
+state: agent_verified

@@ -1,0 +1,40 @@
+id: US-40CFR141-141.62b16
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: US
+archetypes:
+- drinking_water_arsenic
+source:
+  source_id: US-40CFR141
+  clause: 40 CFR 141.62(b), table row (16) Arsenic
+  pinpoint_quote: (16) Arsenic | 0.010
+kind: limit
+summary: Maximum contaminant level for arsenic 0.010 mg/L.
+applicability: United States; community and non-transient non-community water systems
+inputs:
+- name: arsenic
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: arsenic
+  op: <=
+  value: 10
+  unit: µg/L
+  label: arsenic MCL
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Row (16): 0.010 mg/L'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: eCFR section 141.62(b) (hashed snapshot of 2026-12-16), row read directly
+status: tested

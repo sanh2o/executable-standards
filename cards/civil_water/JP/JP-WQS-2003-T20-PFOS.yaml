@@ -1,0 +1,40 @@
+id: JP-WQS-2003-T20-PFOS
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: JP
+archetypes:
+- drinking_water_pfos
+source:
+  source_id: JP-MHLW-WQS-2003
+  clause: Table, item 20 (PFOS and PFOA)
+  pinpoint_quote: 〇・〇〇〇〇五ｍｇ／ｌ以下であること。
+kind: limit
+summary: PFOS and PFOA together at most 0.00005 mg/L (50 ng/L).
+applicability: Japan; water supplied by waterworks
+inputs:
+- name: pfos
+  unit: ng/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: pfos
+  op: <=
+  value: 50
+  unit: ng/L
+  label: PFOS + PFOA
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Item 20: 0.00005 mg/L or less for PFOS and PFOA'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: e-Gov law text of Ordinance 101 of 2003 (hashed), table row read directly in Japanese
+status: tested

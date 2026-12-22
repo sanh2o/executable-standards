@@ -1,0 +1,49 @@
+id: IN-MBBL-2016-8.4.1
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: IN
+archetypes:
+- access_ramp
+source:
+  source_id: IN-MBBL-2016
+  clause: 8.4.1(a) Ramped approach
+  pinpoint_quote: maximum gradient 1:12. Length of ramp shall not exceed 9.0 meter
+kind: limit
+summary: Accessible entrance ramp no steeper than 1:12 and no longer than 9.0 m.
+applicability: India; model bye-laws, accessible entrance to every building covered by Chapter 8
+inputs:
+- name: rise
+  unit: mm
+- name: going
+  unit: m
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: run_per_rise
+  op: '>='
+  value: 12
+  unit: dimensionless
+  label: no steeper than 1:12
+- param: going
+  op: <=
+  value: 9
+  unit: m
+  label: length of ramp
+implementation: disciplines/life_safety_building/access_ramp.py::RAMP
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '8.4.1(a): gradient 1:12 maximum'
+- '8.4.1(a): length 9.0 m maximum'
+non_verifiable_boundaries:
+- Model text; binds where a state or city adopts it
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Model Building Bye-Laws 2016 (private hashed copy), clause read directly
+status: tested

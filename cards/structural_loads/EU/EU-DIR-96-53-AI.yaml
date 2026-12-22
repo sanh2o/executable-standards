@@ -1,0 +1,50 @@
+id: EU-DIR-96-53-AI
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+jurisdiction: EU
+archetypes:
+- truck_weight
+source:
+  source_id: EU-DIR-96-53
+  clause: Annex I, 2.2.2(a) and 3.4
+  pinpoint_quote: two-axle motor vehicle with three-axle semi-trailer | 40 tonnes
+kind: limit
+summary: 40 t gross for this truck and 11.5 t on its drive axle.
+applicability: European Union; international traffic between member states
+inputs:
+- name: gross_weight
+  unit: tonne
+- name: drive_axle
+  unit: tonne
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: gross_weight
+  op: <=
+  value: 40
+  unit: tonne
+  label: articulated vehicle, 5 axles
+- param: drive_axle
+  op: <=
+  value: 11.5
+  unit: tonne
+  label: driving axle
+implementation: disciplines/structural_loads/truck_weight.py::run
+tests:
+- tests/structural_loads/test_truck_weight.py
+verifiable_claims:
+- 'Annex I 2.2.2(a): 40 t'
+- 'Annex I 3.4: driving axle 11.5 t'
+non_verifiable_boundaries:
+- Intermodal containers may reach 42 t
+- Member states may allow more in national traffic
+- Permits, tolerances and routes with other limits
+- Reasons the value was chosen (not stated in the clause)
+- Effect on any real road or bridge
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: EU Publications Office consolidated text fetched 2026-12-22 (hashed), read directly
+status: tested

@@ -1,0 +1,40 @@
+id: IN-CPHEEO-2024-A-ANN-IS10500-T3-ARSENIC
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: IN
+archetypes: []
+source:
+  source_id: IN-CPHEEO-WS-2024-A
+  clause: Part A, annexed pages of IS 10500:2012, Table 3 row (x)
+  pinpoint_quote: Total arsenic (as As), mg/l, Max 0.01 0.05 IS 3025 (Part 37)
+kind: limit
+summary: The copy of IS 10500:2012 reproduced in the annexures still prints 0.05 mg/L as the permissible limit where
+  no alternative source exists.
+applicability: India; annexed copy inside the same manual
+inputs:
+- name: arsenic
+  unit: µg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: arsenic
+  op: <=
+  value: 50
+  unit: µg/L
+  label: arsenic, permissible without an alternative source (annexed copy)
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/issues/test_es_issue_0018.py
+verifiable_claims:
+- 'Annexed Table 3 row (x): acceptable 0.01, permissible 0.05 mg/L'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: exc-india's private text of CPHEEO 2024 Part A (hash in the register), table row read directly, read-only
+status: tested

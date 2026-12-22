@@ -1,0 +1,49 @@
+id: US-ADA-2010-405
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: US
+archetypes:
+- access_ramp
+source:
+  source_id: US-DOJ-ADA-2010
+  clause: 2010 ADA Standards, 405.2 Slope and 405.6 Rise
+  pinpoint_quote: Ramp runs shall have a running slope not steeper than 1:12.
+kind: limit
+summary: New ramp runs no steeper than 1:12, and no more than 30 in (760 mm) of rise in one run.
+applicability: United States; new construction under the ADA
+inputs:
+- name: rise
+  unit: mm
+- name: going
+  unit: m
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: run_per_rise
+  op: '>='
+  value: 12
+  unit: dimensionless
+  label: no steeper than 1:12
+- param: rise
+  op: <=
+  value: 760
+  unit: mm
+  label: rise per run
+implementation: disciplines/life_safety_building/access_ramp.py::RAMP
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '405.2: slope not steeper than 1:12'
+- '405.6: rise of a run 760 mm maximum'
+non_verifiable_boundaries:
+- Existing sites may use steeper short ramps (Table 405.2)
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: ada.gov HTML fetched 2026-12-22 (hashed), sections 405.2 and 405.6 read directly
+status: tested

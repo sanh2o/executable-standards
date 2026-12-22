@@ -8,9 +8,9 @@ archetypes:
 source:
   source_id: EU-DWD-2020-2184
   clause: Annex I, Part B, Nitrate and Nitrite (with note)
-  pinpoint_quote: ''
+  pinpoint_quote: Member States shall ensure that the condition [nitrate]/50 + [nitrite]/3 ≤ 1
 kind: limit
-summary: Nitrate 50 mg/L, nitrite 0.50 mg/L, and [nitrate]/50 + [nitrite]/3 at most 1. NOT yet read.
+summary: Nitrate 50 mg/L, nitrite 0.50 mg/L, and [nitrate]/50 + [nitrite]/3 at most 1.
 applicability: European Union; water intended for human consumption
 inputs:
 - name: nitrate
@@ -25,32 +25,32 @@ bounds:
   op: <=
   value: 50
   unit: mg/L
-  label: nitrate (unverified)
+  label: nitrate
 - param: nitrite
   op: <=
   value: 0.5
   unit: mg/L
-  label: nitrite (unverified)
+  label: nitrite
 - param: ratio_sum_50_3
   op: <=
   value: 1
   unit: dimensionless
-  label: ratio sum (unverified)
+  label: ratio sum
 implementation: disciplines/civil_water/nitrate.py::run
 tests:
 - tests/civil_water/test_nitrate.py
 verifiable_claims:
-- Values to be confirmed from the Official Journal text
+- Nitrate 50 mg/L and nitrite 0,50 mg/L
+- Combined condition [nitrate]/50 + [nitrite]/3 ≤ 1
 non_verifiable_boundaries:
 - Directive; binds through national transposition
 - Whether the limit is adequate for health protection
 - Reasons the value was chosen (not stated in the clause)
 - Quality of any real water supply
 verification:
-  status: unverified
-  checked: '2026-12-16'
-  method: EUR-Lex returned an empty HTTP 202 (bot challenge) to the server and to a fetch agent; values from general
-    knowledge
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Official Journal text from the EU Publications Office (hashed), Annex I Part B row read directly
 status: tested
 formula_constants:
   nitrate:

@@ -1,0 +1,41 @@
+id: US-24CFR3280-104
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: life_safety_building
+jurisdiction: US
+archetypes:
+- bedroom_ceiling
+source:
+  source_id: US-24CFR3280
+  clause: 24 CFR 3280.104(a) Ceiling heights
+  pinpoint_quote: minimum ceiling height of not less than 7 feet, 0 inches
+kind: limit
+summary: Habitable rooms at least 7 ft (2133.6 mm) high over at least half of the floor area.
+applicability: United States; manufactured homes only
+inputs:
+- name: ceiling_height
+  unit: mm
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: ceiling_height
+  op: '>='
+  value: 84
+  unit: inch
+  label: habitable room
+implementation: disciplines/life_safety_building/room_dimensions.py::run
+tests:
+- tests/life_safety_building/test_access_and_rooms.py
+verifiable_claims:
+- '3280.104(a): 7 ft 0 in'
+non_verifiable_boundaries:
+- Site-built homes follow adopted model codes, not read here
+- Reasons the value was chosen (not stated in the clause)
+- Compliance of any real building
+- Local amendments and exemptions
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: eCFR Part 3280 fetched 2026-12-22 (hashed), section read directly
+status: tested

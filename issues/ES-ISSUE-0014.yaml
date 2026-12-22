@@ -1,0 +1,31 @@
+id: ES-ISSUE-0014
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+archetype: drinking_water_lead
+bucket: POLICY_CHOICE
+bucket_code: value_tradeoff_unverifiable
+jurisdictions:
+  works_in:
+  - EU
+  - IN
+  - JP
+  - UK
+  fails_in:
+  - CA
+quantitative_delta: 'Lead limit: 10 µg/L in the EU, India, Japan and the UK; 5 µg/L in Canada. A 7 µg/L sample is
+  3 µg/L under the first and 2 µg/L over the second. The EU value becomes 5 µg/L on 12 January 2036.'
+cards:
+- EU-DWD-2020-AI-B-LEAD
+- IN-CPHEEO-2024-A-T7.6iii
+- JP-WQS-2003-T6-LEAD
+- UK-WSWQR-2016-S1-LEAD
+- CA-GCDWQ-LEAD
+verifiable_claims:
+- Each limit is read from the cited clause
+non_verifiable_boundaries:
+- Reasons for each value (not stated in the clauses read)
+- Health effect of a difference of a few µg/L
+neutral_summary: Tap water with 7 µg/L of lead meets the 10 µg/L limit of the EU, India, Japan and the UK and exceeds
+  the 5 µg/L limit of Canada. The EU moves to 5 µg/L in 2036.
+state: agent_verified

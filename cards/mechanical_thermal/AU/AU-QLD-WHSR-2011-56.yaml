@@ -1,0 +1,43 @@
+id: AU-QLD-WHSR-2011-56
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+jurisdiction: AU
+archetypes:
+- workplace_noise
+source:
+  source_id: AU-QLD-WHSR-2011
+  clause: Sections 56(1) and 57(2)
+  pinpoint_quote: LAeq,8h of 85 dB(A)
+kind: limit
+summary: A worker must not be exposed above 85 dBA averaged over 8 hours.
+applicability: Australia (Queensland, model work health and safety law)
+inputs:
+- name: level
+  unit: dBA
+- name: duration
+  unit: hour
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lex_8h_3db
+  op: <=
+  value: 85
+  unit: dBA
+  label: exposure standard
+implementation: disciplines/mechanical_thermal/workplace_noise.py::run
+tests:
+- tests/mechanical_thermal/test_workplace_noise.py
+verifiable_claims:
+- 's. 56(1)(a): 85 dB(A) over 8 hours'
+- 's. 57(2): exposure must not exceed the standard'
+non_verifiable_boundaries:
+- Hearing risk at any exposure
+- Reasons the value was chosen (not stated in the clause)
+- Conditions in any real workplace
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: legislation.qld.gov.au text fetched 2026-12-22 (hashed), sections read directly
+status: tested

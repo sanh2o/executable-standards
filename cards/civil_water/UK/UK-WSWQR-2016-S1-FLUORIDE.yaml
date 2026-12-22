@@ -1,0 +1,40 @@
+id: UK-WSWQR-2016-S1-FLUORIDE
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: UK
+archetypes:
+- drinking_water_fluoride
+source:
+  source_id: UK-WSWQR-2016
+  clause: Schedule 1, Table B, Part I, item 14 Fluoride
+  pinpoint_quote: 14. | Fluoride | 1.5 | mgF/1 | Consumers' taps
+kind: limit
+summary: Fluoride at most 1.5 mg/L at the consumer tap.
+applicability: England and Wales; public supplies
+inputs:
+- name: fluoride
+  unit: mg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: fluoride
+  op: <=
+  value: 1.5
+  unit: mg/L
+  label: fluoride
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- 'Item 14: 1.5 mg F per litre'
+non_verifiable_boundaries:
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: legislation.gov.uk Schedule 1 Table B (hashed snapshot of 2026-12-16), row read directly
+status: tested

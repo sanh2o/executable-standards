@@ -1,0 +1,45 @@
+id: UK-CNWR-2005-4
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+jurisdiction: UK
+archetypes:
+- workplace_noise
+source:
+  source_id: UK-CNWR-2005
+  clause: Regulation 4(3)
+  pinpoint_quote: a daily or weekly personal noise exposure of 87 dB (A-weighted)
+kind: limit
+summary: Exposure limit value 87 dBA averaged over the day or week, after allowing for hearing protection. Action
+  starts at 80 and 85 dBA.
+applicability: Great Britain; workplaces
+inputs:
+- name: level
+  unit: dBA
+- name: duration
+  unit: hour
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lex_8h_3db
+  op: <=
+  value: 87
+  unit: dBA
+  label: exposure limit value, no protectors worn
+implementation: disciplines/mechanical_thermal/workplace_noise.py::run
+tests:
+- tests/mechanical_thermal/test_workplace_noise.py
+verifiable_claims:
+- 'Reg 4(3)(a): 87 dB(A)'
+- 'Reg 4(2)(a): upper action value 85 dB(A)'
+non_verifiable_boundaries:
+- Hearing protectors count toward the 87 dB(A) limit; this comparison assumes none
+- Hearing risk at any exposure
+- Reasons the value was chosen (not stated in the clause)
+- Conditions in any real workplace
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: legislation.gov.uk regulation 4 fetched 2026-12-22 (hashed), read directly
+status: tested

@@ -12,8 +12,8 @@ An executable engineering standards and cross-jurisdiction divergence observator
 pint-checked Python, YAML clause cards and deterministic tests. Identical physical archetypes are evaluated
 across the Tier-1 jurisdictions: US, CA, IN, UK, EU, JP, AU. Other countries stay community placeholders.
 
-Disciplines: `civil_water`, `electrical_grid` and `life_safety_building` are the pilots. `mechanical_thermal`
-and `structural_loads` come at G4.
+Disciplines: `civil_water`, `electrical_grid` and `life_safety_building` were the pilots. `mechanical_thermal`
+and `structural_loads` opened at G4 (2026-12-22).
 
 ## Buckets (exactly one per divergence)
 

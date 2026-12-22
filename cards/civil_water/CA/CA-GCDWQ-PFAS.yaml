@@ -1,0 +1,42 @@
+id: CA-GCDWQ-PFAS
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: CA
+archetypes:
+- drinking_water_pfos
+source:
+  source_id: CA-HC-GCDWQ
+  clause: 'Summary table: Per- and polyfluoroalkyl substances (PFAS) (2024)'
+  pinpoint_quote: applies to the sum of 25 specified PFAS
+kind: limit
+summary: Objective of 0.00003 mg/L (30 ng/L) for the sum of 25 specified PFAS.
+applicability: Canada; drinking-water objective
+inputs:
+- name: pfos
+  unit: ng/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: pfos
+  op: <=
+  value: 30
+  unit: ng/L
+  label: sum of 25 PFAS objective
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- Objective 0.00003 mg/L for the sum of 25 PFAS
+non_verifiable_boundaries:
+- An objective, not a maximum acceptable concentration
+- PFOS is taken to be one of the 25 substances; the list itself was not read
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Health Canada summary table (snapshot of 2026-12-17, sha256 in the register), row read directly
+status: tested

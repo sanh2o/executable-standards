@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from es_core import DISCLAIMER, DISCIPLINES, PILOT_DISCIPLINES
+from es_core import ACTIVE_DISCIPLINES, DISCLAIMER, DISCIPLINES
 from es_core.schema import TIER1_CODES, validate_registry, validate_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +47,7 @@ def test_source_register_valid_and_unique():
 
 
 def test_each_pilot_has_open_sources_in_at_least_four_tier1():
-    for disc in PILOT_DISCIPLINES:
+    for disc in ACTIVE_DISCIPLINES:
         jur = {s["jurisdiction"] for s in SOURCES
                if s["role"] == "pilot" and disc in (s["discipline"] if isinstance(s["discipline"], list)
                                                      else [s["discipline"]])}
@@ -78,7 +78,8 @@ def test_g1_findings_report_is_fresh():
 
 def test_issue_ids_unique_and_in_discipline_ranges():
     from es_core.cards import load_issues
-    ranges = {"life_safety_building": range(1, 10), "civil_water": range(10, 20), "electrical_grid": range(20, 30)}
+    ranges = {"life_safety_building": [*range(1, 10), *range(50, 60)], "civil_water": range(10, 20),
+              "electrical_grid": range(20, 30), "mechanical_thermal": range(30, 40), "structural_loads": range(40, 50)}
     seen = set()
     for i in load_issues(ROOT):
         n = int(i["id"].split("-")[-1])

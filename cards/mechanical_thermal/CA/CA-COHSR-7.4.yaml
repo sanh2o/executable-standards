@@ -1,0 +1,44 @@
+id: CA-COHSR-7.4
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: mechanical_thermal
+jurisdiction: CA
+archetypes:
+- workplace_noise
+source:
+  source_id: CA-COHSR-SOR-86-304
+  clause: Section 7.4 and schedule to Part VII
+  pinpoint_quote: a noise exposure level (Lex 8) that exceeds 87 dBA
+kind: limit
+summary: No worker exposed above 87 dBA averaged over 8 hours. Each 3 dB more halves the permitted time.
+applicability: Canada; federally regulated workplaces
+inputs:
+- name: level
+  unit: dBA
+- name: duration
+  unit: hour
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: lex_8h_3db
+  op: <=
+  value: 87
+  unit: dBA
+  label: 8 h average, 3 dB rule
+implementation: disciplines/mechanical_thermal/workplace_noise.py::run
+tests:
+- tests/mechanical_thermal/test_workplace_noise.py
+verifiable_claims:
+- '7.4(b): 87 dBA'
+- 'Schedule: 8 h at 87, 4 h at 90, 2 h at 93 dBA'
+non_verifiable_boundaries:
+- Most workplaces are under provincial law
+- Hearing risk at any exposure
+- Reasons the value was chosen (not stated in the clause)
+- Conditions in any real workplace
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: Justice Canada consolidated XML fetched 2026-12-22 (hashed), section and schedule read directly
+status: tested

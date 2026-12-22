@@ -1,8 +1,8 @@
 """Research, education, and cross-code comparison tool. Not for engineering design. Always verify against the current official published standard.
 
 Build the static public edition of the dashboard (GitHub Pages): render the app in public mode and crawl every
-internal link from the home page, writing one ``.html`` file per page. No JavaScript; the result is checked for
-scripts, the disclaimer, and links that resolve to a written file.
+internal link from the home page, writing one ``.html`` file per page. The only script allowed is the self-hosted
+``static/live.js``; the result is checked for any other script, the disclaimer, and links that resolve to a file.
 
 Usage: python scripts/build_static.py OUT_DIR
 """
@@ -28,6 +28,7 @@ from explorer import app as app_module  # noqa: E402
 HREF = re.compile(r'<a\b[^>]*?\bhref="([^"]+)"')  # anchors only, as the app rewrites them
 HOST = "http://static.invalid"
 MAX_PAGES = 2000
+SCRIPT = '<script src="static/live.js" defer></script>'
 
 
 def _file_for(path: str) -> str:
@@ -57,8 +58,8 @@ def build(out: Path) -> list[str]:
                 problems.append(f"{rel}: HTTP {r.status_code}")
                 continue
             text = r.text
-            if "<script" in text.lower():
-                problems.append(f"{rel}: contains a script tag")
+            if "<script" in text.replace(SCRIPT, "", 1).lower():
+                problems.append(f"{rel}: contains a script other than static/live.js")
             if DISCLAIMER not in text:
                 problems.append(f"{rel}: disclaimer missing")
             dest = out / rel

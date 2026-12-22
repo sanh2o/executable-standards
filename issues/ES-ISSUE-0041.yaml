@@ -1,0 +1,26 @@
+id: ES-ISSUE-0041
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: structural_loads
+archetype: truck_weight
+bucket: BAD
+bucket_code: path_dependent_unharmonized
+jurisdictions:
+  works_in:
+  - US
+  fails_in:
+  - AU
+quantitative_delta: 'Single-axle limit: US 20,000 lb = 9.072 t; Australia 9.0 t. The gap is 0.072 t, less than half
+  of a 0.5 t rounding step.'
+cards:
+- US-23CFR658-17bc
+- AU-HVNL-MDL-S1
+verifiable_claims:
+- Each limit is read from the cited clause
+- 20,000 lb = 9071.85 kg
+non_verifiable_boundaries:
+- Whether either value was derived from the other
+neutral_summary: A drive axle at 9.05 t meets the US limit of 20,000 lb and is 0.05 t over the Australian limit of
+  9.0 t. The gap is the size of a pounds-to-tonnes rounding.
+state: agent_verified
+evidence_status: no_physical_basis_found_in_primary_text

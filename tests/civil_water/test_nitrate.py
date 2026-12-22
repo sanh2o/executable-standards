@@ -27,9 +27,9 @@ def verdicts(**ov):
     return {j: v.passes for j, v in c.verdicts.items() if v.verified}
 
 
-def test_four_verified_tier1_jurisdictions():
-    assert VERIFIED == ["IN", "JP", "UK", "US"]
-    assert {"CA", "EU", "AU"} <= {j for j, rs in RULES.items() if not rs.verified}
+def test_six_verified_tier1_jurisdictions():
+    assert VERIFIED == ["CA", "EU", "IN", "JP", "UK", "US"]
+    assert {"AU"} == {j for j, rs in RULES.items() if not rs.verified}
 
 
 def test_molar_masses():
@@ -56,18 +56,19 @@ def test_ratio_sum_constants_match_the_uk_card():
 
 
 def test_issue_0010_table():
-    assert verdicts(nitrate=47) == {"IN": False, "JP": False, "UK": True, "US": False}
+    assert verdicts(nitrate=47) == {"CA": False, "EU": True, "IN": False, "JP": False, "UK": True, "US": False}
 
 
 def test_issue_0011_table_and_band():
-    assert verdicts(nitrate=44.6) == {"IN": True, "JP": False, "UK": True, "US": False}
+    assert verdicts(nitrate=44.6) == {"CA": True, "EU": True, "IN": True, "JP": False, "UK": True, "US": False}
     band = Q_(45, "mg/L") - nitrate_as_no3(Q_(10, "mg/L"))
     assert band.magnitude == pytest.approx(0.734, abs=1e-3)
-    assert verdicts(nitrate=44.2) == {"IN": True, "JP": True, "UK": True, "US": True}
+    assert all(verdicts(nitrate=44.2).values())
 
 
 def test_issue_0012_table():
-    assert verdicts(nitrate=40, nitrite=0.5) == {"IN": True, "JP": False, "UK": True, "US": True}
+    assert verdicts(nitrate=40, nitrite=0.5) == {"CA": True, "EU": True, "IN": True, "JP": False, "UK": True,
+                                                  "US": True}
     assert nitrite_as_n(Q_(0.5, "mg/L")).magnitude == pytest.approx(0.1522, abs=1e-4)
 
 

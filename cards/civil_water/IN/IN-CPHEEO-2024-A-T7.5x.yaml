@@ -1,0 +1,43 @@
+id: IN-CPHEEO-2024-A-T7.5x
+disclaimer: Research, education, and cross-code comparison tool. Not for engineering design. Always verify against
+  the current official published standard.
+discipline: civil_water
+jurisdiction: IN
+archetypes:
+- drinking_water_fluoride
+source:
+  source_id: IN-CPHEEO-WS-2024-A
+  clause: Part A, Table 7.5 row (x) (values of IS 10500:2012)
+  pinpoint_quote: Fluoride (as F), mg/L, Max 1 1.5
+kind: limit
+summary: Fluoride acceptable up to 1.0 mg/L; up to 1.5 mg/L may be tolerated where no alternative source exists. This
+  card uses 1.5, the point of rejection.
+applicability: India; drinking water
+inputs:
+- name: fluoride
+  unit: mg/L
+outputs:
+- name: passes
+  unit: dimensionless
+bounds:
+- param: fluoride
+  op: <=
+  value: 1.5
+  unit: mg/L
+  label: fluoride, permissible without an alternative source
+implementation: disciplines/civil_water/contaminants.py::run
+tests:
+- tests/civil_water/test_contaminants.py
+verifiable_claims:
+- Acceptable limit 1.0 mg/L
+- Permissible limit 1.5 mg/L in the absence of an alternative source
+non_verifiable_boundaries:
+- Between 1.0 and 1.5 mg/L the verdict depends on whether another source exists
+- Whether the limit is adequate for health protection
+- Reasons the value was chosen (not stated in the clause)
+- Quality of any real water supply
+verification:
+  status: verified_primary_text
+  checked: '2026-12-22'
+  method: exc-india's private text of CPHEEO 2024 Part A (hash in the register), table row read directly, read-only
+status: tested
